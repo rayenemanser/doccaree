@@ -1,0 +1,1733 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmaceutical Entrepreneur Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    /* CSS Variables - Same as role selection page */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+      --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 50px -12px rgba(0, 132, 199, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 30px;
+      --transition-fast: 0.15s ease;
+      --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      --sidebar-width: 280px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .pattern-1, .pattern-2, .pattern-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .pattern-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+      top: -150px;
+      right: -100px;
+      animation: float 25s ease-in-out infinite;
+    }
+
+    .pattern-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      bottom: -100px;
+      left: -50px;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+
+    .pattern-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-dark);
+      top: 50%;
+      right: 20%;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 20px) scale(1.05); }
+    }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-right: 1px solid var(--card-border);
+      padding: 30px 20px;
+      position: fixed;
+      height: 100vh;
+      z-index: 100;
+      transition: transform var(--transition-base);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .logo {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .company-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px 20px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-base);
+      font-weight: 500;
+    }
+
+    .nav-item:hover {
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .nav-item.active {
+      background: var(--primary-gradient);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .nav-item i {
+      width: 20px;
+      text-align: center;
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--error);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 30px;
+      animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 300px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      transition: all var(--transition-base);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+    }
+
+    .notification-btn {
+      position: relative;
+      background: none;
+      border: none;
+      font-size: 20px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-base);
+    }
+
+    .notification-btn:hover {
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--primary);
+    }
+
+    .notification-badge {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: var(--error);
+      color: white;
+      font-size: 10px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 1px solid var(--card-border);
+    }
+
+    .user-profile:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .user-name {
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+    }
+
+    .user-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Dashboard Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      padding: 25px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px -12px rgba(0, 132, 199, 0.35);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+      transform: scaleX(0);
+      transition: transform var(--transition-base);
+    }
+
+    .stat-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.1s; }
+    .stat-card:nth-child(2) { animation-delay: 0.2s; }
+    .stat-card:nth-child(3) { animation-delay: 0.3s; }
+    .stat-card:nth-child(4) { animation-delay: 0.4s; }
+
+    .stat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .stat-trend {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .stat-trend.down {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Charts Section */
+    .charts-section {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .chart-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      padding: 25px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      animation: fadeInUp 0.6s ease-out 0.5s;
+      animation-fill-mode: both;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .chart-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Data Tables */
+    .data-table {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out 0.6s;
+      animation-fill-mode: both;
+    }
+
+    .table-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 25px 0;
+      margin-bottom: 20px;
+    }
+
+    .table-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .table-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .table-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .table-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: rgba(2, 132, 199, 0.05);
+    }
+
+    th {
+      padding: 16px 25px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--card-border);
+      font-size: 14px;
+    }
+
+    td {
+      padding: 16px 25px;
+      border-bottom: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    tr {
+      transition: all var(--transition-fast);
+    }
+
+    tr:hover {
+      background: rgba(2, 132, 199, 0.05);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .status-pending {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+
+    .status-approved {
+      background: rgba(16, 185, 129, 0.1);
+      color: var(--success);
+    }
+
+    .status-delivered {
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--primary);
+    }
+
+    .status-cancelled {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .action-btn.view {
+      background: rgba(2, 132, 199, 0.1);
+      color: var(--primary);
+    }
+
+    .action-btn.edit {
+      background: rgba(245, 158, 11, 0.1);
+      color: var(--warning);
+    }
+
+    .action-btn.delete {
+      background: rgba(239, 68, 68, 0.1);
+      color: var(--error);
+    }
+
+    .action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      backdrop-filter: blur(5px);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 24px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+
+    .modal-close:hover {
+      color: var(--error);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      font-size: 14px;
+      transition: all var(--transition-base);
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      font-size: 14px;
+      transition: all var(--transition-base);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-secondary);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Notifications Panel */
+    .notifications-panel {
+      display: none;
+      position: fixed;
+      top: 80px;
+      right: 30px;
+      width: 400px;
+      max-height: 500px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      z-index: 999;
+      overflow-y: auto;
+      animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .notification-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--card-border);
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .notification-item {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .notification-item:hover {
+      background: rgba(2, 132, 199, 0.05);
+    }
+
+    .notification-item.unread {
+      background: rgba(2, 132, 199, 0.1);
+    }
+
+    .notification-title {
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .notification-message {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .notification-time {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      
+      .main-content {
+        margin-left: 0;
+      }
+      
+      .menu-toggle {
+        display: block !important;
+      }
+      
+      .charts-section {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-content {
+        padding: 20px;
+      }
+      
+      .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+      
+      .top-bar {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .search-box {
+        width: 100%;
+      }
+      
+      .notifications-panel {
+        width: calc(100% - 40px);
+        right: 20px;
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(2, 132, 199, 0.1);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Loading Animation */
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(2, 132, 199, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--primary);
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Menu Toggle for Mobile */
+    .menu-toggle {
+      display: none;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 101;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-lg);
+      font-size: 20px;
+      cursor: pointer;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Inventory Alerts */
+    .alert-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    .alert-low {
+      background: var(--error);
+    }
+
+    .alert-expiring {
+      background: var(--warning);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .quick-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .quick-action-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .quick-action-text {
+      flex: 1;
+    }
+
+    .quick-action-title {
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .quick-action-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-pattern">
+    <div class="pattern-1"></div>
+    <div class="pattern-2"></div>
+    <div class="pattern-3"></div>
+  </div>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="menu-toggle" id="menuToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <i class="fas fa-industry"></i>
+      </div>
+      <div class="company-name">PharmaEntrepreneur</div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#dashboard" class="nav-item active" data-page="dashboard">
+        <i class="fas fa-tachometer-alt"></i>
+        <span>Dashboard</span>
+      </a>
+      <a href="#medications" class="nav-item" data-page="medications">
+        <i class="fas fa-pills"></i>
+        <span>Medication Catalog</span>
+      </a>
+      <a href="#orders" class="nav-item" data-page="orders">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Orders</span>
+        <span class="nav-badge">3</span>
+      </a>
+      <a href="#inventory" class="nav-item" data-page="inventory">
+        <i class="fas fa-boxes"></i>
+        <span>Inventory Management</span>
+      </a>
+      <a href="#pricing" class="nav-item" data-page="pricing">
+        <i class="fas fa-tags"></i>
+        <span>Price Management</span>
+      </a>
+      <a href="#invoices" class="nav-item" data-page="invoices">
+        <i class="fas fa-file-invoice"></i>
+        <span>Invoices</span>
+      </a>
+      <a href="#reports" class="nav-item" data-page="reports">
+        <i class="fas fa-chart-bar"></i>
+        <span>Reports & Statistics</span>
+      </a>
+      <a href="#messages" class="nav-item" data-page="messages">
+        <i class="fas fa-comments"></i>
+        <span>Messages</span>
+        <span class="nav-badge">5</span>
+      </a>
+      <a href="#history" class="nav-item" data-page="history">
+        <i class="fas fa-history"></i>
+        <span>Operation History</span>
+      </a>
+      <a href="#favorites" class="nav-item" data-page="favorites">
+        <i class="fas fa-star"></i>
+        <span>Favorites</span>
+      </a>
+      <a href="#companies" class="nav-item" data-page="companies">
+        <i class="fas fa-building"></i>
+        <span>Company Management</span>
+      </a>
+      <a href="#users" class="nav-item" data-page="users">
+        <i class="fas fa-users-cog"></i>
+        <span>User Management</span>
+      </a>
+      <a href="#profile" class="nav-item" data-page="profile">
+        <i class="fas fa-user-cog"></i>
+        <span>Profile</span>
+      </a>
+      <a href="#logout" class="nav-item" id="logoutBtn">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" id="mainContent">
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <h1 class="page-title" id="pageTitle">Main Dashboard</h1>
+      <div class="user-menu">
+        <div class="search-box">
+          <i class="fas fa-search search-icon"></i>
+          <input type="text" class="search-input" placeholder="Search for medication, order, or company...">
+        </div>
+        <button class="notification-btn" id="notificationBtn">
+          <i class="fas fa-bell"></i>
+          <span class="notification-badge">5</span>
+        </button>
+        <div class="user-profile" id="userProfile">
+          <div class="user-avatar">AA</div>
+          <div class="user-info">
+            <div class="user-name">Ahmed Ali</div>
+            <div class="user-role">Company Manager</div>
+          </div>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <a href="#new-order" class="quick-action-btn" id="newOrderBtn">
+        <div class="quick-action-icon">
+          <i class="fas fa-plus-circle"></i>
+        </div>
+        <div class="quick-action-text">
+          <div class="quick-action-title">Create New Order</div>
+          <div class="quick-action-desc">Add new medication order</div>
+        </div>
+      </a>
+      <a href="#inventory-check" class="quick-action-btn">
+        <div class="quick-action-icon">
+          <i class="fas fa-clipboard-check"></i>
+        </div>
+        <div class="quick-action-text">
+          <div class="quick-action-title">Check Inventory</div>
+          <div class="quick-action-desc">Review stock levels</div>
+        </div>
+      </a>
+      <a href="#price-comparison" class="quick-action-btn">
+        <div class="quick-action-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <div class="quick-action-text">
+          <div class="quick-action-title">Compare Prices</div>
+          <div class="quick-action-desc">Compare supplier prices</div>
+        </div>
+      </a>
+      <a href="#generate-report" class="quick-action-btn">
+        <div class="quick-action-icon">
+          <i class="fas fa-file-pdf"></i>
+        </div>
+        <div class="quick-action-text">
+          <div class="quick-action-title">Monthly Report</div>
+          <div class="quick-action-desc">Generate performance report</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Dashboard Stats -->
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <div class="alert-badge alert-low"></div>
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-boxes"></i>
+          </div>
+          <div class="stat-trend">
+            <i class="fas fa-arrow-down"></i>
+            12%
+          </div>
+        </div>
+        <div class="stat-value">1,245</div>
+        <div class="stat-label">Total Products in Stock</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="alert-badge alert-expiring"></div>
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-shopping-cart"></i>
+          </div>
+          <div class="stat-trend">
+            <i class="fas fa-arrow-up"></i>
+            24%
+          </div>
+        </div>
+        <div class="stat-value">156</div>
+        <div class="stat-label">Current Month Orders</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-money-bill-wave"></i>
+          </div>
+          <div class="stat-trend">
+            <i class="fas fa-arrow-up"></i>
+            18%
+          </div>
+        </div>
+        <div class="stat-value">245,800</div>
+        <div class="stat-label">Total Sales (USD)</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+          <div class="stat-trend down">
+            <i class="fas fa-arrow-down"></i>
+            5%
+          </div>
+        </div>
+        <div class="stat-value">23</div>
+        <div class="stat-label">Low Stock Products</div>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts-section">
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Medication Sales (Last 6 Months)</h3>
+          <select class="form-select" style="width: auto;">
+            <option>6 Months</option>
+            <option>1 Year</option>
+            <option>3 Years</option>
+          </select>
+        </div>
+        <canvas id="salesChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <h3 class="chart-title">Sales Distribution by Category</h3>
+        </div>
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Recent Orders Table -->
+    <div class="data-table">
+      <div class="table-header">
+        <h3 class="table-title">Recent Orders</h3>
+        <div class="table-actions">
+          <button class="table-btn" id="viewAllOrders">View All</button>
+          <button class="table-btn" id="exportOrders">Export</button>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Medication</th>
+            <th>Quantity</th>
+            <th>Company</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTableBody">
+          <!-- Orders will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Notifications Panel -->
+  <div class="notifications-panel" id="notificationsPanel">
+    <div class="notification-header">Notifications</div>
+    <div class="notification-list" id="notificationList">
+      <!-- Notifications will be populated by JavaScript -->
+    </div>
+  </div>
+
+  <!-- New Order Modal -->
+  <div class="modal" id="newOrderModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title">Create New Order</h3>
+        <button class="modal-close" id="closeOrderModal">&times;</button>
+      </div>
+      <form id="orderForm">
+        <div class="form-group">
+          <label class="form-label">Select Medication</label>
+          <select class="form-select" required>
+            <option value="">Select medication...</option>
+            <option value="1">Paracetamol 500mg</option>
+            <option value="2">Amoxicillin 250mg</option>
+            <option value="3">Ibuprofen 400mg</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Quantity</label>
+          <input type="number" class="form-input" placeholder="Enter quantity" min="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Supplier Company</label>
+          <select class="form-select" required>
+            <option value="">Select company...</option>
+            <option value="1">United Pharmaceuticals</option>
+            <option value="2">Advanced Medicine Factory</option>
+            <option value="3">National Medicine Co.</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Required Delivery Date</label>
+          <input type="date" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Additional Notes</label>
+          <textarea class="form-input" rows="3" placeholder="Add notes..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-check"></i>
+            Confirm Order
+          </button>
+          <button type="button" class="btn btn-secondary" id="cancelOrder">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- User Profile Dropdown -->
+  <div class="modal" id="profileModal" style="display: none; align-items: flex-start; justify-content: flex-end; padding: 80px 30px 0 0; background: transparent;">
+    <div class="modal-content" style="width: 300px; padding: 20px;">
+      <div class="user-profile" style="border: none; padding: 0; margin-bottom: 20px;">
+        <div class="user-avatar">RM</div>
+        <div class="user-info">
+          <div class="user-name">RAYENE</div>
+          <div class="user-role">Company Manager</div>
+        </div>
+      </div>
+      <a href="#profile" class="nav-item" style="margin-bottom: 10px;">
+        <i class="fas fa-user-cog"></i>
+        <span>Profile</span>
+      </a>
+      <a href="ENTRPRENEUR\Setting.html" class="" style="margin-bottom: 10px;">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+      <a href="#logout" class="nav-item">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Sample Data
+    const sampleOrders = [
+      { id: 'ORD-001', medication: 'Paracetamol 500mg', quantity: 1000, company: 'United Pharmaceuticals', date: '2024-01-15', status: 'pending' },
+      { id: 'ORD-002', medication: 'Amoxicillin 250mg', quantity: 500, company: 'Advanced Medicine Factory', date: '2024-01-14', status: 'approved' },
+      { id: 'ORD-003', medication: 'Ibuprofen 400mg', quantity: 750, company: 'National Medicine Co.', date: '2024-01-13', status: 'delivered' },
+      { id: 'ORD-004', medication: 'Diclofenac 50mg', quantity: 300, company: 'United Pharmaceuticals', date: '2024-01-12', status: 'cancelled' },
+      { id: 'ORD-005', medication: 'Omeprazole 20mg', quantity: 1200, company: 'Advanced Medicine Factory', date: '2024-01-11', status: 'pending' }
+    ];
+
+    const sampleNotifications = [
+      { id: 1, title: 'Low Stock Alert', message: 'Paracetamol 500mg below minimum threshold', time: '5 minutes ago', type: 'warning', unread: true },
+      { id: 2, title: 'New Order', message: 'Order ORD-006 created successfully', time: '2 hours ago', type: 'success', unread: true },
+      { id: 3, title: 'Expiration Alert', message: 'Amoxicillin 250mg expires in 30 days', time: '5 hours ago', type: 'error', unread: true },
+      { id: 4, title: 'Delivery Successful', message: 'Order ORD-003 has been delivered', time: 'Yesterday', type: 'info', unread: false },
+      { id: 5, title: 'Price Update', message: 'Prices updated for 5 medications', time: '2 days ago', type: 'info', unread: false }
+    ];
+
+    // Initialize Charts
+    function initCharts() {
+      // Sales Chart
+      const salesCtx = document.getElementById('salesChart').getContext('2d');
+      new Chart(salesCtx, {
+        type: 'line',
+        data: {
+          labels: ['July', 'August', 'September', 'October', 'November', 'December'],
+          datasets: [{
+            label: 'Sales (USD)',
+            data: [120000, 135000, 150000, 165000, 180000, 210000],
+            borderColor: '#0284c7',
+            backgroundColor: 'rgba(2, 132, 199, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              display: true,
+              position: 'top'
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: {
+                callback: function(value) {
+                  return '$' + value.toLocaleString();
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Category Chart
+      const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+      new Chart(categoryCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Painkillers', 'Antibiotics', 'Stomach Medicine', 'Vitamins', 'Other'],
+          datasets: [{
+            data: [35, 25, 20, 15, 5],
+            backgroundColor: [
+              '#0284c7',
+              '#10b981',
+              '#f59e0b',
+              '#8b5cf6',
+              '#64748b'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'bottom'
+            }
+          }
+        }
+      });
+    }
+
+    // Populate Orders Table
+    function populateOrdersTable() {
+      const tbody = document.getElementById('ordersTableBody');
+      tbody.innerHTML = '';
+      
+      sampleOrders.forEach(order => {
+        const statusText = {
+          'pending': 'Pending',
+          'approved': 'Approved',
+          'delivered': 'Delivered',
+          'cancelled': 'Cancelled'
+        };
+        
+        const statusClass = {
+          'pending': 'status-pending',
+          'approved': 'status-approved',
+          'delivered': 'status-delivered',
+          'cancelled': 'status-cancelled'
+        };
+        
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${order.id}</td>
+          <td>${order.medication}</td>
+          <td>${order.quantity.toLocaleString()}</td>
+          <td>${order.company}</td>
+          <td>${order.date}</td>
+          <td><span class="status-badge ${statusClass[order.status]}">${statusText[order.status]}</span></td>
+          <td>
+            <button class="action-btn view" onclick="viewOrder('${order.id}')">
+              <i class="fas fa-eye"></i>
+              View
+            </button>
+            <button class="action-btn edit" onclick="editOrder('${order.id}')">
+              <i class="fas fa-edit"></i>
+              Edit
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Populate Notifications
+    function populateNotifications() {
+      const container = document.getElementById('notificationList');
+      container.innerHTML = '';
+      
+      sampleNotifications.forEach(notification => {
+        const item = document.createElement('div');
+        item.className = `notification-item ${notification.unread ? 'unread' : ''}`;
+        item.innerHTML = `
+          <div class="notification-title">${notification.title}</div>
+          <div class="notification-message">${notification.message}</div>
+          <div class="notification-time">${notification.time}</div>
+        `;
+        item.addEventListener('click', () => markAsRead(notification.id));
+        container.appendChild(item);
+      });
+    }
+
+    // Page Navigation
+    function setupPageNavigation() {
+      const navItems = document.querySelectorAll('.nav-item[data-page]');
+      navItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          e.preventDefault();
+          const page = this.dataset.page;
+          
+          // Update active state
+          navItems.forEach(nav => nav.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Update page title
+          const titles = {
+            'dashboard': 'Main Dashboard',
+            'medications': 'Medication Catalog',
+            'orders': 'Order Management',
+            'inventory': 'Inventory Management',
+            'pricing': 'Price Management',
+            'invoices': 'Invoices',
+            'reports': 'Reports & Statistics',
+            'messages': 'Messages',
+            'history': 'Operation History',
+            'favorites': 'Favorites',
+            'companies': 'Company Management',
+            'users': 'User Management',
+            'profile': 'Profile'
+          };
+          
+          document.getElementById('pageTitle').textContent = titles[page] || 'Dashboard';
+          
+          // Here you would typically load page content via AJAX
+          // For this example, we'll just show a notification
+          createNotification(`Switched to ${titles[page] || 'new page'}`, 'info');
+          
+          // Close sidebar on mobile
+          if (window.innerWidth <= 1200) {
+            document.getElementById('sidebar').classList.remove('active');
+          }
+        });
+      });
+    }
+
+    // Modal Functions
+    function setupModals() {
+      // New Order Modal
+      const newOrderBtn = document.getElementById('newOrderBtn');
+      const newOrderModal = document.getElementById('newOrderModal');
+      const closeOrderModal = document.getElementById('closeOrderModal');
+      const cancelOrder = document.getElementById('cancelOrder');
+      const orderForm = document.getElementById('orderForm');
+
+      newOrderBtn.addEventListener('click', () => {
+        newOrderModal.style.display = 'flex';
+      });
+
+      closeOrderModal.addEventListener('click', () => {
+        newOrderModal.style.display = 'none';
+      });
+
+      cancelOrder.addEventListener('click', () => {
+        newOrderModal.style.display = 'none';
+      });
+
+      orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        // Simulate API call
+        setTimeout(() => {
+          newOrderModal.style.display = 'none';
+          createNotification('Order created successfully!', 'success');
+          // Refresh orders table
+          sampleOrders.unshift({
+            id: 'ORD-' + (sampleOrders.length + 1).toString().padStart(3, '0'),
+            medication: 'New Medication',
+            quantity: 100,
+            company: 'New Company',
+            date: new Date().toISOString().split('T')[0],
+            status: 'pending'
+          });
+          populateOrdersTable();
+        }, 1500);
+      });
+
+      // Notifications Panel
+      const notificationBtn = document.getElementById('notificationBtn');
+      const notificationsPanel = document.getElementById('notificationsPanel');
+
+      notificationBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        notificationsPanel.style.display = notificationsPanel.style.display === 'block' ? 'none' : 'block';
+      });
+
+      // User Profile Dropdown
+      const userProfile = document.getElementById('userProfile');
+      const profileModal = document.getElementById('profileModal');
+
+      userProfile.addEventListener('click', (e) => {
+        e.stopPropagation();
+        profileModal.style.display = profileModal.style.display === 'flex' ? 'none' : 'flex';
+      });
+
+      // Close modals when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!notificationsPanel.contains(e.target) && !notificationBtn.contains(e.target)) {
+          notificationsPanel.style.display = 'none';
+        }
+        
+        if (!profileModal.contains(e.target) && !userProfile.contains(e.target)) {
+          profileModal.style.display = 'none';
+        }
+        
+        if (!newOrderModal.contains(e.target) && !newOrderBtn.contains(e.target)) {
+          newOrderModal.style.display = 'none';
+        }
+      });
+
+      // Logout button
+      document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        if (confirm('Are you sure you want to logout?')) {
+          createNotification('Logged out successfully', 'success');
+          setTimeout(() => {
+            window.location.href = 'role-selection.html';
+          }, 2000);
+        }
+      });
+    }
+
+    // Notification System
+    function createNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `custom-notification notification-${type}`;
+      
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+      
+      const colors = {
+        success: '#10b981',
+        error: '#ef4444',
+        info: '#0284c7',
+        warning: '#f59e0b'
+      };
+      
+      notification.innerHTML = `
+        <div class="notification-icon" style="color: ${colors[type]}">
+          <i class="fas ${icons[type]}"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-message">${message}</div>
+        </div>
+        <button class="notification-close">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+      
+      // Close button functionality
+      notification.querySelector('.notification-close').addEventListener('click', () => {
+        notification.style.transform = 'translateX(120%)';
+        setTimeout(() => notification.remove(), 300);
+      });
+      
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (notification.parentNode) {
+          notification.style.transform = 'translateX(120%)';
+          setTimeout(() => notification.remove(), 300);
+        }
+      }, 5000);
+    }
+
+    // Mobile Menu Toggle
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('active');
+    });
+
+    // Helper Functions
+    function viewOrder(orderId) {
+      createNotification(`Viewing details for order ${orderId}`, 'info');
+    }
+
+    function editOrder(orderId) {
+      createNotification(`Editing order ${orderId}`, 'warning');
+    }
+
+    function markAsRead(notificationId) {
+      const notification = sampleNotifications.find(n => n.id === notificationId);
+      if (notification) {
+        notification.unread = false;
+        populateNotifications();
+        createNotification('Notification marked as read', 'success');
+      }
+    }
+
+    // Export Orders
+    document.getElementById('exportOrders').addEventListener('click', () => {
+      createNotification('Exporting order data...', 'info');
+      // Simulate export process
+      setTimeout(() => {
+        createNotification('Data exported successfully!', 'success');
+      }, 2000);
+    });
+
+    // View All Orders
+    document.getElementById('viewAllOrders').addEventListener('click', () => {
+      document.querySelector('.nav-item[data-page="orders"]').click();
+    });
+
+    // Initialize everything when DOM is loaded
+    document.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      populateOrdersTable();
+      populateNotifications();
+      setupPageNavigation();
+      setupModals();
+      
+      // Create some initial notifications
+      setTimeout(() => {
+        createNotification('Welcome to Pharmaceutical Entrepreneur Dashboard!', 'success');
+        createNotification('3 low stock products need attention', 'warning');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>

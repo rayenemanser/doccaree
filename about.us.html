@@ -1,0 +1,1392 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Doc DZ | Algerian Medical Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --accent-light: #fbbf24;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+      --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 50px -12px rgba(0, 132, 199, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 30px;
+      --transition-fast: 0.15s ease;
+      --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .pattern-1, .pattern-2, .pattern-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .pattern-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+      top: -150px;
+      right: -100px;
+      animation: float 25s ease-in-out infinite;
+    }
+
+    .pattern-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      bottom: -100px;
+      left: -50px;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+
+    .pattern-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-dark);
+      top: 50%;
+      right: 20%;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-20px, 20px) scale(1.05);
+      }
+    }
+
+    /* Navigation */
+    .navbar {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-md);
+      animation: slideDown 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      text-decoration: none;
+    }
+
+    .logo-circle {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .logo-circle i {
+      color: white;
+      font-size: 24px;
+    }
+
+    .logo-text {
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-link {
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: rgba(2, 132, 199, 0.1);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(2, 132, 199, 0.1);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 16px;
+      right: 16px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 1px;
+    }
+
+    .login-btn {
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      padding: 100px 40px 60px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title {
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      margin-top: 60px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: slideUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .stat-item:nth-child(1) { animation-delay: 0.1s; }
+    .stat-item:nth-child(2) { animation-delay: 0.2s; }
+    .stat-item:nth-child(3) { animation-delay: 0.3s; }
+    .stat-item:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: white;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Content Sections */
+    .content-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Mission Cards */
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+
+    .mission-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 40px 30px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-lg);
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    .mission-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .mission-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+      font-size: 24px;
+      color: white;
+    }
+
+    .mission-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .mission-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 35px 30px;
+      border: 1px solid #e2e8f0;
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--primary-gradient);
+      transform: scaleY(0);
+      transition: transform var(--transition-base);
+    }
+
+    .feature-card:hover::before {
+      transform: scaleY(1);
+    }
+
+    .feature-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(2, 132, 199, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    .feature-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .feature-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Team Section */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      transition: all var(--transition-base);
+    }
+
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--primary);
+    }
+
+    .team-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      color: white;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+    }
+
+    .team-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .team-role {
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    .team-bio {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      background: var(--primary-gradient);
+      border-radius: var(--radius-xl);
+      padding: 80px 40px;
+      text-align: center;
+      margin: 80px auto;
+      max-width: 1000px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: var(--shadow-xl);
+      }
+      50% {
+        box-shadow: 0 20px 60px -12px rgba(2, 132, 199, 0.4);
+      }
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .cta-title {
+      font-size: 48px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .cta-description {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-button {
+      padding: 18px 36px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-button.primary {
+      background: white;
+      color: var(--primary);
+      border: none;
+    }
+
+    .cta-button.primary:hover {
+      background: #f8fafc;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button.secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .cta-button.secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: white;
+      transform: translateY(-3px);
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--secondary);
+      color: white;
+      padding: 60px 40px 30px;
+      margin-top: auto;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-section h3 {
+      font-size: 20px;
+      margin-bottom: 25px;
+      color: white;
+      font-weight: 700;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-links a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .footer-links i {
+      width: 20px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .algerian-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .flag-color {
+      width: 20px;
+      height: 12px;
+      border-radius: 2px;
+    }
+
+    .flag-green { background-color: #006233; }
+    .flag-white { background-color: white; }
+    .flag-red { background-color: #d21034; }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero-title {
+        font-size: 48px;
+      }
+      
+      .section-title {
+        font-size: 36px;
+      }
+      
+      .cta-title {
+        font-size: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .hero-section {
+        padding: 60px 20px 40px;
+      }
+      
+      .hero-title {
+        font-size: 36px;
+      }
+      
+      .hero-subtitle {
+        font-size: 18px;
+      }
+      
+      .content-section {
+        padding: 60px 20px;
+      }
+      
+      .section-title {
+        font-size: 32px;
+      }
+      
+      .stats-container {
+        gap: 40px;
+      }
+      
+      .stat-number {
+        font-size: 36px;
+      }
+      
+      .cta-section {
+        padding: 60px 20px;
+        margin: 60px 20px;
+      }
+      
+      .cta-title {
+        font-size: 32px;
+      }
+      
+      .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .cta-button {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 28px;
+      }
+      
+      .stat-number {
+        font-size: 30px;
+      }
+      
+      .mission-grid, .features-grid, .team-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+      }
+    }
+
+    /* Accessibility */
+    *:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Scroll Animation */
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Algerian Pattern Overlay */
+    .algerian-pattern {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.05;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(var(--primary) 2px, transparent 2px),
+        radial-gradient(var(--primary-light) 2px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-pattern">
+    <div class="pattern-1"></div>
+    <div class="pattern-2"></div>
+    <div class="pattern-3"></div>
+    <div class="algerian-pattern"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="#" class="logo-container">
+      <div class="logo-circle">
+        <i class="fas fa-stethoscope"></i>
+      </div>
+      <div class="logo-text">Doc<span>DZ</span></div>
+    </a>
+    
+    <div class="nav-links">
+      <a href="#" class="nav-link">Home</a>
+      <a href="#" class="nav-link active">About</a>
+      <a href="#" class="nav-link">Services</a>
+      <a href="#" class="nav-link">Doctors</a>
+      <a href="#" class="nav-link">Contact</a>
+      <a href="Select.your.role.html" class="login-btn">
+        <i class="fas fa-sign-in-alt"></i>
+        Login / Register
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1 class="hero-title">Revolutionizing Healthcare in Algeria</h1>
+    <p class="hero-subtitle">
+      Doc DZ is Algeria's premier digital healthcare platform, connecting patients with trusted medical professionals across the nation. We're building a healthier Algeria through innovation and technology.
+    </p>
+    
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-user-md"></i>
+        </div>
+        <div class="stat-number" data-count="5000">0</div>
+        <div class="stat-label">Certified Doctors</div>
+      </div>
+      
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-hospital-user"></i>
+        </div>
+        <div class="stat-number" data-count="250000">0</div>
+        <div class="stat-label">Patients Served</div>
+      </div>
+      
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-clinic-medical"></i>
+        </div>
+        <div class="stat-number" data-count="48">0</div>
+        <div class="stat-label">Wilayas Covered</div>
+      </div>
+      
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-number" data-count="24">0</div>
+        <div class="stat-label">24/7 Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Mission Section -->
+  <section class="content-section">
+    <div class="section-header animate-on-scroll">
+      <h2 class="section-title">Our Mission & Vision</h2>
+      <p class="section-subtitle">We're committed to transforming healthcare accessibility across Algeria through digital innovation</p>
+    </div>
+    
+    <div class="mission-grid">
+      <div class="mission-card animate-on-scroll">
+        <div class="mission-icon">
+          <i class="fas fa-crosshairs"></i>
+        </div>
+        <h3 class="mission-title">Our Mission</h3>
+        <p class="mission-description">
+          To provide every Algerian with immediate access to quality healthcare through a secure, user-friendly digital platform that bridges the gap between patients and medical professionals.
+        </p>
+      </div>
+      
+      <div class="mission-card animate-on-scroll">
+        <div class="mission-icon">
+          <i class="fas fa-eye"></i>
+        </div>
+        <h3 class="mission-title">Our Vision</h3>
+        <p class="mission-description">
+          To become Algeria's leading digital healthcare ecosystem, recognized for excellence in patient care, medical collaboration, and healthcare innovation by 2030.
+        </p>
+      </div>
+      
+      <div class="mission-card animate-on-scroll">
+        <div class="mission-icon">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <h3 class="mission-title">Our Values</h3>
+        <p class="mission-description">
+          Integrity, innovation, compassion, and excellence guide every aspect of our platform. We believe in ethical, patient-centered care that respects Algerian cultural values.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="content-section" style="background: rgba(2, 132, 199, 0.02);">
+    <div class="section-header animate-on-scroll">
+      <h2 class="section-title">Why Choose Doc DZ?</h2>
+      <p class="section-subtitle">Experience the future of Algerian healthcare with our comprehensive platform</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-header">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="feature-title">Secure & Private</h3>
+        </div>
+        <p class="feature-description">
+          Your health data is protected with 256-bit SSL encryption and complies with Algerian healthcare privacy regulations.
+        </p>
+      </div>
+      
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-header">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3 class="feature-title">Instant Access</h3>
+        </div>
+        <p class="feature-description">
+          Connect with certified doctors in minutes, not days. Emergency consultations available 24/7.
+        </p>
+      </div>
+      
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-header">
+          <div class="feature-icon">
+            <i class="fas fa-prescription"></i>
+          </div>
+          <h3 class="feature-title">Digital Prescriptions</h3>
+        </div>
+        <p class="feature-description">
+          Receive and share digital prescriptions with pharmacies across Algeria. Medication tracking included.
+        </p>
+      </div>
+      
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-header">
+          <div class="feature-icon">
+            <i class="fas fa-language"></i>
+          </div>
+          <h3 class="feature-title">Multilingual Support</h3>
+        </div>
+        <p class="feature-description">
+          Platform available in Arabic, French, and English to serve all Algerians effectively.
+        </p>
+      </div>
+      
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-header">
+          <div class="feature-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="feature-title">Mobile First</h3>
+        </div>
+        <p class="feature-description">
+          Access healthcare anywhere with our mobile-optimized platform. Lightweight for low-bandwidth areas.
+        </p>
+      </div>
+      
+      <div class="feature-card animate-on-scroll">
+        <div class="feature-header">
+          <div class="feature-icon">
+            <i class="fas fa-heartbeat"></i>
+          </div>
+          <h3 class="feature-title">Health Tracking</h3>
+        </div>
+        <p class="feature-description">
+          Monitor your health metrics, appointment history, and medication schedules in one place.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="content-section">
+    <div class="section-header animate-on-scroll">
+      <h2 class="section-title">Meet Our Leadership</h2>
+      <p class="section-subtitle">Expert medical professionals and technologists dedicated to Algerian healthcare</p>
+    </div>
+    
+    <div class="team-grid">
+      <div class="team-card animate-on-scroll">
+        <div class="team-avatar">د.م</div>
+        <h3 class="team-name">Dr. Mohamed Amine</h3>
+        <div class="team-role">Chief Medical Officer</div>
+        <p class="team-bio">15+ years in cardiology. Former head of Cardiology at CHU Mustapha, Algiers.</p>
+      </div>
+      
+      <div class="team-card animate-on-scroll">
+        <div class="team-avatar">د.ف</div>
+        <h3 class="team-name">Dr. Fatima Zohra</h3>
+        <div class="team-role">Head of Telemedicine</div>
+        <p class="team-bio">Pioneer in Algerian telemedicine. PhD in Medical Informatics from USTHB.</p>
+      </div>
+      
+      <div class="team-card animate-on-scroll">
+        <div class="team-avatar">ا.ي</div>
+        <h3 class="team-name">Prof. Yacine</h3>
+        <div class="team-role">Technology Director</div>
+        <p class="team-bio">Former Google engineer. Leading Algeria's health tech innovation since 2018.</p>
+      </div>
+      
+      <div class="team-card animate-on-scroll">
+        <div class="team-avatar">د.س</div>
+        <h3 class="team-name">Dr. Samira</h3>
+        <div class="team-role">Pharmacy Integration Lead</div>
+        <p class="team-bio">Pharmacist with 20+ years experience. National pharmacy network coordinator.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section animate-on-scroll">
+    <div class="cta-content">
+      <h2 class="cta-title">Join Algeria's Healthcare Revolution</h2>
+      <p class="cta-description">
+        Whether you're a patient seeking care, a doctor expanding your practice, or a pharmacist modernizing your services, Doc DZ has a place for you in Algeria's digital healthcare future.
+      </p>
+      
+      <div class="cta-buttons">
+        <a href="Select.your.role.html" class="cta-button primary">
+          <i class="fas fa-user-plus"></i>
+          Create Account
+        </a>
+        <a href="#" class="cta-button secondary">
+          <i class="fas fa-play-circle"></i>
+          Watch Demo
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Doc DZ</h3>
+        <p style="color: #cbd5e1; line-height: 1.6; margin-bottom: 20px;">
+          Algeria's premier digital healthcare platform, connecting patients with trusted medical professionals nationwide.
+        </p>
+        <div class="algerian-flag">
+          <div class="flag-color flag-green"></div>
+          <div class="flag-color flag-white"></div>
+          <div class="flag-color flag-red"></div>
+          <span>Proudly Algerian</span>
+        </div>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-chevron-right"></i> For Patients</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> For Doctors</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> For Pharmacists</a></li>
+          <li><a href="#"><i class="fas fa-chevron-right"></i> For Entrepreneurs</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> Algiers, Algeria</a></li>
+          <li><a href="tel:+213123456789"><i class="fas fa-phone"></i> +213 123 456 789</a></li>
+          <li><a href="mailto:contact@docdz.dz"><i class="fas fa-envelope"></i> contact@docdz.dz</a></li>
+          <li><a href="#"><i class="fas fa          <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-section">
+        <h3>Legal</h3>
+        <ul class="footer-links">
+          <li><a href="#"><i class="fas fa-file-contract"></i> Privacy Policy</a></li>
+          <li><a href="#"><i class="fas fa-balance-scale"></i> Terms of Service</a></li>
+          <li><a href="#"><i class="fas fa-shield-alt"></i> Security</a></li>
+          <li><a href="#"><i class="fas fa-stethoscope"></i> Medical Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="copyright">
+      <p>&copy; 2024 Doc DZ - Algerian Medical Platform. All rights reserved.</p>
+      <p style="margin-top: 5px;">Licensed by Algerian Ministry of Health • Registration No: MD-2024-ALG-001</p>
+    </div>
+  </footer>
+</body>
+</html>
+
+<script>
+  // Animated counter for statistics
+  function animateCounters() {
+    const counters = document.querySelectorAll('.stat-number');
+    
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-count'));
+      const increment = target / 50;
+      let current = 0;
+      
+      const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+          counter.textContent = Math.floor(current);
+          setTimeout(updateCounter, 40);
+        } else {
+          counter.textContent = target.toLocaleString();
+        }
+      };
+      
+      updateCounter();
+    });
+  }
+
+  // Scroll animation for elements
+  function handleScrollAnimation() {
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    
+    elements.forEach(element => {
+      const elementTop = element.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      
+      if (elementTop < windowHeight - 100) {
+        element.classList.add('visible');
+      }
+    });
+  }
+
+  // Navigation active state
+  function setActiveNavLink() {
+    const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    navLinks.forEach(link => {
+      const linkHref = link.getAttribute('href');
+      if (linkHref === currentPage || (currentPage === '' && linkHref === 'index.html')) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  // Smooth scroll for navigation links
+  function initSmoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  }
+
+  // Mobile menu toggle (responsive enhancement)
+  function initMobileMenu() {
+    const navbar = document.querySelector('.navbar');
+    const navLinks = document.querySelector('.nav-links');
+    
+    // Create mobile menu button
+    if (window.innerWidth <= 768) {
+      const menuBtn = document.createElement('button');
+      menuBtn.className = 'mobile-menu-btn';
+      menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+      menuBtn.style.cssText = `
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1001;
+      `;
+      
+      menuBtn.addEventListener('click', () => {
+        navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+      });
+      
+      // Only add if not already present
+      if (!document.querySelector('.mobile-menu-btn')) {
+        navbar.style.position = 'relative';
+        navbar.appendChild(menuBtn);
+      }
+      
+      // Hide nav links by default on mobile
+      navLinks.style.display = 'none';
+      navLinks.style.flexDirection = 'column';
+      navLinks.style.position = 'absolute';
+      navLinks.style.top = '100%';
+      navLinks.style.left = '0';
+      navLinks.style.right = '0';
+      navLinks.style.background = 'var(--card-bg)';
+      navLinks.style.backdropFilter = 'blur(20px)';
+      navLinks.style.padding = '20px';
+      navLinks.style.borderRadius = '0 0 var(--radius-lg) var(--radius-lg)';
+      navLinks.style.boxShadow = 'var(--shadow-lg)';
+      navLinks.style.zIndex = '1000';
+    } else {
+      // Remove mobile menu button on desktop
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      if (menuBtn) menuBtn.remove();
+      navLinks.style.cssText = '';
+    }
+  }
+
+  // Initialize everything when page loads
+  document.addEventListener('DOMContentLoaded', () => {
+    // Start counter animation
+    setTimeout(animateCounters, 300);
+    
+    // Set active navigation link
+    setActiveNavLink();
+    
+    // Initialize smooth scrolling
+    initSmoothScroll();
+    
+    // Initialize mobile menu
+    initMobileMenu();
+    
+    // Trigger scroll animation once
+    handleScrollAnimation();
+    
+    // Add scroll event listener
+    window.addEventListener('scroll', handleScrollAnimation);
+    
+    // Add resize listener for mobile menu
+    window.addEventListener('resize', initMobileMenu);
+    
+    // Add hover effect for mission cards
+    const missionCards = document.querySelectorAll('.mission-card');
+    missionCards.forEach(card => {
+      card.addEventListener('mouseenter', () => {
+        card.style.transform = 'translateY(-10px)';
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0)';
+      });
+    });
+    
+    // Add click effect for CTA buttons
+    const ctaButtons = document.querySelectorAll('.cta-button');
+    ctaButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        if (button.getAttribute('href') === '#') {
+          e.preventDefault();
+          // Create a simple modal for demo video
+          const modal = document.createElement('div');
+          modal.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+          `;
+          
+          modal.innerHTML = `
+            <div style="background: white; padding: 30px; border-radius: var(--radius-lg); max-width: 600px; width: 100%; position: relative;">
+              <button style="position: absolute; top: 10px; right: 10px; background: none; border: none; font-size: 24px; cursor: pointer; color: var(--text-secondary);">&times;</button>
+              <h3 style="margin-bottom: 20px; color: var(--text-primary);">Doc DZ Platform Demo</h3>
+              <div style="background: #f1f5f9; padding: 20px; border-radius: var(--radius-md); text-align: center;">
+                <i class="fas fa-video" style="font-size: 48px; color: var(--primary); margin-bottom: 20px; display: block;"></i>
+                <p style="color: var(--text-secondary); margin-bottom: 20px;">Demo video would play here. This is a placeholder for the actual demo video.</p>
+                <button style="background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: var(--radius-md); cursor: pointer; font-weight: 600;">
+                  <i class="fas fa-play"></i> Play Demo
+                </button>
+              </div>
+            </div>
+          `;
+          
+          document.body.appendChild(modal);
+          
+          // Close modal on X click or outside click
+          modal.querySelector('button').addEventListener('click', () => {
+            document.body.removeChild(modal);
+          });
+          
+          modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+              document.body.removeChild(modal);
+            }
+          });
+        }
+      });
+    });
+  });
+
+  // Add keyboard navigation support
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const modal = document.querySelector('.modal-backdrop');
+      if (modal) modal.remove();
+    }
+    
+    // Tab key navigation focus styles
+    if (e.key === 'Tab') {
+      document.body.classList.add('keyboard-navigation');
+    }
+  });
+
+  // Add CSS for keyboard navigation
+  const keyboardNavStyles = document.createElement('style');
+  keyboardNavStyles.textContent = `
+    .keyboard-navigation *:focus {
+      outline: 3px solid var(--primary) !important;
+      outline-offset: 2px !important;
+    }
+  `;
+  document.head.appendChild(keyboardNavStyles);
+</script>

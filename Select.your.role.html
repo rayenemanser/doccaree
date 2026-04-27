@@ -1,0 +1,843 @@
+ <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medical Platform - Role Selection</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    /* CSS Variables from Login Page */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+      --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 50px -12px rgba(0, 132, 199, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 30px;
+      --transition-fast: 0.15s ease;
+      --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    /* Animated Background from Login Page */
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .pattern-1, .pattern-2, .pattern-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .pattern-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+      top: -150px;
+      right: -100px;
+      animation: float 25s ease-in-out infinite;
+    }
+
+    .pattern-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      bottom: -100px;
+      left: -50px;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+
+    .pattern-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-dark);
+      top: 50%;
+      right: 20%;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-20px, 20px) scale(1.05);
+      }
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 0 20px;
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 0 0 16px 0;
+      letter-spacing: -0.5px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--text-secondary);
+      margin: 0;
+      font-weight: 400;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+      animation: fadeInDown 0.8s ease-out 0.1s;
+      animation-fill-mode: both;
+    }
+
+    .roles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+      padding: 0 20px;
+    }
+
+    .role-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-xl);
+      padding: 40px 30px;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      transition: all var(--transition-base);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .role-card:nth-child(1) { animation-delay: 0.1s; }
+    .role-card:nth-child(2) { animation-delay: 0.2s; }
+    .role-card:nth-child(3) { animation-delay: 0.3s; }
+    .role-card:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .role-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+      transform: scaleX(0);
+      transition: transform var(--transition-base);
+    }
+
+    .role-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px -12px rgba(0, 132, 199, 0.35);
+    }
+
+    .role-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .role-icon {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+      position: relative;
+      overflow: hidden;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .role-icon::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .role-icon svg {
+      width: 36px;
+      height: 36px;
+      color: #ffffff;
+      position: relative;
+      z-index: 2;
+    }
+
+    .role-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 16px 0;
+      text-align: center;
+      letter-spacing: -0.3px;
+    }
+
+    .role-description {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin: 0 0 32px 0;
+      text-align: center;
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .role-button {
+      width: 100%;
+      padding: 16px 24px;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: -0.2px;
+    }
+
+    .role-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left var(--transition-slow);
+    }
+
+    .role-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(2, 132, 199, 0.4);
+    }
+
+    .role-button:hover::before {
+      left: 100%;
+    }
+
+    .role-button:active {
+      transform: translateY(0);
+    }
+
+    .role-button i {
+      font-size: 18px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--text-tertiary);
+      font-size: 14px;
+      margin-top: 40px;
+      padding: 30px 20px;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--card-border);
+      animation: fadeIn 1s ease-out 0.5s;
+      animation-fill-mode: both;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color var(--transition-fast);
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .footer a:hover {
+      color: var(--primary-dark);
+      background: rgba(2, 132, 199, 0.1);
+      text-decoration: none;
+    }
+
+    .security-indicator {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 30px;
+      padding: 16px;
+      background: rgba(2, 132, 199, 0.05);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(2, 132, 199, 0.1);
+    }
+
+    .security-indicator i {
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .security-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Success Message from Login Page */
+    .success-message {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      color: var(--success);
+      padding: 16px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      z-index: 1000;
+      animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      max-width: 400px;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .success-message.show {
+      display: flex;
+    }
+
+    .success-message i {
+      font-size: 20px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .roles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-title {
+        font-size: 36px;
+      }
+
+      .subtitle {
+        font-size: 16px;
+      }
+
+      .roles-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .role-card {
+        padding: 32px 24px;
+      }
+
+      .role-icon {
+        width: 70px;
+        height: 70px;
+      }
+
+      .role-icon svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .success-message {
+        top: 20px;
+        right: 20px;
+        left: 20px;
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .main-title {
+        font-size: 28px;
+      }
+
+      .role-title {
+        font-size: 22px;
+      }
+
+      .role-button {
+        padding: 14px 20px;
+        font-size: 15px;
+      }
+
+      .footer {
+        padding: 24px 16px;
+      }
+    }
+
+    /* Accessibility */
+    *:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Loading animation for buttons */
+    .role-button.loading .button-text {
+      opacity: 0;
+    }
+
+    .role-button.loading .spinner {
+      display: block;
+    }
+
+    .role-button .spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Notification system from login page */
+    .custom-notification {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-xl);
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      min-width: 300px;
+      max-width: 400px;
+      border-left: 4px solid var(--primary);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .notification-success { border-left-color: #10b981; }
+    .notification-error { border-left-color: #ef4444; }
+    .notification-info { border-left-color: var(--primary); }
+    .notification-warning { border-left-color: #f59e0b; }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-pattern">
+    <div class="pattern-1"></div>
+    <div class="pattern-2"></div>
+    <div class="pattern-3"></div>
+  </div>
+
+  <div class="main-container">
+    <header class="header">
+      <h1 class="main-title" id="main-title">Welcome Back</h1>
+      <p class="subtitle" id="subtitle">Select your role to access the medical platform</p>
+    </header>
+    
+    <div class="roles-grid">
+      <!-- Doctor Card -->
+      <div class="role-card">
+        <div class="role-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <h2 class="role-title" id="doctor-title">Doctor</h2>
+        <p class="role-description" id="doctor-description">Access patient records, manage appointments, and prescribe medications</p>
+        <button class="role-button" onclick="selectRole('doctor')">
+          <i class="fas fa-user-md"></i>
+          <span class="button-text">Continue as Doctor</span>
+          <div class="spinner"></div>
+        </button>
+      </div>
+      
+      <!-- Patient Card -->
+      <div class="role-card">
+        <div class="role-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+        </div>
+        <h2 class="role-title" id="patient-title">Patient</h2>
+        <p class="role-description" id="patient-description">View your medical history, book appointments, and track prescriptions</p>
+        <button class="role-button" onclick="selectRole('patient')">
+          <i class="fas fa-user-injured"></i>
+          <span class="button-text">Continue as Patient</span>
+          <div class="spinner"></div>
+        </button>
+      </div>
+      
+      <!-- Pharmacie Card -->
+      <div class="role-card">
+        <div class="role-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+          </svg>
+        </div>
+        <h2 class="role-title" id="pharmacie-title">Doctor en Pharmacie</h2>
+        <p class="role-description" id="pharmacie-description">Manage pharmacy inventory, process prescriptions, and track orders</p>
+        <button class="role-button" onclick="selectRole('pharmacie')">
+          <i class="fas fa-pills"></i>
+          <span class="button-text">Continue as Pharmacie</span>
+          <div class="spinner"></div>
+        </button>
+      </div>
+      
+       
+    
+    <!-- Security Indicator from Login Page -->
+    <div class="security-indicator">
+      <i class="fas fa-shield-check"></i>
+      <div class="security-text">
+        🔒 Your data is secured with 256-bit SSL encryption
+      </div>
+    </div>
+    
+    <footer class="footer">
+      <p id="footer-text">By continuing, you agree to our <a href="#" target="_blank" rel="noopener noreferrer">Terms of Service</a> and <a href="#" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
+    </footer>
+  </div>
+  
+  <div class="success-message" id="success-message">
+    <i class="fas fa-check-circle"></i>
+    <span></span>
+  </div>
+  
+  <script>
+    const defaultConfig = {
+      main_title: "Welcome Back",
+      subtitle: "Select your role to access the medical platform",
+      doctor_title: "Doctor",
+      doctor_description: "Access patient records, manage appointments, and prescribe medications",
+      patient_title: "Patient",
+      patient_description: "View your medical history, book appointments, and track prescriptions",
+      pharmacie_title: "Doctor en Pharmacie",
+      pharmacie_description: "Manage pharmacy inventory, process prescriptions, and track orders",
+      entrepreneur_title: "Entrepreneur de Medicament",
+      entrepreneur_description: "Manage medication supply, track distribution, and oversee operations",
+      footer_text: "By continuing, you agree to our <a href='#' target='_blank' rel='noopener noreferrer'>Terms of Service</a> and <a href='#' target='_blank' rel='noopener noreferrer'>Privacy Policy</a>",
+      background_color: "#f8fafc",
+      secondary_color: "#e2e8f0",
+      text_color: "#1e293b",
+      card_color: "rgba(255, 255, 255, 0.95)",
+      accent_color: "#0284c7"
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+      document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+      document.getElementById('doctor-title').textContent = config.doctor_title || defaultConfig.doctor_title;
+      document.getElementById('doctor-description').textContent = config.doctor_description || defaultConfig.doctor_description;
+      document.getElementById('patient-title').textContent = config.patient_title || defaultConfig.patient_title;
+      document.getElementById('patient-description').textContent = config.patient_description || defaultConfig.patient_description;
+      document.getElementById('pharmacie-title').textContent = config.pharmacie_title || defaultConfig.pharmacie_title;
+      document.getElementById('pharmacie-description').textContent = config.pharmacie_description || defaultConfig.pharmacie_description;
+      document.getElementById('entrepreneur-title').textContent = config.entrepreneur_title || defaultConfig.entrepreneur_title;
+      document.getElementById('entrepreneur-description').textContent = config.entrepreneur_description || defaultConfig.entrepreneur_description;
+      document.getElementById('footer-text').innerHTML = config.footer_text || defaultConfig.footer_text;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      document.documentElement.style.setProperty('--background', `linear-gradient(135deg, ${backgroundColor} 0%, ${secondaryColor} 100%)`);
+    }
+
+    // Enhanced notification system from login page
+    function createNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `custom-notification notification-${type}`;
+      
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+      
+      const colors = {
+        success: '#10b981',
+        error: '#ef4444',
+        info: 'var(--primary)',
+        warning: '#f59e0b'
+      };
+      
+      notification.innerHTML = `
+        <div class="notification-icon" style="color: ${colors[type]}">
+          <i class="fas ${icons[type]}"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-message">${message}</div>
+        </div>
+        <button class="notification-close">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+      
+      // Close button functionality
+      notification.querySelector('.notification-close').addEventListener('click', () => {
+        notification.style.transform = 'translateX(120%)';
+        setTimeout(() => notification.remove(), 300);
+      });
+      
+      // Auto-remove after 5 seconds
+      const timeout = setTimeout(() => {
+        notification.style.transform = 'translateX(120%)';
+        setTimeout(() => notification.remove(), 300);
+      }, 5000);
+      
+      // Pause timeout on hover
+      notification.addEventListener('mouseenter', () => clearTimeout(timeout));
+      notification.addEventListener('mouseleave', () => {
+        const newTimeout = setTimeout(() => {
+          notification.style.transform = 'translateX(120%)';
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+        notification.dataset.timeout = newTimeout;
+      });
+    }
+
+    async function selectRole(role) {
+      const roleMap = {
+        doctor: { title: "Doctor Dashboard", page: "create.profiele.doctor.html" },
+        patient: { title: "Patient Dashboard", page: "Create.patient.html" },
+        pharmacie: { title: "Pharmacie Dashboard", page: "create.pharmacie.html" },
+        entrepreneur: { title: "Entrepreneur Dashboard", page: "entrepreneur.html" }
+      };
+
+      const roleInfo = roleMap[role];
+      const button = event.currentTarget;
+      const originalContent = button.innerHTML;
+      
+      // Add loading state
+      button.classList.add('loading');
+      button.disabled = true;
+
+      const message = document.getElementById('success-message');
+      message.querySelector('span').textContent = `✓ Redirecting to ${roleInfo.title}...`;
+      message.classList.add('show');
+
+      // Simulate loading delay
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      // Remove loading state
+      button.classList.remove('loading');
+      button.disabled = false;
+      button.innerHTML = originalContent;
+
+      // Show notification
+      createNotification(`Access granted! Redirecting to ${roleInfo.title}...`, 'success');
+
+      // Actual redirect
+      setTimeout(() => {
+        window.location.href = roleInfo.page;
+      }, 2000);
+    }
+
+    // Keyboard shortcuts from login page
+    document.addEventListener('keydown', function(e) {
+      // Escape to close notifications
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.custom-notification').forEach(n => {
+          n.style.transform = 'translateX(120%)';
+          setTimeout(() => n.remove(), 300);
+        });
+      }
+    });
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => {
+                config.secondary_color = value;
+                window.elementSdk.setConfig({ secondary_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["main_title", config.main_title || defaultConfig.main_title],
+          ["subtitle", config.subtitle || defaultConfig.subtitle],
+          ["doctor_title", config.doctor_title || defaultConfig.doctor_title],
+          ["doctor_description", config.doctor_description || defaultConfig.doctor_description],
+          ["patient_title", config.patient_title || defaultConfig.patient_title],
+          ["patient_description", config.patient_description || defaultConfig.patient_description],
+          ["pharmacie_title", config.pharmacie_title || defaultConfig.pharmacie_title],
+          ["pharmacie_description", config.pharmacie_description || defaultConfig.pharmacie_description],
+          ["entrepreneur_title", config.entrepreneur_title || defaultConfig.entrepreneur_title],
+          ["entrepreneur_description", config.entrepreneur_description || defaultConfig.entrepreneur_description],
+          ["footer_text", config.footer_text || defaultConfig.footer_text]
+        ])
+      });
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Auto-focus first button for accessibility
+      setTimeout(() => {
+        const firstButton = document.querySelector('.role-button');
+        if (firstButton) firstButton.focus();
+      }, 500);
+    });
+  </script>
+</body>
+</html>

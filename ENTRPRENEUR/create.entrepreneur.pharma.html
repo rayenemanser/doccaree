@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrepreneur Pharmacist · Registration</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    /* ===== EXACT SAME DESIGN SYSTEM ===== */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+      --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 50px -12px rgba(0, 132, 199, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 30px;
+      --transition-fast: 0.15s ease;
+      --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .pattern-1, .pattern-2, .pattern-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .pattern-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+      top: -150px;
+      right: -100px;
+      animation: float 25s ease-in-out infinite;
+    }
+
+    .pattern-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      bottom: -100px;
+      left: -50px;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+
+    .pattern-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-dark);
+      top: 50%;
+      right: 20%;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-20px, 20px) scale(1.05); }
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1200px;
+      animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .header-container {
+      background: var(--primary-gradient);
+      padding: 50px 40px 40px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .pharmacy-icon-container {
+      width: 90px;
+      height: 90px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .pharmacy-icon-container::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .pharmacy-icon {
+      font-size: 40px;
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-text h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, white, #e0f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-text p {
+      font-size: 16px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    .form-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      padding: 50px 40px 40px;
+    }
+
+    .success-notification {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--success);
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 32px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+      animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-notification.show { display: flex; }
+
+    .success-notification i { font-size: 22px; }
+
+    .form-section {
+      margin-bottom: 40px;
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .form-section:nth-child(1) { animation-delay: 0.1s; }
+    .form-section:nth-child(2) { animation-delay: 0.2s; }
+    .form-section:nth-child(3) { animation-delay: 0.3s; }
+    .form-section:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-icon::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    .section-icon i { position: relative; z-index: 2; }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .form-group { position: relative; }
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    .form-label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+      letter-spacing: -0.2px;
+    }
+
+    .form-label i {
+      color: var(--primary);
+      margin-right: 8px;
+      font-size: 14px;
+    }
+
+    .required::after {
+      content: ' *';
+      color: var(--error);
+    }
+
+    .input-container {
+      position: relative;
+      transition: all var(--transition-base);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      font-size: 18px;
+      transition: all var(--transition-base);
+      z-index: 2;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 16px 20px 16px 56px;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      transition: all var(--transition-base);
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-weight: 500;
+      letter-spacing: -0.1px;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 20px;
+      padding-right: 48px;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .form-input:focus + .input-icon, .form-textarea:focus + .input-icon, .form-select:focus + .input-icon {
+      color: var(--primary);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      background: rgba(239, 68, 68, 0.05);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--error);
+      animation: slideIn 0.3s;
+    }
+
+    .error-message.show { display: flex; }
+    .error-message i { font-size: 14px; }
+
+    .section-divider {
+      border-top: 2px solid #f1f5f9;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 100px;
+      height: 2px;
+      background: var(--primary-gradient);
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 20px;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: -0.2px;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+      margin-top: 20px;
+    }
+
+    .submit-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left var(--transition-slow);
+    }
+
+    .submit-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(2, 132, 199, 0.4);
+    }
+
+    .submit-button:hover:not(:disabled)::before { left: 100%; }
+
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .submit-button .spinner {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .submit-button.loading .button-text { opacity: 0; }
+    .submit-button.loading .spinner { display: block; }
+
+    .security-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(2, 132, 199, 0.05);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(2, 132, 199, 0.1);
+    }
+
+    .security-indicator i { color: var(--primary); font-size: 22px; }
+    .security-text { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+
+    .custom-notification {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-xl);
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      min-width: 300px;
+      max-width: 400px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .notification-success { border-left-color: #10b981; }
+    .notification-error { border-left-color: #ef4444; }
+    .notification-info { border-left-color: var(--primary); }
+
+    @media (max-width: 768px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .header-content { flex-direction: column; text-align: center; }
+      .header-text h1 { font-size: 32px; }
+      .section-header { flex-direction: column; text-align: center; }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>@view-transition { navigation: auto; }</style>
+</head>
+<body>
+  <div class="background-pattern">
+    <div class="pattern-1"></div>
+    <div class="pattern-2"></div>
+    <div class="pattern-3"></div>
+  </div>
+
+  <div class="main-container">
+    <!-- Header (adapted for entrepreneur pharmacist) -->
+    <div class="header-container">
+      <div class="header-content">
+        <div class="pharmacy-icon-container">
+          <i class="fas fa-user-tie pharmacy-icon"></i> <!-- changed icon -->
+        </div>
+        <div class="header-text">
+          <h1 id="form-title">Entrepreneur Pharmacist Registration</h1>
+          <p>Launch your independent pharmacy venture</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-container">
+      <div class="success-notification" id="success-notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="success-text">Entrepreneur profile created successfully!</span>
+      </div>
+
+      <form id="entrepreneur-form" class="space-y-8">
+        <!-- Section 1: Personal & business identity (Entrepreneur core) -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon"><i class="fas fa-user-graduate"></i></div>
+            <h2 class="section-title">Entrepreneur information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required" for="full-name"><i class="fas fa-signature"></i> Full name (owner/founder)</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-user-circle"></i></div>
+                <input type="text" id="full-name" required class="form-input" placeholder="Dr. Olivia Chen, PharmD">
+              </div>
+              <div class="error-message" id="full-name-error"><i class="fas fa-exclamation-circle"></i> Please enter your name</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label required" for="owner-license"><i class="fas fa-id-card"></i> Pharmacist license</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-file-medical"></i></div>
+                <input type="text" id="owner-license" required class="form-input" placeholder="RPH-789012">
+              </div>
+              <div class="error-message" id="owner-license-error"><i class="fas fa-exclamation-circle"></i> License required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label required" for="years-exp"><i class="fas fa-briefcase"></i> Years of experience</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-calendar-alt"></i></div>
+                <input type="number" id="years-exp" required min="0" max="60" class="form-input" placeholder="8">
+              </div>
+              <div class="error-message" id="years-exp-error"><i class="fas fa-exclamation-circle"></i> 0-60 years</div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label required" for="venture-idea"><i class="fas fa-lightbulb"></i> Pharmacy venture concept</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-store-alt"></i></div>
+                <textarea id="venture-idea" required class="form-textarea" placeholder="e.g., independent compounding pharmacy, telehealth pharmacy, medication synchronization service ..."></textarea>
+              </div>
+              <div class="error-message" id="venture-idea-error"><i class="fas fa-exclamation-circle"></i> Briefly describe your project</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <!-- Section 2: Contact & location (same design) -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <h2 class="section-title">Contact & location (planned / current)</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required" for="email"><i class="fas fa-envelope"></i> Email address</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-at"></i></div>
+                <input type="email" id="email" required class="form-input" placeholder="olivia.chen@epharm.com">
+              </div>
+              <div class="error-message" id="email-error"><i class="fas fa-exclamation-circle"></i> Valid email required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label required" for="phone"><i class="fas fa-phone"></i> Phone</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-phone-alt"></i></div>
+                <input type="tel" id="phone" required class="form-input" placeholder="+1 (415) 555-0198">
+              </div>
+              <div class="error-message" id="phone-error"><i class="fas fa-exclamation-circle"></i> Valid phone number</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="business-website"><i class="fas fa-globe"></i> Website / portfolio</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-link"></i></div>
+                <input type="url" id="business-website" class="form-input" placeholder="www.linkedin.com/in/oliviachen">
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label required" for="business-address"><i class="fas fa-map-pin"></i> Proposed business address / region</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-city"></i></div>
+                <input type="text" id="business-address" required class="form-input" placeholder="San Francisco Bay Area / 123 Market St (future)">
+              </div>
+              <div class="error-message" id="business-address-error"><i class="fas fa-exclamation-circle"></i> Address or region needed</div>
+            </div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <!-- Section 3: Entrepreneurial services & specialities -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon"><i class="fas fa-concierge-bell"></i></div>
+            <h2 class="section-title">Proposed services & niche</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required" for="core-services"><i class="fas fa-list"></i> Core pharmacy services (planned)</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-tasks"></i></div>
+                <textarea id="core-services" required class="form-textarea" placeholder="e.g. immunizations, MTM, compounding, travel health, medication adherence packaging"></textarea>
+              </div>
+              <div class="error-message" id="core-services-error"><i class="fas fa-exclamation-circle"></i> Please list planned services</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="target-market"><i class="fas fa-users"></i> Target market</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-bullseye"></i></div>
+                <input type="text" id="target-market" class="form-input" placeholder="seniors, athletes, chronic care ...">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="differentiation"><i class="fas fa-rocket"></i> Differentiation factor</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-star"></i></div>
+                <input type="text" id="differentiation" class="form-input" placeholder="24/7 telehealth, drone delivery ...">
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="tech-tools"><i class="fas fa-microscope"></i> Technology / equipment investment</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-robot"></i></div>
+                <textarea id="tech-tools" class="form-textarea" placeholder="e.g. dispensing robot, cold chain, AI inventory, patient app"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-divider"></div>
+
+        <!-- Section 4: Business stage & additional -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon"><i class="fas fa-chart-line"></i></div>
+            <h2 class="section-title">Business stage & funding</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label required" for="business-stage"><i class="fas fa-seedling"></i> Current stage</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-clock"></i></div>
+                <select id="business-stage" required class="form-select">
+                  <option value="">-- select --</option>
+                  <option value="Idea">Idea / concept</option>
+                  <option value="Planning">Planning / business plan</option>
+                  <option value="Funding">Seeking funding</option>
+                  <option value="Launch">Launching within 6 months</option>
+                  <option value="Operating">Already operating</option>
+                </select>
+              </div>
+              <div class="error-message" id="business-stage-error"><i class="fas fa-exclamation-circle"></i> Select stage</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="funding-sought"><i class="fas fa-coins"></i> Funding sought (if any)</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-dollar-sign"></i></div>
+                <input type="text" id="funding-sought" class="form-input" placeholder="$50K - $200K">
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="partners"><i class="fas fa-handshake"></i> Co-founders / partners</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-user-friends"></i></div>
+                <input type="text" id="partners" class="form-input" placeholder="if any: name, role">
+              </div>
+            </div>
+            <div class="form-group full-width">
+              <label class="form-label" for="entrepreneur-notes"><i class="fas fa-sticky-note"></i> Additional notes / pitch</label>
+              <div class="input-container">
+                <div class="input-icon"><i class="fas fa-edit"></i></div>
+                <textarea id="entrepreneur-notes" class="form-textarea" placeholder="Anything else? previous startup experience, mission, etc."></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="security-indicator">
+          <i class="fas fa-shield-check"></i>
+          <div class="security-text">🔒 Your venture data is encrypted — shared only with selected partners upon approval</div>
+        </div>
+
+        <button type="submit" class="submit-button" id="submit-button">
+          <span class="button-text"><i class="fas fa-user-tie"></i> Register as entrepreneur pharmacist</span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      const defaultConfig = {
+        form_title: "Entrepreneur Pharmacist Registration",
+        submit_button_text: "Register as entrepreneur pharmacist",
+        success_message: "Entrepreneur profile created successfully!",
+        background_color: "#f8fafc",
+        secondary_color: "#e2e8f0",
+        card_background: "rgba(255, 255, 255, 0.95)",
+        primary_blue: "#0284c7",
+        text_primary: "#1e293b",
+        font_family: "Inter, sans-serif",
+        font_size: 16
+      };
+
+      let recordCount = 0;
+      const dataHandler = { onDataChanged(data) { recordCount = data.length; } };
+
+      function createNotification(message, type = 'info') {
+        const notification = document.createElement('div');
+        notification.className = `custom-notification notification-${type}`;
+        const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', info: 'fa-info-circle' };
+        const colors = { success: '#10b981', error: '#ef4444', info: 'var(--primary)' };
+        notification.innerHTML = `
+          <div class="notification-icon" style="color: ${colors[type]}"><i class="fas ${icons[type]}"></i></div>
+          <div class="notification-content"><div class="notification-message">${message}</div></div>
+          <button class="notification-close"><i class="fas fa-times"></i></button>
+        `;
+        document.body.appendChild(notification);
+        setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+        notification.querySelector('.notification-close').addEventListener('click', () => {
+          notification.style.transform = 'translateX(120%)';
+          setTimeout(() => notification.remove(), 300);
+        });
+        setTimeout(() => {
+          notification.style.transform = 'translateX(120%)';
+          setTimeout(() => notification.remove(), 300);
+        }, 5000);
+      }
+
+      async function onConfigChange(config) {
+        const customFont = config.font_family || defaultConfig.font_family;
+        document.body.style.fontFamily = `${customFont}, Inter, sans-serif`;
+        const bg = config.background_color || defaultConfig.background_color;
+        const sec = config.secondary_color || defaultConfig.secondary_color;
+        document.documentElement.style.setProperty('--background', `linear-gradient(135deg, ${bg} 0%, ${sec} 100%)`);
+        document.documentElement.style.setProperty('--card-bg', config.card_background || defaultConfig.card_background);
+        document.documentElement.style.setProperty('--primary', config.primary_blue || defaultConfig.primary_blue);
+        document.getElementById('form-title').textContent = config.form_title || defaultConfig.form_title;
+        const submitBtn = document.getElementById('submit-button');
+        const span = submitBtn.querySelector('.button-text');
+        if (span) span.innerHTML = `<i class="fas fa-user-tie"></i> ${config.submit_button_text || defaultConfig.submit_button_text}`;
+        document.getElementById('success-text').textContent = config.success_message || defaultConfig.success_message;
+        const fs = config.font_size || 16;
+        const style = document.createElement('style');
+        style.id = 'dynamic-font-size';
+        style.textContent = `
+          .header-text h1 { font-size: ${fs * 2.25}px; }
+          .header-text p { font-size: ${fs}px; }
+          .section-title { font-size: ${fs * 1.5}px; }
+          .form-label { font-size: ${fs * 0.875}px; }
+          .form-input, .form-textarea, .form-select { font-size: ${fs * 0.9375}px; }
+          .submit-button { font-size: ${fs}px; }
+        `;
+        const existing = document.getElementById('dynamic-font-size');
+        if (existing) existing.remove();
+        document.head.appendChild(style);
+      }
+
+      async function initializeApp() {
+        if (window.dataSdk) await window.dataSdk.init(dataHandler);
+        if (window.elementSdk) {
+          window.elementSdk.init({
+            defaultConfig,
+            onConfigChange,
+            mapToCapabilities: (config) => ({
+              recolorables: [
+                { get: () => config.background_color, set: v => window.elementSdk.setConfig({ background_color: v }) },
+                { get: () => config.secondary_color, set: v => window.elementSdk.setConfig({ secondary_color: v }) },
+                { get: () => config.card_background, set: v => window.elementSdk.setConfig({ card_background: v }) },
+                { get: () => config.primary_blue, set: v => window.elementSdk.setConfig({ primary_blue: v }) }
+              ],
+              fontEditable: { get: () => config.font_family, set: v => window.elementSdk.setConfig({ font_family: v }) },
+              fontSizeable: { get: () => config.font_size, set: v => window.elementSdk.setConfig({ font_size: v }) }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+              ["form_title", config.form_title],
+              ["submit_button_text", config.submit_button_text],
+              ["success_message", config.success_message]
+            ])
+          });
+          await onConfigChange(window.elementSdk.config);
+        }
+        setupFormHandler();
+      }
+
+      function validateEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+      function validatePhone(p) { return /^[\+]?[0-9]{10,15}$/.test(p.replace(/[^\d+]/g, '')); }
+
+      function setupFormHandler() {
+        const form = document.getElementById('entrepreneur-form');
+        const submitBtn = document.getElementById('submit-button');
+        const successNotif = document.getElementById('success-notification');
+
+        const emailInp = document.getElementById('email');
+        const phoneInp = document.getElementById('phone');
+        emailInp?.addEventListener('input', function() {
+          const err = document.getElementById('email-error');
+          if (this.value && !validateEmail(this.value)) err?.classList.add('show');
+          else err?.classList.remove('show');
+        });
+        phoneInp?.addEventListener('input', function() {
+          const err = document.getElementById('phone-error');
+          if (this.value && !validatePhone(this.value)) err?.classList.add('show');
+          else err?.classList.remove('show');
+        });
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          let isValid = true;
+          const required = form.querySelectorAll('[required]');
+          required.forEach(f => {
+            const err = document.getElementById(f.id + '-error');
+            if (!f.value.trim()) {
+              err?.classList.add('show');
+              isValid = false;
+            } else {
+              if (f.id === 'email' && !validateEmail(f.value)) {
+                document.getElementById('email-error')?.classList.add('show'); isValid = false;
+              } else if (f.id === 'phone' && !validatePhone(f.value)) {
+                document.getElementById('phone-error')?.classList.add('show'); isValid = false;
+              } else {
+                err?.classList.remove('show');
+              }
+            }
+          });
+
+          if (!isValid) {
+            createNotification('Please complete required fields correctly.', 'error');
+            return;
+          }
+          if (recordCount >= 999) {
+            createNotification('Maximum profiles (999) reached.', 'error');
+            return;
+          }
+
+          submitBtn.classList.add('loading');
+          submitBtn.disabled = true;
+
+          const formData = {
+            full_name: document.getElementById('full-name')?.value,
+            owner_license: document.getElementById('owner-license')?.value,
+            years_exp: document.getElementById('years-exp')?.value,
+            venture_idea: document.getElementById('venture-idea')?.value,
+            email: emailInp?.value,
+            phone: phoneInp?.value,
+            business_website: document.getElementById('business-website')?.value,
+            business_address: document.getElementById('business-address')?.value,
+            core_services: document.getElementById('core-services')?.value,
+            target_market: document.getElementById('target-market')?.value,
+            differentiation: document.getElementById('differentiation')?.value,
+            tech_tools: document.getElementById('tech-tools')?.value,
+            business_stage: document.getElementById('business-stage')?.value,
+            funding_sought: document.getElementById('funding-sought')?.value,
+            partners: document.getElementById('partners')?.value,
+            entrepreneur_notes: document.getElementById('entrepreneur-notes')?.value,
+            submitted_at: new Date().toISOString()
+          };
+
+          await new Promise(r => setTimeout(r, 1500));
+
+          if (window.dataSdk) {
+            const result = await window.dataSdk.create(formData);
+            if (result.isOk) {
+              successNotif.classList.add('show');
+              createNotification(window.elementSdk?.config?.success_message || defaultConfig.success_message, 'success');
+              setTimeout(() => {
+                form.reset();
+                successNotif.classList.remove('show');
+                submitBtn.classList.remove('loading');
+                submitBtn.disabled = false;
+                const span = submitBtn.querySelector('.button-text');
+                if (span) span.innerHTML = `<i class="fas fa-user-tie"></i> ${window.elementSdk?.config?.submit_button_text || defaultConfig.submit_button_text}`;
+              }, 3000);
+            } else {
+              createNotification('Submission failed, try again.', 'error');
+              submitBtn.classList.remove('loading');
+              submitBtn.disabled = false;
+            }
+          } else {
+            // demo fallback
+            successNotif.classList.add('show');
+            createNotification('Demo: entrepreneur profile saved', 'success');
+            setTimeout(() => {
+              form.reset();
+              successNotif.classList.remove('show');
+              submitBtn.classList.remove('loading');
+              submitBtn.disabled = false;
+            }, 2500);
+          }
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => document.querySelector('.form-input')?.focus(), 500);
+        initializeApp();
+      });
+    })();
+  </script>
+</body>
+</html>

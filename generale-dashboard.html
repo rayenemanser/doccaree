@@ -1,0 +1,3194 @@
+ <!doctype html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doc DZ - Medical Platform</title>
+  <meta name="description" content="Doc DZ - Premier platforme médicale en Algérie. Consultation à distance, prise de rendez-vous, services de santé 24/7.">
+  <meta name="keywords" content="médecin Algérie, santé Algérie, consultation en ligne, docteur Alger, télémedecine Algérie, CNAM, santé digitale">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow">
+  <meta name="google" content="notranslate">
+  <meta property="og:locale" content="ar_DZ">
+  <meta property="og:locale:alternate" content="fr_DZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="theme-color" content="#0284c7">
+  
+  <!-- Structured data for medical business -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "Doc DZ",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "DZ",
+      "addressRegion": "Algiers"
+    },
+    "telephone": "+213-XXX-XXXXXX",
+    "medicalSpecialty": ["General Medicine", "Dentistry", "Pharmacy"],
+    "priceRange": "$$",
+    "openingHours": "Mo-Fr 09:00-18:00",
+    "currenciesAccepted": "DZD, EUR"
+  }
+  </script>
+
+  <!-- إضافة أنماط بديلة تعمل بدون إنترنت -->
+  <style id="fallback-styles">
+    /* أنماط احتياطية لـ Tailwind CSS تعمل بدون إنترنت */
+    .hidden { display: none !important; }
+    .flex { display: flex !important; }
+    .grid { display: grid !important; }
+    .block { display: block !important; }
+    .inline-block { display: inline-block !important; }
+    .inline-flex { display: inline-flex !important; }
+    
+    .fixed { position: fixed !important; }
+    .absolute { position: absolute !important; }
+    .relative { position: relative !important; }
+    .static { position: static !important; }
+    
+    .top-0 { top: 0 !important; }
+    .bottom-0 { bottom: 0 !important; }
+    .left-0 { left: 0 !important; }
+    .right-0 { right: 0 !important; }
+    
+    .w-full { width: 100% !important; }
+    .h-full { height: 100% !important; }
+    .w-12 { width: 3rem !important; }
+    .h-12 { height: 3rem !important; }
+    
+    .bg-white { background-color: white !important; }
+    .bg-gray-900 { background-color: #111827 !important; }
+    .bg-blue-600 { background-color: #2563eb !important; }
+    .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95) !important; }
+    
+    .text-white { color: white !important; }
+    .text-gray-700 { color: #374151 !important; }
+    .text-gray-900 { color: #111827 !important; }
+    .text-2xl { font-size: 1.5rem !important; }
+    .text-sm { font-size: 0.875rem !important; }
+    
+    .font-bold { font-weight: 700 !important; }
+    .font-semibold { font-weight: 600 !important; }
+    .font-medium { font-weight: 500 !important; }
+    
+    .px-6 { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+    .py-2 { padding-top: 0.5rem !important; padding-bottom: 0.5rem !important; }
+    .p-4 { padding: 1rem !important; }
+    .gap-5 { gap: 1.25rem !important; }
+    
+    .rounded-lg { border-radius: 0.5rem !important; }
+    .rounded-xl { border-radius: 0.75rem !important; }
+    .rounded-full { border-radius: 9999px !important; }
+    
+    .border { border-width: 1px !important; }
+    .border-gray-300 { border-color: #d1d5db !important; }
+    .border-b { border-bottom-width: 1px !important; }
+    
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important; }
+    
+    .items-center { align-items: center !important; }
+    .justify-between { justify-content: space-between !important; }
+    .justify-center { justify-content: center !important; }
+    
+    .mx-auto { margin-left: auto !important; margin-right: auto !important; }
+    .max-w-6xl { max-width: 72rem !important; }
+    
+    .z-50 { z-index: 50 !important; }
+    
+    /* أنماط Flexbox و Grid الأساسية */
+    .flex-col { flex-direction: column !important; }
+    .flex-row { flex-direction: row !important; }
+    .flex-wrap { flex-wrap: wrap !important; }
+    
+    .gap-2 { gap: 0.5rem !important; }
+    .gap-3 { gap: 0.75rem !important; }
+    .gap-4 { gap: 1rem !important; }
+    .gap-8 { gap: 2rem !important; }
+    
+    /* أنماط النص الأساسية */
+    .text-center { text-align: center !important; }
+    .text-left { text-align: left !important; }
+    
+    /* أنماط المسافات */
+    .mt-4 { margin-top: 1rem !important; }
+    .mb-4 { margin-bottom: 1rem !important; }
+    .ml-4 { margin-left: 1rem !important; }
+    .mr-4 { margin-right: 1rem !important; }
+    
+    /* أنماط الحجم */
+    .w-10 { width: 2.5rem !important; }
+    .h-10 { height: 2.5rem !important; }
+    .w-8 { width: 2rem !important; }
+    .h-8 { height: 2rem !important; }
+    
+    /* أنماط الاستجابة */
+    @media (max-width: 768px) {
+      .md\:hidden { display: none !important; }
+      .md\:flex { display: flex !important; }
+    }
+  </style>
+
+  <!-- محاولة تحميل Tailwind من CDN، مع خطة احتياطية -->
+  <script>
+    // محاولة تحميل Tailwind مع مهلة
+    function loadTailwind() {
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.tailwindcss.com';
+        script.onload = resolve;
+        script.onerror = reject;
+        
+        // مهلة 3 ثواني
+        setTimeout(() => reject(new Error('Timeout')), 3000);
+        
+        document.head.appendChild(script);
+      });
+    }
+    
+    // محاولة تحميل Font Awesome مع مهلة
+    function loadFontAwesome() {
+      return new Promise((resolve, reject) => {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+        link.onload = resolve;
+        link.onerror = reject;
+        
+        // مهلة 3 ثواني
+        setTimeout(() => reject(new Error('Timeout')), 3000);
+        
+        document.head.appendChild(link);
+      });
+    }
+    
+    // دالة لإنشاء أيقونات Font Awesome احتياطية
+    function createFallbackIcons() {
+      const style = document.createElement('style');
+      style.textContent = `
+        /* إنشاء أيقونات بسيطة باستخدام CSS */
+        .fa-bars:before { content: "☰"; }
+        .fa-sign-in-alt:before { content: "→"; }
+        .fa-search-medical:before { content: "🔍"; }
+        .fa-user-md:before { content: "👨‍⚕️"; }
+        .fa-star:before { content: "★"; }
+        .fa-clock:before { content: "⏰"; }
+        .fa-shield-alt:before { content: "🛡️"; }
+        .fa-search:before { content: "🔍"; }
+        .fa-stethoscope:before { content: "🩺"; }
+        .fa-map-marker-alt:before { content: "📍"; }
+        .fa-tooth:before { content: "🦷"; }
+        .fa-heart:before { content: "❤️"; }
+        .fa-baby:before { content: "👶"; }
+        .fa-allergies:before { content: "🤧"; }
+        .fa-eye:before { content: "👁️"; }
+        .fa-female:before { content: "👩"; }
+        .fa-ambulance:before { content: "🚑"; }
+        .fa-play-circle:before { content: "▶️"; }
+        .fa-phone-alt:before { content: "📞"; }
+        .fa-calendar-check:before { content: "📅"; }
+        .fa-user:before { content: "👤"; }
+        .fa-user-friends:before { content: "👥"; }
+        .fa-envelope:before { content: "✉️"; }
+        .fa-phone:before { content: "📱"; }
+        .fa-paper-plane:before { content: "✈️"; }
+        .fa-lock:before { content: "🔒"; }
+        .fa-file-medical:before { content: "📋"; }
+        .fa-user-nurse:before { content: "👩‍⚕️"; }
+        .fa-tablets:before { content: "💊"; }
+        .fa-prescription-bottle:before { content: "💊"; }
+        .fa-x-ray:before { content: "🩻"; }
+        .fa-hand-holding-heart:before { content: "🤲"; }
+        .fa-award:before { content: "🏆"; }
+        .fa-facebook-f:before { content: "f"; }
+        .fa-twitter:before { content: "t"; }
+        .fa-instagram:before { content: "📷"; }
+        .fa-times:before { content: "✕"; }
+        .fa-spinner:before { content: "↻"; }
+        .fa-location-arrow:before { content: "📍"; }
+        .fa-city:before { content: "🏙️"; }
+        .fa-ruler:before { content: "📏"; }
+        .fa-search-location:before { content: "🔍"; }
+        .fa-check:before { content: "✓"; }
+        .fa-euro-sign:before { content: "€"; }
+        .fa-road:before { content: "🛣️"; }
+        .fa-redo:before { content: "↻"; }
+        .fa-exclamation-circle:before { content: "⚠️"; }
+        .fa-check-circle:before { content: "✓"; }
+        .fa-exclamation-triangle:before { content: "⚠️"; }
+        
+        /* أنماط أساسية للأيقونات */
+        .fa, .fas, .fab, .far {
+          font-family: "Arial", sans-serif !important;
+          font-style: normal !important;
+          font-weight: normal !important;
+          display: inline-block !important;
+          margin-right: 5px !important;
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    
+    // عند تحميل الصفحة، حاول تحميل الموارد الخارجية
+    document.addEventListener('DOMContentLoaded', function() {
+      // محاولة تحميل الموارد مع خطة احتياطية
+      Promise.allSettled([loadTailwind(), loadFontAwesome()])
+        .then(results => {
+          const tailwindSuccess = results[0].status === 'fulfilled';
+          const fontAwesomeSuccess = results[1].status === 'fulfilled';
+          
+          // إذا فشل تحميل Font Awesome، أنشئ أيقونات احتياطية
+          if (!fontAwesomeSuccess) {
+            createFallbackIcons();
+            console.log('Using fallback icons');
+          }
+          
+          // إذا فشل تحميل Tailwind، تأكد من تطبيق الأنماط الاحتياطية
+          if (!tailwindSuccess) {
+            console.log('Using fallback CSS styles');
+            // تنشيط الأنماط الاحتياطية
+            document.getElementById('fallback-styles').disabled = false;
+          }
+        })
+        .catch(error => {
+          console.log('Error loading resources, using fallbacks:', error);
+          createFallbackIcons();
+          document.getElementById('fallback-styles').disabled = false;
+        });
+    });
+  </script>
+
+  <!-- الأنماط المخصصة الخاصة بك (تبقى كما هي تماماً) -->
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+   
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    /* Accessibility Improvements */
+    :focus {
+      outline: 3px solid #0284c7;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media (prefers-contrast: high) {
+      .gradient-text {
+        color: #0056b3 !important;
+        background: none !important;
+        -webkit-text-fill-color: #0056b3 !important;
+      }
+    }
+
+    /* Hero Background - Enhanced */
+    .hero-section {
+      position: relative;
+      background: linear-gradient(135deg, #0a4d6e 0%, #0284c7 50%, #38bdf8 100%);
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(56, 189, 248, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+      animation: pulse 15s ease-in-out infinite;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-30px, 30px) scale(1.1);
+      }
+    }
+
+    /* Smooth Transitions */
+    .transition-all {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Card Hover Effects - Enhanced */
+    .service-card {
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      background: white;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px rgba(2, 132, 199, 0.2);
+      border-color: #0284c7;
+    }
+
+    .service-card::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(2, 132, 199, 0.05);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+
+    .service-card:hover::after {
+      width: 300%;
+      height: 300%;
+    }
+
+    /* Button Animations - Enhanced */
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      transition: all 0.4s ease;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(2, 132, 199, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Quality Cards - Enhanced */
+    .quality-card {
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #e5e7eb;
+      overflow: hidden;
+    }
+
+    .quality-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.1) 0%, transparent 70%);
+      transform: scale(0);
+      transition: transform 0.6s ease;
+    }
+
+    .quality-card:hover::before {
+      transform: scale(1);
+    }
+
+    .quality-card:hover {
+      border-color: #0284c7;
+      box-shadow: 0 15px 40px rgba(2, 132, 199, 0.15);
+      transform: translateY(-8px);
+      background: white;
+    }
+
+    /* Input Focus States - Enhanced */
+    .form-input {
+      transition: all 0.3s ease;
+      background: #fafafa;
+    }
+
+    .form-input:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+      outline: none;
+      background: white;
+      transform: translateY(-1px);
+    }
+
+    /* Navbar Shadow on Scroll - Enhanced */
+    .navbar-scrolled {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.98) !important;
+    }
+
+    /* Mobile Menu Animation - Enhanced */
+    .mobile-menu {
+      animation: slideDown 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Loading Animation for Form */
+    .btn-loading {
+      position: relative;
+      pointer-events: none;
+    }
+
+    .btn-loading::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      top: 50%;
+      left: 50%;
+      margin-left: -9px;
+      margin-top: -9px;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spinner 0.7s linear infinite;
+    }
+
+    @keyframes spinner {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Footer Links Hover */
+    footer a {
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    footer a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #0284c7;
+      transition: width 0.3s ease;
+    }
+
+    footer a:hover::after {
+      width: 100%;
+    }
+
+    footer a:hover {
+      color: #0284c7 !important;
+      transform: translateX(3px);
+    }
+
+    /* Gradient Text - Enhanced */
+    .gradient-text {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+    }
+
+    /* Icon Container Animation - Enhanced */
+    .icon-container {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+    }
+
+    .service-card:hover .icon-container {
+      transform: scale(1.15) rotate(8deg);
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+    }
+
+    .service-card:hover .icon-container i {
+      color: white;
+    }
+
+    /* Appointment Box Enhancement */
+    .appointment-box {
+      background: white;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .appointment-box::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.05) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Section Title Animation */
+    .section-title {
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #0284c7, #38bdf8);
+      border-radius: 2px;
+    }
+
+    /* Scroll Fade In Animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Navbar Links Enhancement */
+    nav a {
+      position: relative;
+    }
+
+    nav a::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: #0284c7;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::before {
+      width: 80%;
+    }
+
+    /* Logo Animation */
+    .logo-container {
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* Success Message Animation */
+    .success-message {
+      animation: slideInRight 0.5s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .hero-section {
+        padding-top: 100px;
+      }
+     
+      .hero-section::after {
+        width: 400px;
+        height: 400px;
+      }
+    }
+
+    /* Cookie Consent Banner */
+    #cookieConsent {
+      animation: slideUp 0.5s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+
+    /* ==================== MODERN SEARCH BAR STYLES ==================== */
+    .search-hero-container {
+      position: relative;
+      z-index: 20;
+      margin-bottom: 3rem;
+    }
+
+    .search-main-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 24px;
+      box-shadow: 
+        0 8px 32px rgba(2, 132, 199, 0.12),
+        0 2px 8px rgba(2, 132, 199, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .search-main-card:hover {
+      box-shadow: 
+        0 16px 48px rgba(2, 132, 199, 0.18),
+        0 4px 16px rgba(2, 132, 199, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    .search-header {
+      background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
+      padding: 1.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .search-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .search-title {
+      color: white;
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .search-subtitle {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .search-quick-stats {
+      display: flex;
+      gap: 2rem;
+      padding: 1rem 2rem;
+      background: rgba(2, 132, 199, 0.05);
+      border-bottom: 1px solid rgba(2, 132, 199, 0.1);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: #374151;
+      font-size: 0.875rem;
+    }
+
+    .stat-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+    }
+
+    /* Search Tabs Modern Design */
+    .search-tabs-modern {
+      display: flex;
+      gap: 1px;
+      background: rgba(2, 132, 199, 0.1);
+      padding: 0.5rem;
+      margin: 0 2rem;
+      margin-top: 1.5rem;
+      border-radius: 16px;
+      position: relative;
+    }
+
+    .search-tab-modern {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      background: transparent;
+      border: none;
+      color: #4b5563;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .search-tab-modern:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: #0284c7;
+      transform: translateY(-1px);
+    }
+
+    .search-tab-modern.active {
+      background: white;
+      color: #0284c7;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+    }
+
+    .search-tab-indicator {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      height: calc(100% - 1rem);
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.2);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 0;
+    }
+
+    /* Search Content Modern */
+    .search-content-modern {
+      padding: 2rem;
+    }
+
+    .search-input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .search-input-wrapper {
+      flex: 2;
+      position: relative;
+    }
+
+    .search-input-wrapper.small {
+      flex: 1;
+    }
+
+    .search-input-icon {
+      position: absolute;
+      left: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+      z-index: 10;
+    }
+
+    .search-input-modern {
+      width: 100%;
+      padding: 1rem 1.25rem 1rem 3.5rem;
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      font-size: 1rem;
+      color: #1f2937;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    }
+
+    .search-input-modern:focus {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+      outline: none;
+      transform: translateY(-1px);
+    }
+
+    .search-input-modern::placeholder {
+      color: #9ca3af;
+    }
+
+    .search-button-modern {
+      flex: 0 0 auto;
+      padding: 1rem 2.5rem;
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+    }
+
+    .search-button-modern:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.4);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+    }
+
+    .search-button-modern:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+    }
+
+    /* Location Search Special */
+    .location-search-container {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.05) 0%, rgba(56, 189, 248, 0.05) 100%);
+      border: 2px dashed rgba(2, 132, 199, 0.3);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .location-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .location-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.25rem;
+    }
+
+    .location-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .location-description {
+      color: #047857;
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    .location-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .location-button {
+      flex: 1;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .location-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .location-divider {
+      color: #9ca3af;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    /* Specialty Grid Modern */
+    .specialty-grid-modern {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .specialty-card-modern {
+      background: white;
+      border: 2px solid #f3f4f6;
+      border-radius: 16px;
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .specialty-card-modern:hover {
+      border-color: #0284c7;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(2, 132, 199, 0.15);
+    }
+
+    .specialty-icon-modern {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.5rem;
+      color: #0284c7;
+      transition: all 0.3s ease;
+    }
+
+    .specialty-card-modern:hover .specialty-icon-modern {
+      background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+      color: white;
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .specialty-name {
+      font-weight: 600;
+      color: #1f2937;
+      font-size: 0.95rem;
+    }
+
+    /* Search Results Modern */
+    .search-results-modern {
+      position: absolute;
+      top: calc(100% + 1rem);
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      overflow: hidden;
+      animation: slideDownResults 0.3s ease-out;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    @keyframes slideDownResults {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .results-header {
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(90deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+
+    .results-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .results-count {
+      background: #0284c7;
+      color: white;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .close-results {
+      background: none;
+      border: none;
+      color: #6b7280;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .close-results:hover {
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+
+    .results-content {
+      padding: 1rem 2rem;
+    }
+
+    /* Doctor Card Modern */
+    .doctor-card-modern {
+      background: white;
+      border: 2px solid #f3f4f6;
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doctor-card-modern:hover {
+      border-color: #0284c7;
+      box-shadow: 0 8px 30px rgba(2, 132, 199, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .doctor-card-modern::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background: linear-gradient(to bottom, #0284c7, #38bdf8);
+      border-radius: 6px 0 0 6px;
+    }
+
+    .doctor-header {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .doctor-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .doctor-info {
+      flex: 1;
+    }
+
+    .doctor-name {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+
+    .doctor-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+
+    .doctor-tag {
+      padding: 0.375rem 0.875rem;
+      background: #f0f9ff;
+      color: #0284c7;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .doctor-tag.cnam {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .doctor-tag.location {
+      background: #f3e8ff;
+      color: #7c3aed;
+    }
+
+    .doctor-stats {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .doctor-stat {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #6b7280;
+      font-size: 0.875rem;
+    }
+
+    .doctor-rating {
+      color: #f59e0b;
+      font-weight: 600;
+    }
+
+    .doctor-actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .action-button {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .action-button.primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.3);
+    }
+
+    .action-button.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4);
+    }
+
+    .action-button.secondary {
+      background: white;
+      color: #0284c7;
+      border: 2px solid #0284c7;
+    }
+
+    .action-button.secondary:hover {
+      background: #f0f9ff;
+      transform: translateY(-2px);
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .empty-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      color: #0284c7;
+      font-size: 2rem;
+    }
+
+    .empty-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #1f2937;
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-description {
+      color: #6b7280;
+      font-size: 0.95rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    /* Responsive Design for Search */
+    @media (max-width: 1024px) {
+      .search-input-group {
+        flex-direction: column;
+      }
+      
+      .specialty-grid-modern {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .search-button-modern {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .search-main-card {
+        margin: 0 1rem;
+      }
+      
+      .search-header {
+        padding: 1.25rem 1.5rem;
+      }
+      
+      .search-title {
+        font-size: 1.5rem;
+      }
+      
+      .search-quick-stats {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 1.5rem;
+      }
+      
+      .search-tabs-modern {
+        margin: 0 1rem;
+        margin-top: 1rem;
+      }
+      
+      .search-content-modern {
+        padding: 1.5rem;
+      }
+      
+      .specialty-grid-modern {
+        grid-template-columns: 1fr;
+      }
+      
+      .location-actions {
+        flex-direction: column;
+      }
+      
+      .doctor-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .doctor-avatar {
+        margin: 0 auto;
+      }
+      
+      .doctor-tags {
+        justify-content: center;
+      }
+      
+      .doctor-stats {
+        justify-content: center;
+      }
+      
+      .doctor-actions {
+        flex-direction: column;
+      }
+    }
+
+    /* Pulse Animation for Location */
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+      }
+    }
+
+    .location-button.pulse {
+      animation: pulse-glow 2s infinite;
+    }
+
+    /* Doctor Results Animation */
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .doctor-card-modern {
+      animation: slideInUp 0.5s ease-out;
+    }
+  </style>
+  
+  <script>
+    // محاولة تحميل SDKs مع خطة احتياطية
+    function loadSDKs() {
+      // إذا لم يتم تحميل SDKs، أنشئ بدائل
+      if (typeof window.elementSdk === 'undefined') {
+        window.elementSdk = {
+          init: function(config) {
+            console.log('Using fallback SDK');
+          },
+          onConfigChange: function() {},
+          mapToCapabilities: function() { return {}; },
+          mapToEditPanelValues: function() { return new Map(); }
+        };
+      }
+    }
+    
+    // تحميل SDKs عند بدء التشغيل
+    document.addEventListener('DOMContentLoaded', loadSDKs);
+  </script>
+</head>
+<body class="bg-white">
+  <!-- بقية الكود يبقى تماماً كما هو بدون أي تغيير -->
+  <!-- Cookie Consent Banner -->
+  <div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 hidden z-50">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm">This website uses cookies to ensure you get the best experience. 
+        By using our site, you agree to our <a href="#privacy" class="underline">Privacy Policy</a> 
+        as per Algerian law 18-07.</p>
+      <button onclick="acceptCookies()" class="px-6 py-2 bg-blue-600 rounded-lg font-semibold">
+        I Understand
+      </button>
+    </div>
+  </div>
+
+  <div class="w-full min-h-full">
+    <!-- ================= NAVBAR ================= -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 h-[70px] bg-white/95 backdrop-blur-md shadow-lg z-50 border-b border-gray-100 transition-all">
+      <div class="h-full max-w-7xl mx-auto px-6 flex items-center justify-between">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 logo-container">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0284c7] via-[#0369a1] to-[#38bdf8] flex items-center justify-center font-bold text-white text-xl shadow-lg">
+            D
+          </div>
+          <span class="font-bold text-2xl text-gray-900">Doc <span class="gradient-text">DZ</span></span>
+        </div>
+        
+        <!-- Language Switcher -->
+        <div class="hidden md:flex items-center gap-2 mr-4">
+          <button class="text-sm px-3 py-1 rounded border border-gray-300" onclick="changeLanguage('ar')">العربية</button>
+          <button class="text-sm px-3 py-1 rounded bg-blue-100" onclick="changeLanguage('fr')">Français</button>
+          <button class="text-sm px-3 py-1 rounded border border-gray-300" onclick="changeLanguage('en')">English</button>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-5">
+          <!-- Login link -->
+           <!-- Right Actions -->
+<div class="flex items-center gap-5">
+  <!-- Login link -->
+  <a href=" login.html" 
+     class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#075985] font-bold text-white hover:shadow-xl transition-all btn-primary text-base shadow-lg">
+    <i class="fas fa-sign-in-alt"></i> Login
+  </a>
+
+  <!-- Three Dots Button -->
+  <button id="threeDotsBtn" 
+          class="p-3 rounded-full hover:bg-gray-100 transition-all text-gray-700 hover:text-[#0284c7] group relative">
+    <!-- Three dots design -->
+    <div class="flex flex-col gap-1">
+      <div class="w-1 h-1 rounded-full bg-gray-500 group-hover:bg-[#0284c7] transition-all"></div>
+      <div class="w-1 h-1 rounded-full bg-gray-500 group-hover:bg-[#0284c7] transition-all"></div>
+      <div class="w-1 h-1 rounded-full bg-gray-500 group-hover:bg-[#0284c7] transition-all"></div>
+    </div>
+  </button>
+
+  <!-- Mobile Menu Button -->
+  <button id="mobileMenuBtn" class="md:hidden text-2xl p-2 text-gray-700 hover:text-[#0284c7] transition-all">
+    <i class="fas fa-bars"></i>
+  </button>
+</div>
+
+          <!-- Mobile Menu Dropdown -->
+<div id="mobileMenu" class="hidden md:hidden absolute top-full right-6 mt-2 w-56 bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100 mobile-menu">
+  <!-- ... existing mobile menu code ... -->
+</div>
+
+<!-- Three Dots Menu -->
+<div id="threeDotsMenu" class="hidden absolute top-full right-6 mt-2 w-48 bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 mobile-menu">
+  <ul class="flex flex-col">
+    <li>
+      <a href="  about.us.html" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-[#0284c7] transition-all text-sm">
+        <i class="fas fa-bell text-gray-400"></i>
+        <span>about us </span>
+        <span class="ml-auto text-xs bg-red-500 text-white px-2 py-1 rounded-full"></span>
+      </a>
+    </li>
+    <li>
+      <a href="#messages" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-[#0284c7] transition-all text-sm">
+        <i class="fas fa-comments text-gray-400"></i>
+        <span>الرسائل</span>
+      </a>
+    </li>
+    <li>
+       
+      <a href="#help" class="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-50 hover:text-[#0284c7] transition-all text-sm">
+        <i class="fas fa-question-circle text-gray-400"></i>
+        <span>المساعدة</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+      <!-- Mobile Menu Dropdown -->
+      <div id="mobileMenu" class="hidden md:hidden absolute top-full right-6 mt-2 w-56 bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100 mobile-menu">
+        <ul class="flex flex-col">
+          <li><a href="#list-doctor" class="block px-6 py-3 text-gray-700 hover:bg-blue-50 hover:text-[#0284c7] transition-all font-medium">List of Doctors</a></li>
+          <li><a href="#patient-dashboard" class="block px-6 py-3 text-gray-700 hover:bg-blue-50 hover:text-[#0284c7] transition-all font-medium">Remote Consultation</a></li>
+          <li><a href="#settings" class="block px-6 py-3 text-gray-700 hover:bg-blue-50 hover:text-[#0284c7] transition-all font-medium">App Settings</a></li>
+          <li><a href="#about-app" class="block px-6 py-3 text-gray-700 hover:bg-blue-50 hover:text-[#0284c7] transition-all font-medium border-b border-gray-100">About App</a></li>
+          <li class="p-3 border-b border-gray-100">
+            <div class="flex gap-2">
+              <button class="flex-1 text-sm px-2 py-1 rounded border border-gray-300" onclick="changeLanguage('ar')">العربية</button>
+              <button class="flex-1 text-sm px-2 py-1 rounded bg-blue-100" onclick="changeLanguage('fr')">Français</button>
+              <button class="flex-1 text-sm px-2 py-1 rounded border border-gray-300" onclick="changeLanguage('en')">English</button>
+            </div>
+          </li>
+          <li><a href="#login" class="block px-6 py-3 text-center bg-gradient-to-r from-[#0284c7] to-[#0369a1] text-white font-semibold hover:opacity-90 transition-all">Login</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="hero-section pt-24 px-4 md:px-8 pb-16 relative">
+      <!-- Modern Search Bar -->
+      <div class="search-hero-container max-w-6xl mx-auto">
+        <div class="search-main-card">
+          <!-- Search Header -->
+          <div class="search-header">
+            <div class="search-title">
+              <i class="fas fa-search-medical"></i>
+              <span id="searchMainTitle">Trouvez le médecin parfait</span>
+            </div>
+            <div class="search-subtitle" id="searchSubtitle">
+              Recherche avancée par nom, spécialité ou localisation
+            </div>
+          </div>
+          
+          <!-- Quick Stats -->
+          <div class="search-quick-stats">
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">500+</div>
+                <div class="text-gray-600 text-sm">Médecins certifiés</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="fas fa-star"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">4.8/5</div>
+                <div class="text-gray-600 text-sm">Note moyenne</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="fas fa-clock"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">24/7</div>
+                <div class="text-gray-600 text-sm">Disponibilité</div>
+              </div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-icon">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <div>
+                <div class="font-bold text-lg">100%</div>
+                <div class="text-gray-600 text-sm">CNAM accepté</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Search Tabs -->
+          <div class="search-tabs-modern">
+            <div class="search-tab-indicator" id="tabIndicator" style="width: calc(33.333% - 0.5rem);"></div>
+            <button class="search-tab-modern active" onclick="switchTabModern('doctor')" id="tabDoctor">
+              <i class="fas fa-search"></i>
+              <span>Rechercher un médecin</span>
+            </button>
+            <button class="search-tab-modern" onclick="switchTabModern('specialty')" id="tabSpecialty">
+              <i class="fas fa-stethoscope"></i>
+              <span>Par spécialité</span>
+            </button>
+            <button class="search-tab-modern" onclick="switchTabModern('location')" id="tabLocation">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Près de chez vous</span>
+            </button>
+          </div>
+          
+          <!-- Search Content -->
+          <div class="search-content-modern">
+            <!-- Doctor Search Tab -->
+            <div id="doctorTabModern" class="search-tab-content-modern">
+              <div class="search-input-group">
+                <div class="search-input-wrapper">
+                  <div class="search-input-icon">
+                    <i class="fas fa-search"></i>
+                  </div>
+                  <input type="text" 
+                         id="doctorSearchModern" 
+                         placeholder="Nom du médecin, clinique ou cabinet..." 
+                         class="search-input-modern">
+                </div>
+                <div class="search-input-wrapper small">
+                  <div class="search-input-icon">
+                    <i class="fas fa-stethoscope"></i>
+                  </div>
+                  <select id="specialtySelectModern" class="search-input-modern">
+                    <option value="">Toutes les spécialités</option>
+                    <option value="cardiologie">Cardiologie</option>
+                    <option value="dentiste">Dentiste</option>
+                    <option value="pediatrie">Pédiatrie</option>
+                    <option value="dermatologie">Dermatologie</option>
+                    <option value="ophtalmologie">Ophtalmologie</option>
+                    <option value="gynecologie">Gynécologie</option>
+                    <option value="generaliste">Médecin Généraliste</option>
+                  </select>
+                </div>
+                <button onclick="searchDoctorsModern()" class="search-button-modern">
+                  <i class="fas fa-search"></i>
+                  <span>Rechercher</span>
+                </button>
+              </div>
+              <div class="search-input-group">
+                <div class="search-input-wrapper">
+                  <div class="search-input-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <select id="citySelectModern" class="search-input-modern">
+                    <option value="">Toute l'Algérie</option>
+                    <option value="alger">Alger</option>
+                    <option value="oran">Oran</option>
+                    <option value="constantine">Constantine</option>
+                    <option value="annaba">Annaba</option>
+                    <option value="blida">Blida</option>
+                    <option value="setif">Sétif</option>
+                    <option value="batna">Batna</option>
+                    <option value="tiziouzou">Tizi Ouzou</option>
+                    <option value="bejaia">Béjaïa</option>
+                  </select>
+                </div>
+                <div class="search-input-wrapper small">
+                  <div class="search-input-icon">
+                    <i class="fas fa-sort-amount-down"></i>
+                  </div>
+                  <select id="sortSelect" class="search-input-modern">
+                    <option value="rating">Trier par: Note la plus élevée</option>
+                    <option value="distance">Plus proche</option>
+                    <option value="name">Ordre alphabétique</option>
+                    <option value="reviews">Plus d'avis</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Location Search Tab -->
+            <div id="locationTabModern" class="search-tab-content-modern hidden">
+              <div class="location-search-container">
+                <div class="location-header">
+                  <div class="location-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                  </div>
+                  <div>
+                    <div class="location-title">Localisation instantanée</div>
+                    <div class="location-description">Nous avons besoin de votre autorisation pour trouver les médecins les plus proches</div>
+                  </div>
+                </div>
+                <div class="location-actions">
+                  <button onclick="getUserLocationModern()" class="location-button pulse" id="locationButton">
+                    <i class="fas fa-location-arrow"></i>
+                    <span>Utiliser ma position actuelle</span>
+                  </button>
+                  <div class="location-divider">ou</div>
+                  <div class="search-input-wrapper" style="flex: 2;">
+                    <div class="search-input-icon">
+                      <i class="fas fa-city"></i>
+                    </div>
+                    <input type="text" 
+                           id="manualLocationModern" 
+                           placeholder="Entrez votre ville..." 
+                           class="search-input-modern">
+                  </div>
+                </div>
+              </div>
+              <div class="search-input-group">
+                <div class="search-input-wrapper">
+                  <div class="search-input-icon">
+                    <i class="fas fa-stethoscope"></i>
+                  </div>
+                  <select id="locationSpecialtyModern" class="search-input-modern">
+                    <option value="">Toutes les spécialités</option>
+                    <option value="cardiologie">Cardiologie</option>
+                    <option value="dentiste">Dentiste</option>
+                    <option value="pediatrie">Pédiatrie</option>
+                    <option value="dermatologie">Dermatologie</option>
+                  </select>
+                </div>
+                <div class="search-input-wrapper small">
+                  <div class="search-input-icon">
+                    <i class="fas fa-ruler"></i>
+                  </div>
+                  <select id="radiusSelectModern" class="search-input-modern">
+                    <option value="5">Rayon: 5 km</option>
+                    <option value="10">Rayon: 10 km</option>
+                    <option value="20">Rayon: 20 km</option>
+                    <option value="50">Rayon: 50 km</option>
+                  </select>
+                </div>
+                <button onclick="searchByLocationModern()" class="search-button-modern">
+                  <i class="fas fa-search-location"></i>
+                  <span>Trouver les médecins</span>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Specialty Search Tab -->
+            <div id="specialtyTabModern" class="search-tab-content-modern hidden">
+              <div class="specialty-grid-modern">
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('dentiste')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-tooth"></i>
+                  </div>
+                  <div class="specialty-name">Dentiste</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('cardiologie')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-heart"></i>
+                  </div>
+                  <div class="specialty-name">Cardiologue</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('pediatrie')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-baby"></i>
+                  </div>
+                  <div class="specialty-name">Pédiatre</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('dermatologie')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-allergies"></i>
+                  </div>
+                  <div class="specialty-name">Dermatologue</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('ophtalmologie')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-eye"></i>
+                  </div>
+                  <div class="specialty-name">Ophtalmologue</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('gynecologie')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-female"></i>
+                  </div>
+                  <div class="specialty-name">Gynécologue</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('generaliste')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-user-md"></i>
+                  </div>
+                  <div class="specialty-name">Généraliste</div>
+                </div>
+                <div class="specialty-card-modern" onclick="selectSpecialtyModern('urgence')">
+                  <div class="specialty-icon-modern">
+                    <i class="fas fa-ambulance"></i>
+                  </div>
+                  <div class="specialty-name">Urgence</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Search Results Modern -->
+        <div id="searchResultsModern" class="search-results-modern hidden">
+          <div class="results-header">
+            <div class="results-title">
+              <i class="fas fa-user-md"></i>
+              <span id="resultsTitle">Médecins trouvés</span>
+              <span class="results-count" id="resultsCount">0</span>
+            </div>
+            <button onclick="closeResultsModern()" class="close-results">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="results-content" id="resultsContainerModern">
+            <!-- Results will be populated here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Content Below Search -->
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16 relative z-10 mt-12">
+        <!-- Left Content -->
+        <div class="flex-1 max-w-2xl space-y-8 text-left">
+          <div class="inline-flex items-center gap-2 px-5 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20 text-white font-medium text-sm shadow-lg">
+            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> 
+            <span>Recommandé par 10,000+ patients</span>
+          </div>
+          <h1 id="heroTitle" class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight">Votre Santé, Notre Engagement</h1>
+          <p id="heroDescription" class="text-blue-50 text-lg md:text-xl leading-relaxed font-medium">Trouvez le médecin idéal en quelques clics. Consultation rapide, prise de rendez-vous facile, suivi personnalisé.</p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#services" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-[#0284c7] rounded-xl font-bold hover:shadow-2xl transition-all text-lg btn-primary shadow-xl" style="background: white; color: #0284c7;">
+              <i class="fas fa-play-circle"></i> Découvrir nos services
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white rounded-xl font-bold hover:bg-white/20 transition-all text-lg shadow-lg">
+              <i class="fas fa-phone-alt"></i> Contact Urgent
+            </a>
+          </div>
+          
+          <!-- Stats -->
+          <div class="flex flex-wrap gap-8 pt-4">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <i class="fas fa-user-md text-2xl text-white"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-white">500+</div>
+                <div class="text-blue-100 text-sm">Médecins Experts</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <i class="fas fa-star text-2xl text-yellow-300"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-white">4.8/5</div>
+                <div class="text-blue-100 text-sm">Avis Patients</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-sm flex items-center justify-center">
+                <i class="fas fa-city text-2xl text-white"></i>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-white">48</div>
+                <div class="text-blue-100 text-sm">Villes Couvertes</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Algerian Emergency Numbers -->
+          <div class="mt-8 bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20">
+            <h4 class="font-bold text-white mb-3 flex items-center gap-2">
+              <i class="fas fa-phone-alt"></i> Numéros d'Urgence Algériens:
+            </h4>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-blue-100">SAMU:</span>
+                <span class="text-white font-semibold">14</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-blue-100">Police:</span>
+                <span class="text-white font-semibold">17</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-blue-100">Pompiers:</span>
+                <span class="text-white font-semibold">14</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-blue-100">Protection Civile:</span>
+                <span class="text-white font-semibold">1021</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Appointment Box -->
+        <div class="flex-1 max-w-lg appointment-box p-12 rounded-3xl shadow-2xl relative z-10">
+          <div class="flex flex-col items-center text-center mb-8">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#0284c7] via-[#0369a1] to-[#38bdf8] flex items-center justify-center mb-4 shadow-xl">
+              <i class="fas fa-calendar-check text-white text-2xl"></i>
+            </div>
+            <h2 class="text-4xl font-bold gradient-text mb-2">Prendre Rendez-vous</h2>
+            <p class="text-gray-600 text-sm">Réservez votre consultation en 30 secondes</p>
+          </div>
+          <form id="appointmentForm" class="space-y-5 relative z-10">
+            <div class="relative">
+              <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              <input type="text" name="name" placeholder="Nom complet" required class="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-gray-200 form-input focus:border-[#0284c7] transition-all text-gray-900 font-medium">
+            </div>
+            <div class="relative">
+              <i class="fas fa-user-friends absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              <input type="text" name="fatherName" placeholder="Nom du père" required class="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-gray-200 form-input focus:border-[#0284c7] transition-all text-gray-900 font-medium">
+            </div>
+            <div class="relative">
+              <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              <input type="email" name="email" placeholder="Adresse email" required class="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-gray-200 form-input focus:border-[#0284c7] transition-all text-gray-900 font-medium">
+            </div>
+            <div class="relative">
+              <i class="fas fa-phone absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+              <input type="tel" name="phone" placeholder="Téléphone (05/06/07)" required class="w-full pl-12 pr-5 py-4 rounded-xl border-2 border-gray-200 form-input focus:border-[#0284c7] transition-all text-gray-900 font-medium">
+              <small class="text-gray-500 text-xs mt-1 block">Format: 05XX XX XX XX ou 06XX XX XX XX ou 07XX XX XX XX</small>
+            </div>
+            <button type="submit" class="w-full py-5 bg-gradient-to-r from-[#0284c7] via-[#0369a1] to-[#075985] text-white rounded-xl font-bold hover:shadow-2xl transition-all btn-primary text-lg shadow-xl">
+              <span class="flex items-center justify-center gap-2">
+                <i class="fas fa-paper-plane"></i> Prendre Rendez-vous
+              </span>
+            </button>
+          </form>
+          <div id="formMessage" class="mt-4 p-4 rounded-lg hidden success-message"></div>
+          <div class="mt-6 pt-6 border-t border-gray-200 flex items-center justify-center gap-2 text-gray-500 text-sm">
+            <i class="fas fa-lock text-[#0284c7]"></i>
+            <span>Vos informations sont sécurisées et privées</span>
+          </div>
+          <!-- Ministry of Health Badge -->
+          <div class="mt-6 flex justify-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-50 border border-green-200 rounded-lg">
+              <i class="fas fa-shield-alt text-green-600"></i>
+              <span class="text-sm text-green-800">Certifié par le Ministère de la Santé Algérien</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section id="services" class="px-8 py-20 bg-gradient-to-b from-gray-50 to-white">
+      <div class="text-center mb-16">
+        <h2 id="servicesTitle" class="text-5xl md:text-6xl font-bold gradient-text section-title inline-block mb-4">Nos Services</h2>
+        <p class="text-gray-600 text-lg max-w-2xl mx-auto mt-6">Services de santé complets dispensés avec excellence et compassion</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <!-- Dentistry -->
+        <div class="service-card bg-white p-10 rounded-3xl border-2 border-gray-100 shadow-lg flex flex-col items-start gap-5 relative z-10">
+          <div class="icon-container w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-md">
+            <i class="fas fa-tooth text-5xl text-[#0284c7]"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900">Dentisterie</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Soins dentaires de qualité pour tous âges avec équipements modernes et dentistes experts.</p>
+        </div>
+        
+        <!-- CNAM Coverage -->
+        <div class="service-card bg-white p-10 rounded-3xl border-2 border-gray-100 shadow-lg flex flex-col items-start gap-5 relative z-10">
+          <div class="icon-container w-20 h-20 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 flex items-center justify-center shadow-md">
+            <i class="fas fa-file-medical text-5xl text-green-600"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900">Prise en Charge CNAM</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Facturation directe avec la CNAM (Assurance Maladie Nationale). Nous gérons toute la paperasse.</p>
+        </div>
+        
+        <!-- Nursing -->
+        <div class="service-card bg-white p-10 rounded-3xl border-2 border-gray-100 shadow-lg flex flex-col items-start gap-5 relative z-10">
+          <div class="icon-container w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-md">
+            <i class="fas fa-user-nurse text-5xl text-[#0284c7]"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900">Soins Infirmiers</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Services infirmiers professionnels avec personnel compatissant et expérimenté.</p>
+        </div>
+        
+        <!-- Medicine -->
+        <div class="service-card bg-white p-10 rounded-3xl border-2 border-gray-100 shadow-lg flex flex-col items-start gap-5 relative z-10">
+          <div class="icon-container w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-md">
+            <i class="fas fa-tablets text-5xl text-[#0284c7]"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900">Médecine Générale</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Traitements médicaux fiables et efficaces pour diverses conditions.</p>
+        </div>
+        
+        <!-- Pharmacy -->
+        <div class="service-card bg-white p-10 rounded-3xl border-2 border-gray-100 shadow-lg flex flex-col items-start gap-5 relative z-10">
+          <div class="icon-container w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-md">
+            <i class="fas fa-prescription-bottle text-5xl text-[#0284c7]"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900">Pharmacie</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Services pharmaceutiques et prescriptions avec médicaments de confiance.</p>
+        </div>
+        
+        <!-- Audiology -->
+        <div class="service-card bg-white p-10 rounded-3xl border-2 border-gray-100 shadow-lg flex flex-col items-start gap-5 relative z-10">
+          <div class="icon-container w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center shadow-md">
+            <i class="fas fa-x-ray text-5xl text-[#0284c7]"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900">Audiologie</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Tests auditifs et soins de l'oreille avec équipement de diagnostic avancé.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= QUALITY SECTION ================= -->
+    <section class="w-full py-20 bg-gradient-to-b from-white to-gray-50">
+      <div class="text-center mb-16">
+        <h2 id="qualityTitle" class="text-4xl md:text-5xl font-bold gradient-text section-title inline-block mb-4">Pourquoi Choisir Doc DZ?</h2>
+        <p class="text-gray-600 text-lg max-w-2xl mx-auto mt-6">Vivez l'excellence des soins de santé avec notre équipe dévouée et nos installations modernes</p>
+      </div>
+      <div class="flex flex-col md:flex-row justify-center items-stretch gap-8 max-w-6xl mx-auto px-4">
+        <!-- Available 24/7 -->
+        <div class="quality-card flex-1 flex flex-col items-center text-center p-10 rounded-3xl min-h-[320px] relative z-10">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 flex items-center justify-center mb-6 shadow-lg">
+            <i class="fas fa-clock text-5xl text-[#0284c7]"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-900">Disponible 24/7</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Prenez rendez-vous à tout moment, n'importe où ! Nous sommes toujours là pour vous avec un service 24h/24 et 7j/7.</p>
+        </div>
+        
+        <!-- Medical Cycle Care -->
+        <div class="quality-card flex-1 flex flex-col items-center text-center p-10 rounded-3xl min-h-[320px] relative z-10">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-red-50 to-red-100 flex items-center justify-center mb-6 shadow-lg">
+            <i class="fas fa-hand-holding-heart text-5xl text-red-500"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-900">Soins Complets</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Soins complets pour chaque étape de votre parcours de santé avec des plans de traitement personnalisés.</p>
+        </div>
+        
+        <!-- Quality Control -->
+        <div class="quality-card flex-1 flex flex-col items-center text-center p-10 rounded-3xl min-h-[320px] relative z-10">
+          <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-yellow-50 to-yellow-100 flex items-center justify-center mb-6 shadow-lg">
+            <i class="fas fa-award text-5xl text-yellow-500"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-4 text-gray-900">Contrôle Qualité</h3>
+          <p class="text-gray-600 leading-relaxed text-base">Nous maintenons les normes les plus élevées de service médical et de soins avec des professionnels certifiés.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white py-16 px-4 sm:px-8 border-t border-slate-800 relative overflow-hidden">
+      <!-- Background Effect -->
+      <div class="absolute top-0 left-0 w-full h-full opacity-10">
+        <div class="absolute top-10 left-10 w-64 h-64 bg-[#0284c7] rounded-full blur-3xl"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-[#38bdf8] rounded-full blur-3xl"></div>
+      </div>
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+          <!-- Brand -->
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0284c7] via-[#0369a1] to-[#38bdf8] flex items-center justify-center font-bold text-white text-xl shadow-lg">
+                D
+              </div>
+              <span class="font-bold text-2xl">Doc <span class="text-[#38bdf8]">DZ</span></span>
+            </div>
+            <p id="footerDescription" class="text-slate-300 leading-relaxed mb-6">Fournisseur de soins de santé leader engagé dans votre bien-être et la qualité des soins.</p>
+            <div class="flex gap-4">
+              <a href="#" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-[#0284c7] flex items-center justify-center transition-all">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-[#0284c7] flex items-center justify-center transition-all">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#" class="w-10 h-10 rounded-lg bg-slate-800 hover:bg-[#0284c7] flex items-center justify-center transition-all">
+                <i class="fab fa-instagram"></i>
+              </a>
+            </div>
+            <!-- Ministry of Health Badge -->
+            <div class="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-slate-800/50 border border-slate-700 rounded-lg">
+              <i class="fas fa-shield-alt text-[#38bdf8]"></i>
+              <span class="text-sm text-slate-300">Certifié par le Ministère de la Santé</span>
+            </div>
+          </div>
+          
+          <!-- Navigation -->
+          <div>
+            <h4 class="font-bold text-white mb-6 text-lg flex items-center gap-2">
+              <span class="w-1 h-6 bg-[#0284c7] rounded"></span> Navigation
+            </h4>
+            <ul class="space-y-3 text-slate-300">
+              <li><a href="#home" class="hover:text-[#38bdf8] transition-all inline-block hover:translate-x-1">Accueil</a></li>
+              <li><a href="#doctors" class="hover:text-[#38bdf8] transition-all inline-block hover:translate-x-1">Nos Médecins</a></li>
+              <li><a href="#services" class="hover:text-[#38bdf8] transition-all inline-block hover:translate-x-1">Services</a></li>
+              <li><a href="#about" class="hover:text-[#38bdf8] transition-all inline-block hover:translate-x-1">À Propos</a></li>
+            </ul>
+          </div>
+          
+          <!-- Contact -->
+          <div>
+            <h4 class="font-bold text-white mb-6 text-lg flex items-center gap-2">
+              <span class="w-1 h-6 bg-[#0284c7] rounded"></span> Contact
+            </h4>
+            <ul class="space-y-4 text-slate-300">
+              <li class="flex items-center gap-3 hover:text-[#38bdf8] transition-all">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
+                  <i class="fas fa-phone text-[#0284c7] text-sm"></i>
+                </div>
+                <span>+213 XX XX XX XX</span>
+              </li>
+              <li class="flex items-center gap-3 hover:text-[#38bdf8] transition-all">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
+                  <i class="fas fa-envelope text-[#0284c7] text-sm"></i>
+                </div>
+                <span>docdz@gmail.com</span>
+              </li>
+              <li class="flex items-center gap-3 hover:text-[#38bdf8] transition-all">
+                <div class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center">
+                  <i class="fas fa-map-marker-alt text-[#0284c7] text-sm"></i>
+                </div>
+                <span>Alger, Algérie</span>
+              </li>
+            </ul>
+          </div>
+          
+          <!-- Hours -->
+          <div>
+            <h4 class="font-bold text-white mb-6 text-lg flex items-center gap-2">
+              <span class="w-1 h-6 bg-[#0284c7] rounded"></span> Heures d'Ouverture
+            </h4>
+            <ul class="space-y-3 text-slate-300">
+              <li class="flex items-center gap-2">
+                <i class="fas fa-clock text-[#0284c7]"></i>
+                <span>Lun - Ven: 9:00 - 18:00</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i class="fas fa-clock text-[#0284c7]"></i>
+                <span>Samedi: 10:00 - 16:00</span>
+              </li>
+              <li class="px-4 py-2 bg-gradient-to-r from-[#0284c7] to-[#0369a1] rounded-lg font-semibold mt-2 inline-block">
+                <i class="fas fa-ambulance mr-2"></i> Urgence: 24/7
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-slate-400">
+          <p class="text-sm">© <span id="currentYear"></span> Doc DZ. Tous droits réservés. Fait avec <span class="text-red-500">❤</span> pour une meilleure santé.</p>
+          <div class="flex gap-8 mt-4 sm:mt-0">
+            <a href="#privacy" class="hover:text-[#38bdf8] transition-all text-sm">Politique de Confidentialité</a>
+            <a href="#legal" class="hover:text-[#38bdf8] transition-all text-sm">Mentions Légales</a>
+            <a href="#cgu" class="hover:text-[#38bdf8] transition-all text-sm">CGU</a>
+            <a href="#terms" class="hover:text-[#38bdf8] transition-all text-sm">Conditions d'Utilisation</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- كل JavaScript الخاص بك يبقى كما هو تماماً بدون أي تغيير -->
+  <script>
+    // Sample doctors data for Algeria
+    const algerianDoctors = [
+      {
+        id: 1,
+        name: "Dr. Ahmed Boudiaf",
+        specialty: "Cardiologie",
+        city: "Alger",
+        rating: 4.8,
+        reviews: 124,
+        address: "Clinique El Biar, Alger",
+        phone: "0555 12 34 56",
+        distance: 2.5,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 2,
+        name: "Dr. Fatima Zohra",
+        specialty: "Dentiste",
+        city: "Oran",
+        rating: 4.9,
+        reviews: 89,
+        address: "Cabinet Dental, Oran Centre",
+        phone: "0566 23 45 67",
+        distance: 1.2,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 3,
+        name: "Dr. Karim Belkacem",
+        specialty: "Pédiatrie",
+        city: "Constantine",
+        rating: 4.7,
+        reviews: 156,
+        address: "Hôpital Ibn Badis, Constantine",
+        phone: "0577 34 56 78",
+        distance: 3.8,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 4,
+        name: "Dr. Salima Mehdi",
+        specialty: "Dermatologie",
+        city: "Alger",
+        rating: 4.9,
+        reviews: 67,
+        address: "Clinique Diar El Maçoul, Alger",
+        phone: "0556 45 67 89",
+        distance: 0.8,
+        acceptsCNAM: false,
+        image: "https://images.unsplash.com/photo-1594824434340-7e7dfc37cabb?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 5,
+        name: "Dr. Mohamed Taleb",
+        specialty: "Ophtalmologie",
+        city: "Annaba",
+        rating: 4.6,
+        reviews: 92,
+        address: "Centre Vision Plus, Annaba",
+        phone: "0588 56 78 90",
+        distance: 4.2,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 6,
+        name: "Dr. Leila Bensaid",
+        specialty: "Gynécologie",
+        city: "Blida",
+        rating: 4.8,
+        reviews: 112,
+        address: "Maternité Blida Centre",
+        phone: "0559 67 89 01",
+        distance: 5.1,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 7,
+        name: "Dr. Rachid Hamoud",
+        specialty: "Médecin Généraliste",
+        city: "Sétif",
+        rating: 4.5,
+        reviews: 78,
+        address: "Cabinet Médical Sétif",
+        phone: "0570 78 90 12",
+        distance: 6.3,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=200&h=200&fit=crop&crop=face"
+      },
+      {
+        id: 8,
+        name: "Dr. Nadia Kaci",
+        specialty: "Dentiste",
+        city: "Alger",
+        rating: 4.9,
+        reviews: 145,
+        address: "Clinique Dentaire Hydra, Alger",
+        phone: "0551 89 01 23",
+        distance: 1.5,
+        acceptsCNAM: true,
+        image: "https://images.unsplash.com/photo-1594824434340-7e7dfc37cabb?w=200&h=200&fit=crop&crop=face"
+      }
+    ];
+
+    // Configuration
+    const defaultConfig = {
+      hero_title: "Votre Santé est Notre Priorité",
+      hero_description: "Trouvez le médecin parfait près de chez vous. Recherche rapide par spécialité, nom ou localisation.",
+      services_title: "Nos Services",
+      quality_title: "Pourquoi Choisir Doc DZ?",
+      footer_description: "Fournisseur de soins de santé leader engagé dans votre bien-être et la qualité des soins.",
+      primary_color: "#0284c7",
+      secondary_color: "#0369a1"
+    };
+
+    // Initialize current language
+    let currentLanguage = 'fr';
+    let userLocation = null;
+
+    // Modern Tab Switching
+    function switchTabModern(tabName) {
+      // Update tabs
+      const tabs = document.querySelectorAll('.search-tab-modern');
+      tabs.forEach(tab => {
+        tab.classList.remove('active');
+      });
+      
+      const activeTab = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1));
+      if (activeTab) {
+        activeTab.classList.add('active');
+        
+        // Move indicator
+        const indicator = document.getElementById('tabIndicator');
+        const tabIndex = Array.from(tabs).indexOf(activeTab);
+        const tabWidth = 100 / tabs.length;
+        indicator.style.transform = `translateX(${tabIndex * 100}%)`;
+      }
+      
+      // Show corresponding content
+      document.querySelectorAll('.search-tab-content-modern').forEach(content => {
+        content.classList.add('hidden');
+      });
+      document.getElementById(tabName + 'TabModern').classList.remove('hidden');
+      
+      // Update search title based on tab
+      updateSearchTitle(tabName);
+    }
+
+    function updateSearchTitle(tabName) {
+      const titles = {
+        'doctor': 'Rechercher un médecin ou une clinique',
+        'specialty': 'Trouver un médecin par spécialité',
+        'location': 'Médecins près de chez vous'
+      };
+      
+      const subtitles = {
+        'doctor': 'Recherchez par nom, spécialité ou localisation',
+        'specialty': 'Choisissez une spécialité médicale',
+        'location': 'Utilisez votre position ou entrez une ville'
+      };
+      
+      document.getElementById('searchMainTitle').textContent = titles[tabName] || 'Trouvez le médecin parfait';
+      document.getElementById('searchSubtitle').textContent = subtitles[tabName] || 'Recherche avancée par nom, spécialité ou localisation';
+    }
+
+    // Modern Search Functions
+    function searchDoctorsModern() {
+      const searchTerm = document.getElementById('doctorSearchModern').value.toLowerCase();
+      const specialty = document.getElementById('specialtySelectModern').value;
+      const city = document.getElementById('citySelectModern').value;
+      const sortBy = document.getElementById('sortSelect').value;
+      
+      let results = algerianDoctors.filter(doctor => {
+        let matches = true;
+        
+        // Search by name
+        if (searchTerm && !doctor.name.toLowerCase().includes(searchTerm) && 
+            !doctor.address.toLowerCase().includes(searchTerm)) {
+          matches = false;
+        }
+        
+        // Filter by specialty
+        if (specialty && doctor.specialty.toLowerCase() !== specialty) {
+          matches = false;
+        }
+        
+        // Filter by city
+        if (city && doctor.city.toLowerCase() !== city) {
+          matches = false;
+        }
+        
+        return matches;
+      });
+      
+      // Sort results
+      results = sortResults(results, sortBy);
+      
+      displayResultsModern(results, `Recherche: ${searchTerm || 'Tous médecins'} ${specialty ? '• ' + getSpecialtyName(specialty) : ''} ${city ? '• ' + city : ''}`);
+    }
+
+    function sortResults(results, sortBy) {
+      switch(sortBy) {
+        case 'rating':
+          return results.sort((a, b) => b.rating - a.rating);
+        case 'distance':
+          return results.sort((a, b) => a.distance - b.distance);
+        case 'name':
+          return results.sort((a, b) => a.name.localeCompare(b.name));
+        case 'reviews':
+          return results.sort((a, b) => b.reviews - a.reviews);
+        default:
+          return results;
+      }
+    }
+
+    function selectSpecialtyModern(specialty) {
+      const results = algerianDoctors.filter(doctor => 
+        doctor.specialty.toLowerCase() === specialty
+      );
+      displayResultsModern(results, `Spécialité: ${getSpecialtyName(specialty)}`);
+    }
+
+    function getSpecialtyName(specialty) {
+      const specialties = {
+        'dentiste': 'Dentiste',
+        'cardiologie': 'Cardiologie',
+        'pediatrie': 'Pédiatrie',
+        'dermatologie': 'Dermatologie',
+        'ophtalmologie': 'Ophtalmologie',
+        'gynecologie': 'Gynécologie',
+        'generaliste': 'Médecin Généraliste',
+        'urgence': 'Urgence'
+      };
+      return specialties[specialty] || specialty;
+    }
+
+    function getUserLocationModern() {
+      const button = document.getElementById('locationButton');
+      const originalContent = button.innerHTML;
+      
+      if (!navigator.geolocation) {
+        showNotification("La géolocalisation n'est pas supportée par votre navigateur.", "error");
+        return;
+      }
+      
+      // Show loading state
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Localisation en cours...</span>';
+      button.disabled = true;
+      button.classList.remove('pulse');
+      
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          userLocation = {
+            lat: position.coords.latitude,
+            lon: position.coords.longitude
+          };
+          
+          // Simulate getting city from coordinates
+          const cities = ['Alger', 'Oran', 'Constantine', 'Annaba', 'Blida', 'Sétif'];
+          const randomCity = cities[Math.floor(Math.random() * cities.length)];
+          
+          document.getElementById('manualLocationModern').value = randomCity;
+          
+          // Show success notification
+          showNotification(`Position détectée: ${randomCity}. Recherche des médecins à proximité...`, "success");
+          
+          // Restore button
+          button.innerHTML = originalContent;
+          button.disabled = false;
+          button.classList.add('pulse');
+          
+          // Auto-search after 1 second
+          setTimeout(() => searchByLocationModern(), 1000);
+        },
+        (error) => {
+          let message = "Impossible d'obtenir votre position. ";
+          switch(error.code) {
+            case error.PERMISSION_DENIED:
+              message += "Vous avez refusé l'accès à votre position.";
+              break;
+            case error.POSITION_UNAVAILABLE:
+              message += "Les informations de localisation ne sont pas disponibles.";
+              break;
+            case error.TIMEOUT:
+              message += "La requête de localisation a expiré.";
+              break;
+            default:
+              message += "Une erreur inconnue est survenue.";
+          }
+          
+          showNotification(message, "error");
+          
+          // Restore button
+          button.innerHTML = originalContent;
+          button.disabled = false;
+          button.classList.add('pulse');
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 10000,
+          maximumAge: 0
+        }
+      );
+    }
+
+    function searchByLocationModern() {
+      const city = document.getElementById('manualLocationModern').value;
+      const specialty = document.getElementById('locationSpecialtyModern').value;
+      const radius = parseInt(document.getElementById('radiusSelectModern').value);
+      
+      if (!city) {
+        showNotification("Veuillez entrer une ville ou utiliser votre position actuelle.", "warning");
+        return;
+      }
+      
+      let results = algerianDoctors.filter(doctor => {
+        let matches = true;
+        
+        // Filter by city (simplified - in real app, would use coordinates)
+        if (doctor.city.toLowerCase() !== city.toLowerCase()) {
+          matches = false;
+        }
+        
+        // Filter by specialty
+        if (specialty && doctor.specialty.toLowerCase() !== specialty) {
+          matches = false;
+        }
+        
+        // Filter by distance (simplified)
+        if (doctor.distance > radius) {
+          matches = false;
+        }
+        
+        return matches;
+      });
+      
+      if (results.length === 0) {
+        // Show doctors from nearest city
+        const nearestCity = getNearestCity(city);
+        results = algerianDoctors.filter(doctor => 
+          doctor.city.toLowerCase() === nearestCity.toLowerCase()
+        ).slice(0, 4);
+        
+        displayResultsModern(results, `Médecins à ${nearestCity} (ville la plus proche)`);
+      } else {
+        displayResultsModern(results, `Médecins à ${city} (rayon: ${radius} km)`);
+      }
+    }
+
+    function getNearestCity(city) {
+      const cityMap = {
+        'alger': ['Blida', 'Boumerdes'],
+        'oran': ['Mostaganem', 'Aïn Témouchent'],
+        'constantine': ['Mila', 'Skikda'],
+        'annaba': ['El Tarf', 'Guelma'],
+        'blida': ['Alger', 'Boufarik'],
+        'setif': ['Bordj Bou Arréridj', 'M\'sila'],
+        'batna': ['Biskra', 'Khenchela'],
+        'tiziouzou': ['Bouira', 'Boumerdes'],
+        'bejaia': ['Jijel', 'Sétif']
+      };
+      
+      const lowerCity = city.toLowerCase();
+      if (cityMap[lowerCity]) {
+        return cityMap[lowerCity][0];
+      }
+      return 'Alger';
+    }
+
+    function displayResultsModern(doctors, title) {
+      const resultsContainer = document.getElementById('resultsContainerModern');
+      const searchResults = document.getElementById('searchResultsModern');
+      const resultsTitle = document.getElementById('resultsTitle');
+      const resultsCount = document.getElementById('resultsCount');
+      
+      // Update title and count
+      resultsTitle.textContent = title;
+      resultsCount.textContent = doctors.length;
+      
+      if (doctors.length === 0) {
+        resultsContainer.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <div class="empty-title">Aucun médecin trouvé</div>
+            <div class="empty-description">
+              Essayez d'élargir vos critères de recherche ou vérifiez l'orthographe de votre recherche.
+            </div>
+            <button onclick="switchTabModern('doctor')" class="action-button primary mt-4">
+              <i class="fas fa-redo"></i>
+              Essayer une nouvelle recherche
+            </button>
+          </div>
+        `;
+      } else {
+        resultsContainer.innerHTML = doctors.map(doctor => `
+          <div class="doctor-card-modern">
+            <div class="doctor-header">
+              <img src="${doctor.image}" alt="${doctor.name}" class="doctor-avatar">
+              <div class="doctor-info">
+                <div class="doctor-name">${doctor.name}</div>
+                <div class="doctor-tags">
+                  <span class="doctor-tag">
+                    <i class="fas fa-stethoscope"></i>
+                    ${doctor.specialty}
+                  </span>
+                  <span class="doctor-tag location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    ${doctor.city}
+                  </span>
+                  ${doctor.acceptsCNAM ? 
+                    '<span class="doctor-tag cnam"><i class="fas fa-check"></i> Prise en charge CNAM</span>' : 
+                    '<span class="doctor-tag"><i class="fas fa-euro-sign"></i> Consultation payante</span>'
+                  }
+                  <span class="doctor-tag">
+                    <i class="fas fa-road"></i>
+                    ${doctor.distance} km
+                  </span>
+                </div>
+                <div class="doctor-stats">
+                  <div class="doctor-stat">
+                    <i class="fas fa-star doctor-rating"></i>
+                    <span class="doctor-rating">${doctor.rating}</span>
+                    <span>(${doctor.reviews} avis)</span>
+                  </div>
+                  <div class="doctor-stat">
+                    <i class="fas fa-phone"></i>
+                    <span>${doctor.phone}</span>
+                  </div>
+                  <div class="doctor-stat">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>${doctor.address}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="doctor-actions">
+              <button onclick="bookAppointmentWithDoctorModern(${doctor.id})" class="action-button primary">
+                <i class="fas fa-calendar-check"></i>
+                Prendre rendez-vous
+              </button>
+              <button onclick="viewDoctorProfileModern(${doctor.id})" class="action-button secondary">
+                <i class="fas fa-user-md"></i>
+                Voir le profil
+              </button>
+              <button onclick="saveDoctorModern(${doctor.id})" class="action-button secondary">
+                <i class="fas fa-heart"></i>
+                Sauvegarder
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+      
+      // Show results with animation
+      searchResults.classList.remove('hidden');
+      searchResults.style.animation = 'slideDownResults 0.3s ease-out';
+      
+      // Scroll to results
+      setTimeout(() => {
+        searchResults.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 100);
+    }
+
+    function closeResultsModern() {
+      const searchResults = document.getElementById('searchResultsModern');
+      searchResults.style.animation = 'none';
+      setTimeout(() => {
+        searchResults.style.animation = '';
+        searchResults.classList.add('hidden');
+      }, 10);
+    }
+
+    function bookAppointmentWithDoctorModern(doctorId) {
+      const doctor = algerianDoctors.find(d => d.id === doctorId);
+      if (doctor) {
+        showNotification(`Prêt à réserver avec ${doctor.name} (${doctor.specialty})`, "success");
+        
+        // Scroll to appointment form
+        setTimeout(() => {
+          document.querySelector('.appointment-box').scrollIntoView({ behavior: 'smooth' });
+        }, 500);
+      }
+    }
+
+    function viewDoctorProfileModern(doctorId) {
+      const doctor = algerianDoctors.find(d => d.id === doctorId);
+      if (doctor) {
+        // In a real app, this would open a modal or navigate to profile page
+        showNotification(`Ouverture du profil de ${doctor.name}...`, "info");
+        
+        // Simulate opening profile
+        setTimeout(() => {
+          const modalContent = `
+            <div class="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+              <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="p-6">
+                  <div class="flex justify-between items-start mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800">Profil du Dr. ${doctor.name}</h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                      <i class="fas fa-times"></i>
+                    </button>
+                  </div>
+                  <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                      <img src="${doctor.image}" alt="${doctor.name}" class="w-24 h-24 rounded-xl">
+                      <div>
+                        <div class="text-lg font-semibold">${doctor.specialty}</div>
+                        <div class="text-gray-600">${doctor.city}</div>
+                        <div class="flex items-center gap-2 mt-2">
+                          <span class="text-yellow-500">
+                            <i class="fas fa-star"></i> ${doctor.rating}
+                          </span>
+                          <span class="text-gray-500">(${doctor.reviews} avis)</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                      <div class="p-4 bg-blue-50 rounded-xl">
+                        <div class="font-semibold text-blue-800">Adresse</div>
+                        <div class="mt-1">${doctor.address}</div>
+                      </div>
+                      <div class="p-4 bg-green-50 rounded-xl">
+                        <div class="font-semibold text-green-800">Téléphone</div>
+                        <div class="mt-1">${doctor.phone}</div>
+                      </div>
+                    </div>
+                    <div class="p-4 bg-yellow-50 rounded-xl">
+                      <div class="font-semibold text-yellow-800">Prise en charge CNAM</div>
+                      <div class="mt-1">${doctor.acceptsCNAM ? 'Oui, ce médecin accepte la CNAM' : 'Non, consultations payantes uniquement'}</div>
+                    </div>
+                  </div>
+                  <div class="mt-6 flex gap-3">
+                    <button onclick="bookAppointmentWithDoctorModern(${doctor.id})" class="flex-1 py-3 bg-blue-600 text-white rounded-xl font-semibold">
+                      Prendre rendez-vous
+                    </button>
+                    <button onclick="closeModal()" class="flex-1 py-3 bg-gray-200 text-gray-800 rounded-xl font-semibold">
+                      Fermer
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          
+          const modal = document.createElement('div');
+          modal.innerHTML = modalContent;
+          document.body.appendChild(modal);
+        }, 300);
+      }
+    }
+
+    function closeModal() {
+      const modal = document.querySelector('.fixed.inset-0.bg-black');
+      if (modal) {
+        modal.remove();
+      }
+    }
+
+    function saveDoctorModern(doctorId) {
+      const doctor = algerianDoctors.find(d => d.id === doctorId);
+      if (doctor) {
+        showNotification(`${doctor.name} a été ajouté à vos favoris`, "success");
+      }
+    }
+
+    function showNotification(message, type = "info") {
+      // Remove existing notification
+      const existingNotification = document.getElementById('customNotification');
+      if (existingNotification) {
+        existingNotification.remove();
+      }
+      
+      // Create notification
+      const notification = document.createElement('div');
+      notification.id = 'customNotification';
+      notification.className = `fixed top-4 right-4 z-50 px-6 py-4 rounded-xl shadow-xl flex items-center gap-3 animate-slideInRight ${type === 'error' ? 'bg-red-100 border border-red-200 text-red-800' : type === 'success' ? 'bg-green-100 border border-green-200 text-green-800' : type === 'warning' ? 'bg-yellow-100 border border-yellow-200 text-yellow-800' : 'bg-blue-100 border border-blue-200 text-blue-800'}`;
+      
+      const icon = type === 'error' ? 'exclamation-circle' : type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle';
+      
+      notification.innerHTML = `
+        <i class="fas fa-${icon} text-xl"></i>
+        <div class="font-medium">${message}</div>
+        <button onclick="this.parentElement.remove()" class="ml-4 text-gray-500 hover:text-gray-700">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.remove();
+        }
+      }, 5000);
+    }
+
+    // Add animation for notification
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideInRight {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      .animate-slideInRight {
+        animation: slideInRight 0.3s ease-out;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default tab
+      switchTabModern('doctor');
+      
+      // Add event listeners for enter key in search
+      document.getElementById('doctorSearchModern').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          searchDoctorsModern();
+        }
+      });
+      
+      document.getElementById('manualLocationModern').addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          searchByLocationModern();
+        }
+      });
+    });
+
+    // ==================== REST OF EXISTING JAVASCRIPT ====================
+    // Language switching function
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+      const buttons = document.querySelectorAll('[onclick^="changeLanguage"]');
+      buttons.forEach(btn => {
+        if (btn.textContent.includes(lang === 'ar' ? 'العربية' : lang === 'fr' ? 'Français' : 'English')) {
+          btn.classList.add('bg-blue-100');
+          btn.classList.remove('border');
+        } else {
+          btn.classList.remove('bg-blue-100');
+          btn.classList.add('border');
+        }
+      });
+      
+      // Update page content based on language
+      updateContentForLanguage(lang);
+      
+      // Update dir attribute for Arabic
+      if (lang === 'ar') {
+        document.documentElement.dir = 'rtl';
+        document.documentElement.lang = 'ar';
+      } else {
+        document.documentElement.dir = 'ltr';
+        document.documentElement.lang = lang;
+      }
+    }
+
+    // Sample content for different languages
+    const translations = {
+      fr: {
+        hero_title: "Votre Santé, Notre Engagement",
+        hero_description: "Trouvez le médecin idéal en quelques clics. Consultation rapide, prise de rendez-vous facile, suivi personnalisé.",
+        services_title: "Nos Services",
+        quality_title: "Pourquoi Choisir Doc DZ ?",
+        footer_description: "Fournisseur de soins de santé leader engagé dans votre bien-être et la qualité des soins.",
+        emergency_title: "Numéros d'Urgence en Algérie",
+        search_title: "Rechercher un médecin",
+        search_placeholder: "Nom du médecin, clinique ou cabinet...",
+        search_button: "Rechercher",
+        location_title: "Près de chez vous",
+        specialty_title: "Par spécialité"
+      },
+      ar: {
+        hero_title: "صحتك هي أولويتنا الأولى",
+        hero_description: "ابحث عن الطبيب المثالي بالقرب منك. بحث سريع حسب التخصص أو الاسم أو الموقع.",
+        services_title: "خدماتنا",
+        quality_title: "لماذا تختار دوك دز؟",
+        footer_description: "مزود رائد للرعاية الصحية ملتزم بصحتك وجودة الرعاية.",
+        emergency_title: "أرقام الطوارئ في الجزائر",
+        search_title: "ابحث عن طبيب",
+        search_placeholder: "اسم الطبيب أو العيادة...",
+        search_button: "بحث",
+        location_title: "بالقرب منك",
+        specialty_title: "حسب التخصص"
+      },
+      en: {
+        hero_title: "Your Health is Our First Priority",
+        hero_description: "Find the perfect doctor near you. Quick search by specialty, name or location.",
+        services_title: "Our Services",
+        quality_title: "Why Choose Doc DZ?",
+        footer_description: "Leading healthcare provider committed to your wellness and quality care.",
+        emergency_title: "Algerian Emergency Numbers",
+        search_title: "Search for a doctor",
+        search_placeholder: "Doctor or clinic name...",
+        search_button: "Search",
+        location_title: "Near you",
+        specialty_title: "By specialty"
+      }
+    };
+
+    function updateContentForLanguage(lang) {
+      const trans = translations[lang] || translations['fr'];
+      
+      // Update key elements
+      document.getElementById('heroTitle').textContent = trans.hero_title;
+      document.getElementById('heroDescription').textContent = trans.hero_description;
+      document.getElementById('servicesTitle').textContent = trans.services_title;
+      document.getElementById('qualityTitle').textContent = trans.quality_title;
+      document.getElementById('footerDescription').textContent = trans.footer_description;
+      
+      // Update search section
+      const tabs = document.querySelectorAll('.search-tab-modern span');
+      if (tabs[0]) tabs[0].textContent = trans.search_title;
+      if (tabs[1]) tabs[1].textContent = trans.specialty_title;
+      if (tabs[2]) tabs[2].textContent = trans.location_title;
+      
+      const searchInput = document.getElementById('doctorSearchModern');
+      if (searchInput) searchInput.placeholder = trans.search_placeholder;
+      
+      const searchButton = document.querySelector('.search-button-modern span');
+      if (searchButton) searchButton.textContent = trans.search_button;
+      
+      // Update emergency section title if exists
+      const emergencyTitle = document.querySelector('.hero-section h4');
+      if (emergencyTitle && trans.emergency_title) {
+        emergencyTitle.innerHTML = `<i class="fas fa-phone-alt"></i> ${trans.emergency_title}:`;
+      }
+    }
+
+    // Cookie Consent Functions
+    function acceptCookies() {
+      document.getElementById('cookieConsent').style.display = 'none';
+      localStorage.setItem('cookiesAccepted', 'true');
+      // Initialize analytics after consent
+      initializeAnalytics();
+    }
+
+    function checkCookies() {
+      if (!localStorage.getItem('cookiesAccepted')) {
+        document.getElementById('cookieConsent').classList.remove('hidden');
+      }
+    }
+
+    // Algerian Phone Validation
+    function validateAlgerianPhone(phone) {
+      const regex = /^(00213|\+213|0)(5|6|7)[0-9]{8}$/;
+      return regex.test(phone.replace(/\s/g, ''));
+    }
+// Three Dots Menu Toggle
+const threeDotsBtn = document.getElementById('threeDotsBtn');
+const threeDotsMenu = document.getElementById('threeDotsMenu');
+
+if (threeDotsBtn && threeDotsMenu) {
+  threeDotsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    threeDotsMenu.classList.toggle('hidden');
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!threeDotsBtn.contains(e.target) && !threeDotsMenu.contains(e.target)) {
+      threeDotsMenu.classList.add('hidden');
+    }
+  });
+
+  // Close mobile menu when three dots is opened
+  threeDotsBtn.addEventListener('click', () => {
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileMenu) {
+      mobileMenu.classList.add('hidden');
+    }
+  });
+}
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+      }
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Smooth Scroll for Navigation Links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offset = 80;
+          const targetPosition = target.offsetTop - offset;
+          window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Navbar Shadow on Scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-scrolled');
+      } else {
+        navbar.classList.remove('navbar-scrolled');
+      }
+    });
+
+    // Appointment Form Handling with Algerian phone validation
+    const appointmentForm = document.getElementById('appointmentForm');
+    const formMessage = document.getElementById('formMessage');
+
+    // Add phone validation
+    const phoneInput = document.querySelector('input[name="phone"]');
+    phoneInput.addEventListener('blur', function() {
+      const errorElement = this.parentNode.querySelector('.phone-error');
+      if (errorElement) errorElement.remove();
+      
+      if (this.value && !validateAlgerianPhone(this.value)) {
+        this.classList.add('border-red-500');
+        const error = document.createElement('p');
+        error.className = 'phone-error text-red-500 text-xs mt-1';
+        error.textContent = 'Veuillez entrer un numéro de téléphone algérien valide (05/06/07)';
+        this.parentNode.appendChild(error);
+      } else {
+        this.classList.remove('border-red-500');
+      }
+    });
+
+    appointmentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+     
+      // Validate phone number
+      const phone = appointmentForm.querySelector('input[name="phone"]').value;
+      if (!validateAlgerianPhone(phone)) {
+        formMessage.classList.remove('hidden');
+        formMessage.className = 'mt-4 p-4 rounded-lg bg-red-50 border-2 border-red-200 text-red-800';
+        formMessage.innerHTML = `
+          <div class="flex items-center gap-2">
+            <i class="fas fa-exclamation-circle text-xl"></i>
+            <span class="font-semibold">Numéro de téléphone invalide</span>
+          </div>
+          <p class="mt-2 text-sm">Veuillez entrer un numéro de téléphone algérien valide commençant par 05, 06 ou 07.</p>
+        `;
+        return;
+      }
+     
+      const submitBtn = appointmentForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+     
+      // Show loading state
+      submitBtn.classList.add('btn-loading');
+      submitBtn.textContent = '';
+      submitBtn.disabled = true;
+
+      // Simulate form submission
+      await new Promise(resolve => setTimeout(resolve, 1500));
+
+      // Get form data
+      const formData = new FormData(appointmentForm);
+      const data = {
+        name: formData.get('name'),
+        fatherName: formData.get('fatherName'),
+        email: formData.get('email'),
+        phone: formData.get('phone')
+      };
+
+      // Show success message
+      formMessage.classList.remove('hidden');
+      formMessage.className = 'mt-4 p-4 rounded-lg bg-green-50 border-2 border-green-200 text-green-800';
+      formMessage.innerHTML = `
+        <div class="flex items-center gap-2">
+          <i class="fas fa-check-circle text-xl"></i>
+          <span class="font-semibold">Rendez-vous réservé avec succès!</span>
+        </div>
+        <p class="mt-2 text-sm">Merci, <strong>${data.name}</strong>! Nous vous contacterons à <strong>${data.email}</strong> sous peu.</p>
+      `;
+
+      // Reset form
+      appointmentForm.reset();
+
+      // Reset button
+      submitBtn.classList.remove('btn-loading');
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+
+      // Hide message after 5 seconds
+      setTimeout(() => {
+        formMessage.classList.add('hidden');
+      }, 5000);
+    });
+
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Initialize analytics (after cookie consent)
+    function initializeAnalytics() {
+      // Matomo analytics code for Algeria
+      const analyticsCode = `
+        var _paq = window._paq = window._paq || [];
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+          var u="//analytics.yourdomain.dz/";
+          _paq.push(['setTrackerUrl', u+'matomo.php']);
+          _paq.push(['setSiteId', '1']);
+          var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+          g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+      `;
+      
+      // Execute analytics code
+      if (localStorage.getItem('cookiesAccepted') === 'true') {
+        const script = document.createElement('script');
+        script.textContent = analyticsCode;
+        document.head.appendChild(script);
+      }
+    }
+
+    // Service Worker Registration for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('ServiceWorker registration successful');
+          })
+          .catch(err => {
+            console.log('ServiceWorker registration failed: ', err);
+          });
+      });
+    }
+
+    // Element SDK Configuration
+    async function onConfigChange(config) {
+      // Update hero section
+      const heroTitle = document.getElementById('heroTitle');
+      const heroDescription = document.getElementById('heroDescription');
+      const servicesTitle = document.getElementById('servicesTitle');
+      const qualityTitle = document.getElementById('qualityTitle');
+      const footerDescription = document.getElementById('footerDescription');
+
+      if (heroTitle) heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      if (heroDescription) heroDescription.textContent = config.hero_description || defaultConfig.hero_description;
+      if (servicesTitle) servicesTitle.textContent = config.services_title || defaultConfig.services_title;
+      if (qualityTitle) qualityTitle.textContent = config.quality_title || defaultConfig.quality_title;
+      if (footerDescription) footerDescription.textContent = config.footer_description || defaultConfig.footer_description;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_description", config.hero_description || defaultConfig.hero_description],
+        ["services_title", config.services_title || defaultConfig.services_title],
+        ["quality_title", config.quality_title || defaultConfig.quality_title],
+        ["footer_description", config.footer_description || defaultConfig.footer_description]
+      ]);
+    }
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check cookies on load
+      checkCookies();
+      
+      // Set default language
+      changeLanguage('fr');
+      
+      // Set current year
+      document.getElementById('currentYear').textContent = new Date().getFullYear();
+    });
+  </script>
+  
+  <!-- إزالة سكريبت Cloudflare الذي يسبب المشكلة عند عدم وجود إنترنت -->
+  <!-- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9a95604c709fb6c5',t:'MTc2NDk1NjkyNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script> -->
+</body>
+</html>

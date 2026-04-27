@@ -1,0 +1,4727 @@
+  <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tableau de bord médical complet - Gestion de pharmacie, patients, prescriptions et rendez-vous">
+  <title>Tableau de Bord Médical - Gestion Complète</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    /* Enhanced CSS Variables */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      --primary-gradient-animated: linear-gradient(-45deg, #0284c7, #0369a1, #38bdf8, #0ea5e9);
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.97);
+      --card-border: rgba(255, 255, 255, 0.25);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+      --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 16px -2px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+      --shadow-xl: 0 30px 60px -15px rgba(0, 132, 199, 0.3);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 36px;
+      --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-base: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      --glow-primary: 0 0 20px rgba(2, 132, 199, 0.3);
+      --glow-success: 0 0 20px rgba(16, 185, 129, 0.3);
+      --glow-error: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text-primary);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Enhanced Animated Background */
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.4;
+      overflow: hidden;
+    }
+
+    .pattern-1, .pattern-2, .pattern-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .pattern-1 {
+      width: 500px;
+      height: 500px;
+      background: var(--primary-light);
+      top: -150px;
+      right: -100px;
+      animation: float-3d 25s ease-in-out infinite;
+    }
+
+    .pattern-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary);
+      bottom: -100px;
+      left: -50px;
+      animation: float-3d 20s ease-in-out infinite reverse;
+    }
+
+    .pattern-3 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary-dark);
+      top: 40%;
+      right: 15%;
+      animation: float-3d 15s ease-in-out infinite;
+    }
+
+    @keyframes float-3d {
+      0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+      }
+      33% {
+        transform: translate3d(-30px, 30px, 20px) scale(1.05) rotate(120deg);
+      }
+      66% {
+        transform: translate3d(30px, -30px, -20px) scale(0.95) rotate(240deg);
+      }
+    }
+
+    /* Particle Effects */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--primary-light);
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: particle-float 20s linear infinite;
+    }
+
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.1;
+      }
+      90% {
+        opacity: 0.1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Enhanced Header Section */
+    .header-container {
+      background: var(--primary-gradient);
+      padding: 80px 40px 50px;
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      color: white;
+      position: relative;
+      overflow: hidden;
+      animation: slideDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      box-shadow: var(--shadow-xl);
+      transform-origin: top;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-100px) scaleY(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scaleY(1);
+      }
+    }
+
+    .header-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
+      animation: gradient-shift 15s ease infinite;
+    }
+
+    @keyframes gradient-shift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    .clinic-icon-container {
+      width: 100px;
+      height: 100px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      position: relative;
+      animation: pulse-glow 3s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { 
+        transform: scale(1) rotateY(0deg);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+      }
+      50% { 
+        transform: scale(1.08) rotateY(10deg);
+        box-shadow: 0 0 30px 10px rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    .clinic-icon-container::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(255,255,255,0.4) 180deg,
+        transparent 360deg
+      );
+      animation: rotate 4s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .clinic-icon {
+      font-size: 48px;
+      color: white;
+      position: relative;
+      z-index: 2;
+      animation: icon-float 3s ease-in-out infinite;
+    }
+
+    @keyframes icon-float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .header-text h1 {
+      font-size: 48px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, white, #e0f2fe, #bae6fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: text-shimmer 8s ease infinite;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes text-shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .header-text p {
+      font-size: 18px;
+      opacity: 0.95;
+      font-weight: 300;
+      max-width: 600px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Enhanced Navigation */
+    .medical-nav {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border-radius: var(--radius-lg);
+      padding: 16px 24px;
+      margin: 30px 40px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      animation: slideInBlur 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s both;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--shadow-lg);
+    }
+
+    @keyframes slideInBlur {
+      from {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.95);
+        backdrop-filter: blur(0);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        backdrop-filter: blur(15px);
+      }
+    }
+
+    .nav-btn {
+      padding: 14px 24px;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: var(--radius-md);
+      color: white;
+      text-decoration: none;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+    }
+
+    .nav-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-btn:hover::before {
+      left: 100%;
+    }
+
+    .nav-btn i {
+      font-size: 18px;
+      transition: transform var(--transition-fast);
+    }
+
+    .nav-btn:hover i {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    /* Enhanced Alert Section */
+    .alert-section {
+      margin: 30px 40px;
+      animation: slideInBounce 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.4s both;
+    }
+
+    @keyframes slideInBounce {
+      0% {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+      }
+      80% {
+        transform: translateY(5px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .medical-alert {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+      border: 2px solid rgba(245, 158, 11, 0.3);
+      color: #92400e;
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      animation: alert-pulse 4s ease-in-out infinite;
+      box-shadow: var(--shadow-md);
+    }
+
+    @keyframes alert-pulse {
+      0%, 100% { 
+        border-color: rgba(245, 158, 11, 0.3);
+        box-shadow: var(--shadow-md);
+      }
+      50% { 
+        border-color: rgba(245, 158, 11, 0.6);
+        box-shadow: 0 0 30px rgba(245, 158, 11, 0.2);
+      }
+    }
+
+    /* Enhanced Main Content */
+    .main-container {
+      padding: 30px 40px 60px;
+      max-width: 1600px;
+      margin: 0 auto;
+      animation: contentAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+    }
+
+    @keyframes contentAppear {
+      from {
+        opacity: 0;
+        transform: translateY(60px) perspective(1000px) rotateX(5deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) perspective(1000px) rotateX(0);
+      }
+    }
+
+    /* Enhanced Statistics Cards with Staggered Animation */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--card-border);
+      padding: 32px;
+      animation: cardFloatIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card:nth-child(1) { animation-delay: 0.7s; }
+    .stat-card:nth-child(2) { animation-delay: 0.8s; }
+    .stat-card:nth-child(3) { animation-delay: 0.9s; }
+    .stat-card:nth-child(4) { animation-delay: 1s; }
+    .stat-card:nth-child(5) { animation-delay: 1.1s; }
+
+    @keyframes cardFloatIn {
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
+    }
+
+    .stat-card.warning:hover { box-shadow: 0 20px 50px -15px rgba(245, 158, 11, 0.4); }
+    .stat-card.danger:hover { box-shadow: 0 20px 50px -15px rgba(239, 68, 68, 0.4); }
+    .stat-card.success:hover { box-shadow: 0 20px 50px -15px rgba(16, 185, 129, 0.4); }
+    .stat-card.info:hover { box-shadow: 0 20px 50px -15px rgba(2, 132, 199, 0.4); }
+
+    .stat-card.warning::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+    .stat-card.danger::before { background: linear-gradient(90deg, #ef4444, #f87171); }
+    .stat-card.success::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .stat-card.info::before { background: var(--primary-gradient); }
+
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .stat-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.4);
+      transition: all var(--transition-base);
+    }
+
+    .stat-card:hover .stat-icon {
+      transform: scale(1.1) rotate(10deg);
+      box-shadow: 0 15px 40px rgba(2, 132, 199, 0.6);
+    }
+
+    .stat-icon::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    .stat-icon i {
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-content h3 {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--text-primary);
+      line-height: 1;
+      background: linear-gradient(135deg, var(--text-primary), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-size: 200% auto;
+      animation: number-pulse 6s ease infinite;
+    }
+
+    @keyframes number-pulse {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .stat-subtitle {
+      font-size: 15px;
+      color: var(--text-tertiary);
+      margin-top: 12px;
+      opacity: 0.8;
+    }
+
+    /* Enhanced Form Container */
+    .form-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      padding: 48px;
+      margin-bottom: 60px;
+      animation: formAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1) 1.2s both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @keyframes formAppear {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .form-container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(2, 132, 199, 0.05),
+        transparent 30%
+      );
+      animation: rotate 20s linear infinite;
+      z-index: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      box-shadow: 0 15px 40px rgba(2, 132, 199, 0.4);
+      position: relative;
+      overflow: hidden;
+      animation: icon-float 3s ease-in-out infinite;
+    }
+
+    .section-icon::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    .section-icon i {
+      position: relative;
+      z-index: 2;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .section-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      opacity: 0.8;
+    }
+
+    /* Enhanced Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-group {
+      position: relative;
+      animation: formGroupAppear 0.5s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    @keyframes formGroupAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 15px;
+      letter-spacing: -0.2px;
+      transition: color var(--transition-fast);
+    }
+
+    .form-label i {
+      color: var(--primary);
+      margin-right: 10px;
+      font-size: 15px;
+      transition: transform var(--transition-fast);
+    }
+
+    .form-group:hover .form-label i {
+      transform: scale(1.2);
+    }
+
+    .required::after {
+      content: ' *';
+      color: var(--error);
+      animation: pulse 2s infinite;
+    }
+
+    .input-container {
+      position: relative;
+      transition: all var(--transition-base);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      font-size: 20px;
+      transition: all var(--transition-base);
+      z-index: 2;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 18px 24px 18px 64px;
+      border: 2px solid rgba(226, 232, 240, 0.8);
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      transition: all var(--transition-base);
+      background: rgba(248, 250, 252, 0.8);
+      color: var(--text-primary);
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      font-family: inherit;
+      box-shadow: var(--shadow-sm);
+      backdrop-filter: blur(10px);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 140px;
+      line-height: 1.6;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2364748b'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 24px;
+      padding-right: 56px;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15), var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .form-input:focus + .input-icon, .form-textarea:focus + .input-icon, .form-select:focus + .input-icon {
+      color: var(--primary);
+      transform: translateY(-50%) scale(1.2);
+    }
+
+    /* Enhanced Tables */
+    .table-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+      margin-bottom: 60px;
+      animation: tableAppear 0.8s cubic-bezier(0.4, 0, 0.2, 1) 1.4s both;
+    }
+
+    @keyframes tableAppear {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .table-header {
+      background: var(--primary-gradient);
+      padding: 32px 40px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .table-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
+      animation: rotate 10s linear infinite;
+    }
+
+    .table-header h2 {
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(to right, white, #e0f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      z-index: 1;
+    }
+
+    .table-header p {
+      font-size: 16px;
+      opacity: 0.95;
+      position: relative;
+      z-index: 1;
+    }
+
+    .medical-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .medical-table thead {
+      background: rgba(2, 132, 199, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .medical-table th {
+      padding: 20px 28px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 2px solid rgba(2, 132, 199, 0.2);
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+
+    .medical-table th:hover {
+      background: rgba(2, 132, 199, 0.12);
+    }
+
+    .medical-table th::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary-gradient);
+      transition: width var(--transition-base);
+    }
+
+    .medical-table th:hover::after {
+      width: 100%;
+    }
+
+    .medical-table td {
+      padding: 24px 28px;
+      border-bottom: 1px solid rgba(241, 245, 249, 0.6);
+      vertical-align: middle;
+      transition: all var(--transition-fast);
+    }
+
+    .medical-table tbody tr {
+      transition: all var(--transition-base);
+      position: relative;
+    }
+
+    .medical-table tbody tr::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--primary-gradient);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      z-index: 0;
+    }
+
+    .medical-table tbody tr:hover {
+      transform: translateX(8px);
+      background: rgba(2, 132, 199, 0.04);
+      box-shadow: var(--shadow-md);
+    }
+
+    .medical-table tbody tr:hover::before {
+      opacity: 0.03;
+    }
+
+    .medical-table tbody tr:hover td {
+      border-color: transparent;
+    }
+
+    /* Enhanced Badges */
+    .medical-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .medical-badge::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.6s;
+    }
+
+    .medical-badge:hover::before {
+      left: 100%;
+    }
+
+    .badge-success {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .badge-success:hover {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(16, 185, 129, 0.15));
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: var(--glow-success);
+    }
+
+    .badge-warning {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(245, 158, 11, 0.05));
+      color: var(--warning);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .badge-warning:hover {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(245, 158, 11, 0.15));
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+    }
+
+     
+
+    .badge-info {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.15), rgba(2, 132, 199, 0.05));
+      color: var(--primary);
+      border: 1px solid rgba(2, 132, 199, 0.3);
+    }
+
+    .badge-info:hover {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(2, 132, 199, 0.15));
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: var(--glow-primary);
+    }
+
+    /* Enhanced Buttons with 3D Effects */
+    .medical-btn {
+      padding: 16px 32px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .medical-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: left 0.8s;
+      z-index: 1;
+    }
+
+    .medical-btn:hover::before {
+      left: 100%;
+    }
+
+    .medical-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .medical-btn:active {
+      transform: translateY(-1px) scale(0.98);
+      transition: all 0.1s;
+    }
+
+    .medical-btn i {
+      transition: transform var(--transition-fast);
+    }
+
+    .medical-btn:hover i {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .btn-primary {
+      background: var(--primary-gradient);
+      color: white;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.4);
+      position: relative;
+    }
+
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
+      animation: shimmer 3s linear infinite;
+      opacity: 0.5;
+      z-index: 0;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 15px 50px rgba(2, 132, 199, 0.6);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-success:hover {
+      box-shadow: 0 15px 50px rgba(16, 185, 129, 0.6);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-danger:hover {
+      box-shadow: 0 15px 50px rgba(239, 68, 68, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.1), rgba(2, 132, 199, 0.05));
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.2);
+      transform: translateY(-4px);
+    }
+
+    /* Enhanced Tools Section */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 32px;
+      margin-bottom: 60px;
+    }
+
+    .tool-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--card-border);
+      padding: 32px;
+      animation: toolCardAppear 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all var(--transition-base);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-card:nth-child(1) { animation-delay: 1.3s; }
+    .tool-card:nth-child(2) { animation-delay: 1.4s; }
+
+    @keyframes toolCardAppear {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tool-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+
+    .tool-card:hover::before {
+      opacity: 1;
+    }
+
+    .tool-card h3 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tool-card h3 i {
+      font-size: 22px;
+      color: var(--primary);
+      transition: transform var(--transition-fast);
+    }
+
+    .tool-card:hover h3 i {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    /* Enhanced Section Divider */
+    .section-divider {
+      border: none;
+      height: 2px;
+      margin: 60px 0;
+      position: relative;
+      background: linear-gradient(90deg, 
+        transparent, 
+        var(--primary-light), 
+        var(--primary), 
+        var(--primary-light), 
+        transparent
+      );
+      animation: dividerFlow 6s ease infinite;
+    }
+
+    @keyframes dividerFlow {
+      0%, 100% { background-position: -100% 0; }
+      50% { background-position: 200% 0; }
+    }
+
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 6px;
+      background: var(--primary-gradient);
+      border-radius: 3px;
+      animation: dividerPulse 4s ease infinite;
+    }
+
+    @keyframes dividerPulse {
+      0%, 100% { 
+        opacity: 1;
+        box-shadow: 0 0 20px rgba(2, 132, 199, 0.5);
+      }
+      50% { 
+        opacity: 0.5;
+        box-shadow: 0 0 10px rgba(2, 132, 199, 0.3);
+      }
+    }
+
+    /* Enhanced Footer */
+    .footer {
+      background: var(--primary-gradient);
+      color: white;
+      padding: 80px 40px 50px;
+      margin-top: 100px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      position: relative;
+      overflow: hidden;
+      animation: footerSlideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) 1.6s both;
+    }
+
+    @keyframes footerSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.05) 50%, transparent 70%);
+      animation: gradient-shift 20s ease infinite;
+      z-index: 0;
+    }
+
+    .footer-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 60px;
+    }
+
+    .footer-section h3 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: white;
+      border-radius: 2px;
+      animation: lineGrow 2s ease infinite;
+    }
+
+    @keyframes lineGrow {
+      0%, 100% { width: 50px; }
+      50% { width: 70px; }
+    }
+
+    .footer-section a {
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      transition: all var(--transition-base);
+      padding: 8px 0;
+      border-radius: var(--radius-sm);
+      padding-left: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-section a::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: white;
+      transform: scaleY(0);
+      transition: transform var(--transition-base);
+      transform-origin: top;
+    }
+
+    .footer-section a:hover {
+      color: white;
+      transform: translateX(12px);
+      background: rgba(255, 255, 255, 0.1);
+      padding-left: 20px;
+    }
+
+    .footer-section a:hover::before {
+      transform: scaleY(1);
+    }
+
+    .footer-section a i {
+      transition: transform var(--transition-fast);
+    }
+
+    .footer-section a:hover i {
+      transform: scale(1.2) rotate(5deg);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 60px;
+      margin-top: 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Enhanced Notification System */
+    .custom-notification {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      background: var(--card-bg);
+      backdrop-filter: blur(30px);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-xl);
+      z-index: 99999;
+      transform: translateX(150%) translateY(0) scale(0.9);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      min-width: 350px;
+      max-width: 450px;
+      border-left: 6px solid var(--primary);
+      animation: notificationShake 0.5s ease;
+    }
+
+    .notification-success { border-left-color: #10b981; }
+    .notification-error { border-left-color: #ef4444; }
+    .notification-info { border-left-color: var(--primary); }
+    .notification-warning { border-left-color: #f59e0b; }
+
+    @keyframes notificationShake {
+      0%, 100% { transform: translateX(150%) translateY(0) scale(0.9); }
+      50% { transform: translateX(150%) translateY(-10px) scale(0.9); }
+    }
+
+    .notification-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .notification-content {
+      flex-grow: 1;
+    }
+
+    .notification-message {
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .notification-details {
+      font-size: 14px;
+      color: var(--text-secondary);
+      opacity: 0.9;
+    }
+
+    .notification-close {
+      background: none;
+      border: none;
+      color: var(--text-tertiary);
+      font-size: 20px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .notification-close:hover {
+      color: var(--error);
+      background: rgba(239, 68, 68, 0.1);
+      transform: rotate(90deg);
+    }
+
+    /* Enhanced Patient Status */
+    .patient-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(16, 185, 129, 0.05));
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent 30%, rgba(16, 185, 129, 0.2) 50%, transparent 70%);
+      animation: statusPulse 3s linear infinite;
+    }
+
+    @keyframes statusPulse {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .status-inactive {
+      background: linear-gradient(135deg, rgba(100, 116, 139, 0.15), rgba(100, 116, 139, 0.05));
+      color: var(--text-secondary);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+    }
+
+    .status-emergency {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(239, 68, 68, 0.1));
+      color: var(--error);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      animation: emergencyPulse 1.5s ease-in-out infinite;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    }
+
+    @keyframes emergencyPulse {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+      }
+      50% { 
+        transform: scale(1.05);
+        box-shadow: 0 0 40px rgba(239, 68, 68, 0.5);
+      }
+    }
+
+    /* Enhanced Calendar */
+    .calendar {
+      background: var(--card-bg);
+      backdrop-filter: blur(25px);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--card-border);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calendar::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(
+        from 0deg,
+        transparent,
+        rgba(2, 132, 199, 0.03),
+        transparent 30%
+      );
+      animation: rotate 30s linear infinite;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .calendar-day {
+      padding: 16px;
+      text-align: center;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      border: 2px solid transparent;
+      background: rgba(248, 250, 252, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .calendar-day:hover {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: var(--primary);
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: var(--shadow-md);
+    }
+
+    .calendar-day.today {
+      background: var(--primary-gradient);
+      color: white;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.4);
+      animation: todayPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes todayPulse {
+      0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(2, 132, 199, 0.4);
+      }
+      50% { 
+        transform: scale(1.05);
+        box-shadow: 0 15px 40px rgba(2, 132, 199, 0.6);
+      }
+    }
+
+    .calendar-day.has-appointment {
+      position: relative;
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .calendar-day.has-appointment::after {
+      content: '';
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--success);
+      animation: appointmentPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes appointmentPulse {
+      0%, 100% { 
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+      }
+      50% { 
+        opacity: 0.7;
+        transform: translateX(-50%) scale(1.2);
+      }
+    }
+
+    /* Enhanced Emergency Button */
+    .emergency-btn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      z-index: 10000;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 15px 40px rgba(239, 68, 68, 0.5);
+      animation: emergencyFloat 3s ease-in-out infinite;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition-base);
+      transform-style: preserve-3d;
+    }
+
+    @keyframes emergencyFloat {
+      0%, 100% { 
+        transform: translateY(0) scale(1);
+        box-shadow: 0 15px 40px rgba(239, 68, 68, 0.5);
+      }
+      50% { 
+        transform: translateY(-20px) scale(1.05);
+        box-shadow: 0 25px 60px rgba(239, 68, 68, 0.7);
+      }
+    }
+
+    .emergency-btn:hover {
+      transform: scale(1.1) rotate(15deg);
+      animation-play-state: paused;
+      box-shadow: 0 25px 60px rgba(239, 68, 68, 0.7);
+    }
+
+    .emergency-btn::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, transparent 30%, rgba(255,255,255,0.3) 70%);
+      animation: emergencyPulseRing 2s ease-out infinite;
+    }
+
+    @keyframes emergencyPulseRing {
+      0% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Enhanced Modal */
+    .medical-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(20px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100000;
+      padding: 30px;
+      animation: modalBackdropIn 0.3s ease;
+    }
+
+    @keyframes modalBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .medical-modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 48px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalContentIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      transform: translateY(100px) scale(0.95);
+      opacity: 0;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+    }
+
+    @keyframes modalContentIn {
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 2px solid rgba(239, 68, 68, 0.2);
+      border-radius: var(--radius-sm);
+      font-size: 24px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .modal-close:hover {
+      color: var(--error);
+      border-color: var(--error);
+      transform: rotate(90deg) scale(1.1);
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    /* Particle Generation */
+    .particle {
+      position: absolute;
+      background: var(--primary-light);
+      border-radius: 50%;
+      opacity: 0;
+      animation: particle-float 20s linear infinite;
+    }
+
+    @keyframes particle-float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.1;
+      }
+      90% {
+        opacity: 0.1;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Loading Spinner Enhancement */
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+      position: relative;
+    }
+
+    .spinner::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      border-top-color: rgba(255, 255, 255, 0.5);
+      animation: spin 1.2s linear infinite reverse;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive Design Enhancements */
+    @media (max-width: 1200px) {
+      .form-container,
+      .main-container,
+      .header-container {
+        padding: 50px 35px 40px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+      
+      .tools-grid {
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      
+      .medical-nav {
+        justify-content: center;
+        gap: 10px;
+      }
+      
+      .header-text h1 {
+        font-size: 42px;
+      }
+      
+      .stat-card,
+      .tool-card {
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-container,
+      .main-container,
+      .header-container {
+        padding: 40px 25px 30px;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 28px;
+      }
+      
+      .header-text h1 {
+        font-size: 36px;
+      }
+      
+      .header-text p {
+        font-size: 16px;
+      }
+      
+      .clinic-icon-container {
+        width: 90px;
+        height: 90px;
+      }
+      
+      .clinic-icon {
+        font-size: 42px;
+      }
+      
+      .medical-nav {
+        margin: 25px;
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .nav-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+      }
+      
+      .form-input, .form-textarea, .form-select {
+        padding: 16px 20px 16px 60px;
+      }
+      
+      .stat-number {
+        font-size: 36px;
+      }
+      
+      .section-title {
+        font-size: 28px;
+      }
+      
+      .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .emergency-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+        bottom: 30px;
+        right: 30px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-container,
+      .main-container,
+      .header-container {
+        padding: 30px 20px 25px;
+      }
+      
+      .header-text h1 {
+        font-size: 32px;
+      }
+      
+      .header-text p {
+        font-size: 15px;
+      }
+      
+      .section-title {
+        font-size: 24px;
+      }
+      
+      .stat-number {
+        font-size: 32px;
+      }
+      
+      .medical-btn {
+        padding: 14px 24px;
+        font-size: 14px;
+      }
+      
+      .custom-notification {
+        min-width: 280px;
+        max-width: 350px;
+        padding: 20px 24px;
+      }
+      
+      .footer {
+        padding: 60px 25px 40px;
+      }
+      
+      .emergency-btn {
+        width: 55px;
+        height: 55px;
+        font-size: 20px;
+        bottom: 25px;
+        right: 25px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      .background-pattern,
+      .medical-nav,
+      .emergency-btn,
+      .footer,
+      .custom-notification {
+        display: none;
+      }
+      
+      body {
+        background: white;
+      }
+      
+      .stat-card,
+      .form-container,
+      .table-container,
+      .tool-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #e2e8f0;
+        background: white;
+      }
+      
+      .medical-table {
+        border: 1px solid #e2e8f0;
+      }
+    }
+
+    /* Dark Mode Support */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --card-bg: rgba(15, 23, 42, 0.95);
+        --text-primary: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-tertiary: #94a3b8;
+        --background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      }
+      
+      .form-input, .form-textarea, .form-select {
+        background: rgba(30, 41, 59, 0.8);
+        border-color: rgba(100, 116, 139, 0.3);
+        color: var(--text-primary);
+      }
+      
+      .medical-table tbody tr:hover {
+        background: rgba(2, 132, 199, 0.08);
+      }
+    }
+
+    /* High Contrast Mode */
+    @media (prefers-contrast: high) {
+      :root {
+        --primary: #0056b3;
+        --primary-dark: #003d82;
+        --primary-light: #007bff;
+        --error: #d00;
+        --success: #080;
+        --warning: #b50;
+      }
+      
+      .medical-btn,
+      .nav-btn,
+      .medical-badge {
+        border-width: 2px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Accessibility Enhancements */
+    *:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.3);
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(226, 232, 240, 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+      border-radius: var(--radius-sm);
+      transition: all var(--transition-base);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    }
+
+    /* Selection Styling */
+    ::selection {
+      background: rgba(2, 132, 199, 0.3);
+      color: white;
+    }
+
+    ::-moz-selection {
+      background: rgba(2, 132, 199, 0.3);
+      color: white;
+    }
+
+    /* Utility Classes */
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .slide-up {
+      animation: slideUp 0.5s ease-out;
+    }
+
+    .rotate {
+      animation: rotate 2s linear infinite;
+    }
+
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Glass Morphism Enhancement */
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .glass-dark {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Grid Placeholder Animation */
+    @keyframes placeholderShimmer {
+      0% {
+        background-position: -1000px 0;
+      }
+      100% {
+        background-position: 1000px 0;
+      }
+    }
+
+    .placeholder {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 1000px 100%;
+      animation: placeholderShimmer 2s infinite linear;
+    }
+
+         h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+    h3 { font-size: clamp(1.5rem, 3.5vw, 2rem); }
+    h4 { font-size: clamp(1.25rem, 3vw, 1.75rem); }
+
+    /* Grid Layout Enhancements */
+    .grid-auto-fit {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .grid-auto-fill {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    /* Card Hover Effects */
+    .hover-lift {
+      transition: transform var(--transition-base), box-shadow var(--transition-base);
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .hover-glow:hover {
+      box-shadow: 0 20px 60px rgba(2, 132, 199, 0.4);
+    }
+
+    /* Progress Indicators */
+    .progress-bar {
+      height: 8px;
+      background: rgba(226, 232, 240, 0.5);
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary-gradient);
+      border-radius: 4px;
+      transition: width var(--transition-slow) cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 50%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: progressShimmer 2s infinite linear;
+    }
+
+    @keyframes progressShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
+    /* Toggle Switch */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(226, 232, 240, 0.5);
+      transition: var(--transition-base);
+      border-radius: 34px;
+    }
+
+    .toggle-slider::before {
+      position: absolute;
+      content: '';
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background: white;
+      transition: var(--transition-base);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .toggle-slider {
+      background: var(--primary);
+    }
+
+    input:checked + .toggle-slider::before {
+      transform: translateX(26px);
+    }
+
+    /* Tooltips */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .tooltip .tooltip-text {
+      visibility: hidden;
+      width: 200px;
+      background: var(--secondary);
+      color: white;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      position: absolute;
+      z-index: 1000;
+      bottom: 125%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+      font-size: 14px;
+      font-weight: normal;
+      line-height: 1.4;
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(10px);
+    }
+
+    .tooltip .tooltip-text::after {
+      content: '';
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: var(--secondary) transparent transparent transparent;
+    }
+
+    .tooltip:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    /* Avatar Styles */
+    .avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 20px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .avatar.small {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+    }
+
+    .avatar.large {
+      width: 80px;
+      height: 80px;
+      font-size: 32px;
+    }
+
+    .avatar.online::after {
+      content: '';
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 12px;
+      height: 12px;
+      background: var(--success);
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    /* Charts and Graphs */
+    .chart-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      border: 1px solid var(--card-border);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .chart-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--primary-light);
+      opacity: 0.5;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+      padding-left: 20px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -10px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid white;
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(20px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-base);
+    }
+
+    .loading-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .loading-content {
+      text-align: center;
+      color: white;
+    }
+
+    .loading-content .spinner {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+    }
+
+    /* Animated Counter */
+    .animated-counter {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--primary);
+      display: inline-block;
+    }
+
+    /* Floating Action Buttons */
+    .fab-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .fab-main {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: var(--shadow-xl);
+      cursor: pointer;
+      transition: all var(--transition-base);
+      animation: fabFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes fabFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .fab-main:hover {
+      transform: scale(1.1) rotate(90deg);
+      animation-play-state: paused;
+    }
+
+    .fab-items {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all var(--transition-base);
+      pointer-events: none;
+    }
+
+    .fab-container:hover .fab-items {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .fab-item {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      color: var(--primary);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: all var(--transition-base);
+    }
+
+    .fab-item:hover {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* Gradient Text */
+    .gradient-text {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Image Hover Effects */
+    .hover-zoom {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+    }
+
+    .hover-zoom img {
+      transition: transform var(--transition-slow);
+    }
+
+    .hover-zoom:hover img {
+      transform: scale(1.1);
+    }
+
+    /* Shimmer Loading */
+    .shimmer {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.2) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Custom Scrollbars for specific elements */
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: var(--primary) rgba(226, 232, 240, 0.1);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(226, 232, 240, 0.1);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* Print Optimizations */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      
+      .print-only {
+        display: block !important;
+      }
+      
+      body {
+        font-size: 12pt;
+        line-height: 1.5;
+      }
+      
+      a[href]::after {
+        content: " (" attr(href) ")";
+      }
+      
+      .page-break {
+        page-break-before: always;
+      }
+      
+      .avoid-break {
+        page-break-inside: avoid;
+      }
+    }
+
+    /* High DPI Screens */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .stat-card,
+      .form-container,
+      .tool-card {
+        backdrop-filter: blur(40px);
+      }
+    }
+
+    /* Mobile Touch Optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .medical-btn,
+      .nav-btn {
+        padding: 18px 36px;
+      }
+      
+      .form-input,
+      .form-textarea,
+      .form-select {
+        font-size: 18px;
+        padding: 20px 24px 20px 68px;
+      }
+      
+      .medical-table th,
+      .medical-table td {
+        padding: 24px 20px;
+      }
+      
+      .toggle-switch {
+        width: 80px;
+        height: 44px;
+      }
+      
+      .toggle-slider::before {
+        height: 36px;
+        width: 36px;
+      }
+      
+      input:checked + .toggle-slider::before {
+        transform: translateX(36px);
+      }
+    }
+
+    /* Aspect Ratio Containers */
+    .aspect-ratio-16-9 {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    }
+
+    .aspect-ratio-4-3 {
+      position: relative;
+      padding-bottom: 75%; /* 4:3 Aspect Ratio */
+    }
+
+    .aspect-ratio-1-1 {
+      position: relative;
+      padding-bottom: 100%; /* 1:1 Aspect Ratio */
+    }
+
+    .aspect-ratio-inner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+    }
+
+    /* Loading Bars */
+    .loading-bar {
+      height: 4px;
+      background: rgba(2, 132, 199, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loading-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 30%;
+      background: var(--primary-gradient);
+      animation: loadingBar 1.5s ease-in-out infinite;
+    }
+
+    @keyframes loadingBar {
+      0% { left: -30%; }
+      100% { left: 100%; }
+    }
+
+    /* Wave Animation */
+    .wave {
+      position: relative;
+    }
+
+    .wave::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 30%, rgba(2, 132, 199, 0.1) 70%);
+      animation: waveExpand 3s ease-out infinite;
+    }
+
+    @keyframes waveExpand {
+      0% {
+        transform: scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Confetti Effect */
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: var(--primary);
+      opacity: 0;
+    }
+
+    /* Success Checkmark */
+    .success-checkmark {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .success-checkmark .check-icon {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      border-radius: 50%;
+      box-sizing: content-box;
+      border: 4px solid var(--success);
+    }
+
+    .success-checkmark .check-icon::before {
+      top: 3px;
+      left: -2px;
+      width: 30px;
+      transform-origin: 100% 50%;
+      border-radius: 100px 0 0 100px;
+    }
+
+    .success-checkmark .check-icon::after {
+      top: 0;
+      left: 30px;
+      width: 60px;
+      transform-origin: 0 50%;
+      border-radius: 0 100px 100px 0;
+      animation: rotate-circle 4.25s ease-in;
+    }
+
+    .success-checkmark .check-icon .icon-line {
+      height: 5px;
+      background-color: var(--success);
+      display: block;
+      border-radius: 2px;
+      position: absolute;
+      z-index: 10;
+    }
+
+    .success-checkmark .check-icon .icon-line.line-tip {
+      top: 46px;
+      left: 14px;
+      width: 25px;
+      transform: rotate(45deg);
+      animation: icon-line-tip 0.75s;
+    }
+
+    .success-checkmark .check-icon .icon-line.line-long {
+      top: 38px;
+      right: 8px;
+      width: 47px;
+      transform: rotate(-45deg);
+      animation: icon-line-long 0.75s;
+    }
+
+    @keyframes rotate-circle {
+      0% { transform: rotate(-45deg); }
+      5% { transform: rotate(-45deg); }
+      12% { transform: rotate(-405deg); }
+      100% { transform: rotate(-405deg); }
+    }
+
+    @keyframes icon-line-tip {
+      0% { width: 0; left: 1px; top: 19px; }
+      54% { width: 0; left: 1px; top: 19px; }
+      70% { width: 50px; left: -8px; top: 37px; }
+      84% { width: 17px; left: 21px; top: 48px; }
+      100% { width: 25px; left: 14px; top: 45px; }
+    }
+
+    @keyframes icon-line-long {
+      0% { width: 0; right: 46px; top: 54px; }
+      65% { width: 0; right: 46px; top: 54px; }
+      84% { width: 55px; right: 0px; top: 35px; }
+      100% { width: 47px; right: 8px; top: 38px; }
+    }
+
+    /* Final Custom Properties for JavaScript */
+    :root {
+      --animation-delay-step: 0.1s;
+      --stagger-delay: 0.05s;
+    }
+
+    /* Utility Class for Animation Delays */
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+    .delay-7 { animation-delay: 0.7s; }
+    .delay-8 { animation-delay: 0.8s; }
+    .delay-9 { animation-delay: 0.9s; }
+    .delay-10 { animation-delay: 1s; }
+
+    /* Animation Fill Modes */
+    .animate-forwards { animation-fill-mode: forwards; }
+    .animate-backwards { animation-fill-mode: backwards; }
+    .animate-both { animation-fill-mode: both; }
+    .animate-none { animation-fill-mode: none; }
+
+    /* Performance Optimizations */
+    .will-change-transform { will-change: transform; }
+    .will-change-opacity { will-change: opacity; }
+    .will-change-contents { will-change: contents; }
+
+    /* Backface Visibility for 3D */
+    .backface-visible { backface-visibility: visible; }
+    .backface-hidden { backface-visibility: hidden; }
+
+    /* Transform Styles */
+    .transform-3d { transform-style: preserve-3d; }
+    .transform-flat { transform-style: flat; }
+
+    /* Pointer Events */
+    .pointer-events-none { pointer-events: none; }
+    .pointer-events-auto { pointer-events: auto; }
+
+    /* User Select */
+    .user-select-none { user-select: none; }
+    .user-select-text { user-select: text; }
+    .user-select-all { user-select: all; }
+
+    /* Cursor Styles */
+    .cursor-pointer { cursor: pointer; }
+    .cursor-not-allowed { cursor: not-allowed; }
+    .cursor-wait { cursor: wait; }
+    .cursor-help { cursor: help; }
+    .cursor-grab { cursor: grab; }
+    .cursor-grabbing { cursor: grabbing; }
+
+    /* Z-index Layers */
+    .z-0 { z-index: 0; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .z-auto { z-index: auto; }
+
+    /* Opacity Utilities */
+    .opacity-0 { opacity: 0; }
+    .opacity-25 { opacity: 0.25; }
+    .opacity-50 { opacity: 0.5; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-100 { opacity: 1; }
+
+    /* Visibility */
+    .visible { visibility: visible; }
+    .invisible { visibility: hidden; }
+
+    /* Display */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline { display: inline; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .inline-grid { display: inline-grid; }
+    .contents { display: contents; }
+
+    /* Position */
+    .static { position: static; }
+    .fixed { position: fixed; }
+    .absolute { position: absolute; }
+    .relative { position: relative; }
+    .sticky { position: sticky; }
+
+    /* Final Media Query for Extra Large Screens */
+    @media (min-width: 1920px) {
+      .main-container {
+        max-width: 1800px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      
+      .tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .form-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Print Page Breaks */
+    .page-break-before {
+      page-break-before: always;
+    }
+    
+    .page-break-after {
+      page-break-after: always;
+    }
+    
+    .page-break-inside-avoid {
+      page-break-inside: avoid;
+    }
+
+    /* Final Accessibility Focus Styles */
+    .focus-ring {
+      position: relative;
+    }
+    
+    .focus-ring:focus {
+      outline: none;
+    }
+    
+    .focus-ring:focus::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      right: -4px;
+      bottom: -4px;
+      border: 2px solid var(--primary);
+      border-radius: calc(var(--radius-md) + 4px);
+      pointer-events: none;
+      animation: focusRingPulse 2s infinite;
+    }
+
+    @keyframes focusRingPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* Final Scroll Snap */
+    .snap-y {
+      scroll-snap-type: y mandatory;
+    }
+    
+    .snap-start {
+      scroll-snap-align: start;
+    }
+    
+    .snap-center {
+      scroll-snap-align: center;
+    }
+    
+    .snap-end {
+      scroll-snap-align: end;
+    }
+
+    /* Final CSS Grid Utilities */
+    .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-cols-5 { grid-template-columns: repeat(5, 1fr); }
+    .grid-cols-6 { grid-template-columns: repeat(6, 1fr); }
+    .grid-cols-7 { grid-template-columns: repeat(7, 1fr); }
+    .grid-cols-8 { grid-template-columns: repeat(8, 1fr); }
+    .grid-cols-9 { grid-template-columns: repeat(9, 1fr); }
+    .grid-cols-10 { grid-template-columns: repeat(10, 1fr); }
+    .grid-cols-11 { grid-template-columns: repeat(11, 1fr); }
+    .grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+
+    .col-span-1 { grid-column: span 1; }
+    .col-span-2 { grid-column: span 2; }
+    .col-span-3 { grid-column: span 3; }
+    .col-span-4 { grid-column: span 4; }
+    .col-span-5 { grid-column: span 5; }
+    .col-span-6 { grid-column: span 6; }
+    .col-span-7 { grid-column: span 7; }
+    .col-span-8 { grid-column: span 8; }
+    .col-span-9 { grid-column: span 9; }
+    .col-span-10 { grid-column: span 10; }
+    .col-span-11 { grid-column: span 11; }
+    .col-span-12 { grid-column: span 12; }
+
+    .row-span-1 { grid-row: span 1; }
+    .row-span-2 { grid-row: span 2; }
+    .row-span-3 { grid-row: span 3; }
+    .row-span-4 { grid-row: span 4; }
+    .row-span-5 { grid-row: span 5; }
+    .row-span-6 { grid-row: span 6; }
+
+    /* Final Flex Utilities */
+    .flex-1 { flex: 1 1 0%; }
+    .flex-auto { flex: 1 1 auto; }
+    .flex-initial { flex: 0 1 auto; }
+    .flex-none { flex: none; }
+
+    .flex-row { flex-direction: row; }
+    .flex-row-reverse { flex-direction: row-reverse; }
+    .flex-col { flex-direction: column; }
+    .flex-col-reverse { flex-direction: column-reverse; }
+
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-wrap-reverse { flex-wrap: wrap-reverse; }
+    .flex-nowrap { flex-wrap: nowrap; }
+
+    .justify-start { justify-content: flex-start; }
+    .justify-end { justify-content: flex-end; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-around { justify-content: space-around; }
+    .justify-evenly { justify-content: space-evenly; }
+
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .items-center { align-items: center; }
+    .items-baseline { align-items: baseline; }
+    .items-stretch { align-items: stretch; }
+
+    /* Final Spacing Utilities */
+    .m-0 { margin: 0; }
+    .m-1 { margin: 0.25rem; }
+    .m-2 { margin: 0.5rem; }
+    .m-3 { margin: 1rem; }
+    .m-4 { margin: 1.5rem; }
+    .m-5 { margin: 2rem; }
+    .m-auto { margin: auto; }
+
+    .p-0 { padding: 0; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 1rem; }
+    .p-4 { padding: 1.5rem; }
+    .p-5 { padding: 2rem; }
+
+    /* Final Text Utilities */
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .text-5xl { font-size: 3rem; }
+    .text-6xl { font-size: 3.75rem; }
+
+    .font-thin { font-weight: 100; }
+    .font-light { font-weight: 300; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-justify { text-align: justify; }
+
+    .uppercase { text-transform: uppercase; }
+    .lowercase { text-transform: lowercase; }
+    .capitalize { text-transform: capitalize; }
+    .normal-case { text-transform: none; }
+
+    .underline { text-decoration: underline; }
+    .line-through { text-decoration: line-through; }
+    .no-underline { text-decoration: none; }
+
+    .italic { font-style: italic; }
+    .not-italic { font-style: normal; }
+
+    /* Final Border Utilities */
+    .border-0 { border-width: 0; }
+    .border-1 { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-4 { border-width: 4px; }
+    .border-8 { border-width: 8px; }
+
+    .rounded-none { border-radius: 0; }
+    .rounded-sm { border-radius: var(--radius-sm); }
+    .rounded-md { border-radius: var(--radius-md); }
+    .rounded-lg { border-radius: var(--radius-lg); }
+    .rounded-xl { border-radius: var(--radius-xl); }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Final Shadow Utilities */
+    .shadow-none { box-shadow: none; }
+    .shadow-sm { box-shadow: var(--shadow-sm); }
+    .shadow-md { box-shadow: var(--shadow-md); }
+    .shadow-lg { box-shadow: var(--shadow-lg); }
+    .shadow-xl { box-shadow: var(--shadow-xl); }
+
+    /* Final Transition Utilities */
+    .transition-none { transition: none; }
+    .transition-all { transition: all var(--transition-base); }
+    .transition-colors { transition: color var(--transition-base), background-color var(--transition-base), border-color var(--transition-base); }
+    .transition-transform { transition: transform var(--transition-base); }
+    .transition-opacity { transition: opacity var(--transition-base); }
+
+    /* Final Animation Utilities */
+    .animate-none { animation: none; }
+    .animate-spin { animation: spin 1s linear infinite; }
+    .animate-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .animate-bounce { animation: bounce 1s infinite; }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(-25%);
+        animation-timing-function: cubic-bezier(0.8,0,1,1);
+      }
+      50% {
+        transform: none;
+        animation-timing-function: cubic-bezier(0,0,0.2,1);
+      }
+    }
+
+    /* Final Responsive Containers */
+    .container {
+      width: 100%;
+      margin-right: auto;
+      margin-left: auto;
+      padding-right: 1rem;
+      padding-left: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        max-width: 640px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        max-width: 768px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .container {
+        max-width: 1024px;
+      }
+    }
+
+    @media (min-width: 1280px) {
+      .container {
+        max-width: 1280px;
+      }
+    }
+
+    @media (min-width: 1536px) {
+      .container {
+        max-width: 1536px;
+      }
+    }
+
+    /* Final Utility for Debugging */
+    .debug * {
+      outline: 1px solid red;
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-pattern">
+    <div class="pattern-1"></div>
+    <div class="pattern-2"></div>
+    <div class="pattern-3"></div>
+  </div>
+
+  <!-- Header Section -->
+  <div class="header-container">
+    <div class="header-content">
+      <div class="clinic-icon-container">
+        <i class="fas fa-clinic-medical clinic-icon"></i>
+      </div>
+      <div class="header-text">
+        <h1 id="dashboardTitle">Tableau de Bord Médical Pro</h1>
+        <p>Gestion complète de votre pratique médicale</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <div class="medical-nav">
+    <a href="#" class="nav-btn">
+      <i class="fas fa-tachometer-alt"></i>
+      Tableau de bord
+    </a>
+    <a href="#" class="nav-btn">
+      <i class="fas fa-pills"></i>
+      Médicaments
+    </a>
+    <a href="#" class="nav-btn">
+      <i class="fas fa-user-injured"></i>
+      Patients
+    </a>
+    <a href="#" class="nav-btn">
+      <i class="fas fa-prescription"></i>
+      Prescriptions
+    </a>
+    <a href="#" class="nav-btn">
+      <i class="fas fa-calendar-alt"></i>
+      Rendez-vous
+    </a>
+    <a href="#" class="nav-btn">
+      <i class="fas fa-chart-bar"></i>
+      Rapports
+    </a>
+  </div>
+
+  <!-- Alert Section -->
+  <div class="alert-section">
+    <div class="medical-alert">
+      <div class="flex items-center gap-3">
+        <i class="fas fa-exclamation-triangle"></i>
+        <span>⚠️ Vérifiez les allergies et interactions médicamenteuses avant toute prescription</span>
+      </div>
+      <button onclick="dismissAlert()" class="btn-outline medical-btn">
+        <i class="fas fa-times"></i>
+        Compris
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-container">
+    <!-- Statistics Section -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-content">
+            <h3>Total Médicaments</h3>
+            <p id="totalMeds" class="stat-number">0</p>
+            <p class="stat-subtitle">Références actives</p>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-pills"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-header">
+          <div class="stat-content">
+            <h3>Stock Total</h3>
+            <p id="totalStock" class="stat-number">0</p>
+            <p class="stat-subtitle">Unités disponibles</p>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-boxes"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card warning">
+        <div class="stat-header">
+          <div class="stat-content">
+            <h3>Stock Faible</h3>
+            <p id="lowStock" class="stat-number">0</p>
+            <p class="stat-subtitle">Alertes actives</p>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card success">
+        <div class="stat-header">
+          <div class="stat-content">
+            <h3>Valeur Stock</h3>
+            <p id="stockValue" class="stat-number">0 €</p>
+            <p class="stat-subtitle">Inventaire total</p>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-euro-sign"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card danger">
+        <div class="stat-header">
+          <div class="stat-content">
+            <h3>Expiration</h3>
+            <p id="expiringSoon" class="stat-number">0</p>
+            <p class="stat-subtitle">Moins de 90 jours</p>
+          </div>
+          <div class="stat-icon">
+            <i class="fas fa-hourglass-half"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Medication Form -->
+    <div class="form-container">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="fas fa-plus"></i>
+        </div>
+        <div>
+          <h2 class="section-title">Ajouter un Médicament</h2>
+          <p class="section-subtitle">Enregistrez un nouveau médicament dans votre inventaire</p>
+        </div>
+      </div>
+
+      <form id="medicationForm" class="form-grid">
+        <div class="form-group full-width">
+          <label class="form-label required" for="medName">
+            <i class="fas fa-pills"></i>
+            Nom du Médicament
+          </label>
+          <div class="input-container">
+            <div class="input-icon">
+              <i class="fas fa-capsules"></i>
+            </div>
+            <input type="text" id="medName" required class="form-input" placeholder="Ex: Paracétamol 500mg">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="stockQty">
+            <i class="fas fa-boxes"></i>
+            Quantité en Stock
+          </label>
+          <div class="input-container">
+            <div class="input-icon">
+              <i class="fas fa-box"></i>
+            </div>
+            <input type="number" id="stockQty" required min="0" class="form-input" placeholder="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="reorderLevel">
+            <i class="fas fa-exclamation-triangle"></i>
+            Seuil de Réapprovisionnement
+          </label>
+          <div class="input-container">
+            <div class="input-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <input type="number" id="reorderLevel" required min="0" class="form-input" placeholder="10">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="expiryDate">
+            <i class="fas fa-calendar-alt"></i>
+            Date d'Expiration
+          </label>
+          <div class="input-container">
+            <div class="input-icon">
+              <i class="fas fa-calendar"></i>
+            </div>
+            <input type="date" id="expiryDate" required class="form-input">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="category">
+            <i class="fas fa-tag"></i>
+            Catégorie
+          </label>
+          <div class="input-container">
+            <div class="input-icon">
+              <i class="fas fa-tags"></i>
+            </div>
+            <select id="category" required class="form-select">
+              <option value="">Sélectionner...</option>
+              <option value="Antibiotiques">💊 Antibiotiques</option>
+              <option value="Analgésiques">💉 Analgésiques</option>
+              <option value="Vitamines">🌿 Vitamines</option>
+              <option value="Cardiovasculaires">❤️ Cardiovasculaires</option>
+              <option value="Dermatologiques">🧴 Dermatologiques</option>
+              <option value="Autres">📦 Autres</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label required" for="price">
+            <i class="fas fa-euro-sign"></i>
+            Prix Unitaire (€)
+          </label>
+          <div class="input-container">
+            <div class="input-icon">
+              <i class="fas fa-money-bill-wave"></i>
+            </div>
+            <input type="number" id="price" required min="0" step="0.01" class="form-input" placeholder="0.00">
+          </div>
+        </div>
+
+        <div class="form-group full-width">
+          <button type="submit" class="btn-primary medical-btn" style="width: 100%; padding: 16px;">
+            <i class="fas fa-plus-circle"></i>
+            Ajouter au Stock
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Inventory Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <h2>Inventaire des Médicaments</h2>
+        <p>Gestion complète de votre stock pharmaceutique</p>
+      </div>
+      <table class="medical-table">
+        <thead>
+          <tr>
+            <th>Médicament</th>
+            <th>Catégorie</th>
+            <th>Stock</th>
+            <th>Seuil</th>
+            <th>Expiration</th>
+            <th>Prix</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="inventoryTable">
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Medical Tools Section -->
+    <div class="form-container">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div>
+          <h2 class="section-title">Outils Médicaux</h2>
+          <p class="section-subtitle">Calculateurs et vérificateurs pour votre pratique</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Dose Calculator -->
+        <div class="tool-card">
+          <h3><i class="fas fa-calculator"></i> Calculateur de Dose</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Poids (kg)</label>
+              <input type="number" id="patientWeight" class="form-input" placeholder="70">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Dose (mg/kg)</label>
+              <input type="number" id="dosePerKg" class="form-input" placeholder="15">
+            </div>
+          </div>
+          <button onclick="calculateDose()" class="btn-primary medical-btn" style="width: 100%; margin-top: 20px;">
+            <i class="fas fa-calculator"></i>
+            Calculer la dose
+          </button>
+          <div id="doseResult" class="hidden" style="margin-top: 20px;"></div>
+        </div>
+
+        <!-- Interaction Checker -->
+        <div class="tool-card">
+          <h3><i class="fas fa-pills"></i> Vérificateur d'Interactions</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Médicament 1</label>
+              <select id="med1" class="form-select">
+                <option value="">Sélectionner...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Médicament 2</label>
+              <select id="med2" class="form-select">
+                <option value="">Sélectionner...</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="checkInteractions()" class="btn-danger medical-btn" style="width: 100%; margin-top: 20px;">
+            <i class="fas fa-search"></i>
+            Vérifier les interactions
+          </button>
+          <div id="interactionResult" class="hidden" style="margin-top: 20px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patients Table -->
+    <div class="table-container">
+      <div class="table-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <h2>Dossier Patients</h2>
+            <p>Gestion des dossiers patients</p>
+          </div>
+          <button onclick="openPatientModal()" class="btn-success medical-btn">
+            <i class="fas fa-user-plus"></i>
+            Nouveau patient
+          </button>
+        </div>
+      </div>
+      <table class="medical-table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Dernière visite</th>
+            <th>Traitement</th>
+            <th>Allergies</th>
+            <th>Statut</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="patientsTable">
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Appointments Section -->
+    <div class="form-container">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="fas fa-calendar-alt"></i>
+        </div>
+        <div>
+          <h2 class="section-title">Rendez-vous</h2>
+          <p class="section-subtitle">Gestion de votre calendrier médical</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- Today's Appointments -->
+        <div class="tool-card">
+          <h3><i class="fas fa-calendar-day"></i> Rendez-vous du Jour</h3>
+          <div id="todayAppointments" style="margin-top: 20px;">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+        <!-- Calendar -->
+        <div class="tool-card">
+          <h3><i class="fas fa-calendar-alt"></i> Calendrier</h3>
+          <div class="calendar">
+            <div class="calendar-header">
+              <button class="btn-outline medical-btn">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <h4 id="currentMonth">Janvier 2024</h4>
+              <button class="btn-outline medical-btn">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+            <div class="calendar-grid" id="calendarDays">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Prescriptions Section -->
+    <div class="form-container">
+      <div class="section-header">
+        <div class="section-icon">
+          <i class="fas fa-prescription"></i>
+        </div>
+        <div>
+          <h2 class="section-title">Prescriptions</h2>
+          <p class="section-subtitle">Gestion des prescriptions médicales</p>
+        </div>
+      </div>
+
+      <div class="stats-grid" style="margin-bottom: 30px;">
+        <div class="stat-card info">
+          <div class="stat-header">
+            <div class="stat-content">
+              <h3>Prescriptions</h3>
+              <p id="totalPrescriptions" class="stat-number">0</p>
+              <p class="stat-subtitle">Ce mois</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-file-prescription"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card success">
+          <div class="stat-header">
+            <div class="stat-content">
+              <h3>Validées</h3>
+              <p id="validatedPrescriptions" class="stat-number">0</p>
+              <p class="stat-subtitle">Prescriptions</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card warning">
+          <div class="stat-header">
+            <div class="stat-content">
+              <h3>En attente</h3>
+              <p id="pendingPrescriptions" class="stat-number">0</p>
+              <p class="stat-subtitle">Prescriptions</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="openPrescriptionModal()" class="btn-primary medical-btn" style="width: 100%;">
+        <i class="fas fa-file-medical"></i>
+        Nouvelle prescription
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3><i class="fas fa-hospital"></i> Contact</h3>
+        <a href="tel:+33123456789">
+          <i class="fas fa-phone"></i>
+          01 23 45 67 89
+        </a>
+        <a href="mailto:contact@medicalpro.fr">
+          <i class="fas fa-envelope"></i>
+          contact@medicalpro.fr
+        </a>
+        <div>
+          <i class="fas fa-map-marker-alt"></i>
+          123 Rue Médicale, 75000 Paris
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3><i class="fas fa-link"></i> Liens Rapides</h3>
+        <a href="#" onclick="showGuide()">
+          <i class="fas fa-book"></i>
+          Guide d'utilisation
+        </a>
+        <a href="#" onclick="showPrivacyPolicy()">
+          <i class="fas fa-shield-alt"></i>
+          Protection des données
+        </a>
+        <a href="#" onclick="showLegal()">
+          <i class="fas fa-gavel"></i>
+          Mentions légales
+        </a>
+      </div>
+
+      <div class="footer-section">
+        <h3><i class="fas fa-certificate"></i> Certifications</h3>
+        <div style="margin-bottom: 20px;">
+          <div class="medical-badge badge-success" style="margin-bottom: 10px;">
+            <i class="fas fa-shield-check"></i>
+            Certifié HDS
+          </div>
+          <div class="medical-badge badge-info">
+            <i class="fas fa-lock"></i>
+            RGPD Conforme
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h3><i class="fas fa-exclamation-triangle"></i> Urgences</h3>
+        <button onclick="callEmergency('15')" class="btn-danger medical-btn" style="width: 100%; margin-bottom: 10px;">
+          <i class="fas fa-phone-alt"></i>
+          SAMU - 15
+        </button>
+        <button onclick="callEmergency('18')" class="btn-danger medical-btn" style="width: 100%; margin-bottom: 10px; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+          <i class="fas fa-fire"></i>
+          Pompiers - 18
+        </button>
+        <button onclick="callEmergency('112')" class="btn-danger medical-btn" style="width: 100%; background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);">
+          <i class="fas fa-globe-europe"></i>
+          Urgence EU - 112
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024 Tableau de Bord Médical Pro. Logiciel certifié ANSM. Réservé aux professionnels de santé.</p>
+      <p style="margin-top: 10px;">
+        Dernière mise à jour : <span id="lastUpdate">Chargement...</span> | 
+        Version : <span id="appVersion">1.0.0</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Emergency Button -->
+  <button class="emergency-btn" onclick="showEmergencyModal()">
+    <i class="fas fa-phone-alt"></i>
+  </button>
+
+  <!-- Modals -->
+  <div id="emergencyModal" class="medical-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('emergencyModal')">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 class="section-title" style="margin-bottom: 20px;">
+        <i class="fas fa-exclamation-triangle" style="color: var(--error);"></i>
+        Appel d'Urgence
+      </h2>
+      <div style="margin-bottom: 30px;" class="medical-alert alert-danger">
+        <i class="fas fa-exclamation-circle"></i>
+        <strong>RÉSERVÉ AUX URGENCES VITALES</strong>
+      </div>
+      <button onclick="callEmergency('15')" class="btn-danger medical-btn" style="width: 100%; margin-bottom: 15px; padding: 20px; font-size: 18px;">
+        <i class="fas fa-phone-alt"></i>
+        COMPOSER LE 15 (SAMU)
+      </button>
+      <div class="form-grid" style="margin-bottom: 30px;">
+        <button onclick="callEmergency('18')" class="btn-danger medical-btn" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+          <i class="fas fa-fire"></i>
+          Pompiers - 18
+        </button>
+        <button onclick="callEmergency('112')" class="btn-danger medical-btn" style="background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);">
+          <i class="fas fa-globe-europe"></i>
+          Urgence EU - 112
+        </button>
+      </div>
+      <button onclick="closeModal('emergencyModal')" class="btn-outline medical-btn" style="width: 100%;">
+        <i class="fas fa-times"></i>
+        Annuler
+      </button>
+    </div>
+  </div>
+
+  <!-- Patient Modal -->
+  <div id="patientModal" class="medical-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('patientModal')">
+        <i class="fas fa-times"></i>
+      </button>
+      <!-- Content loaded dynamically -->
+    </div>
+  </div>
+
+  <!-- Prescription Modal -->
+  <div id="prescriptionModal" class="medical-modal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('prescriptionModal')">
+        <i class="fas fa-times"></i>
+      </button>
+      <!-- Content loaded dynamically -->
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const defaultConfig = {
+      dashboard_title: "Tableau de Bord Médical Pro",
+      pharmacy_name: "Centre Médical Principal",
+      background_color: "#f8fafc",
+      secondary_color: "#e2e8f0",
+      card_background: "rgba(255, 255, 255, 0.95)",
+      primary_blue: "#0284c7",
+      text_primary: "#1e293b",
+      font_family: "Inter, sans-serif",
+      font_size: 16
+    };
+
+    let medications = [];
+    let patients = [];
+    let appointments = [];
+    let prescriptions = [];
+    let recordCount = 0;
+
+    const dataHandler = {
+      onDataChanged(data) {
+        medications = data || [];
+        recordCount = medications.length;
+        updateStats();
+        renderInventory();
+        updateInteractionSelects();
+      }
+    };
+
+    // Notification system
+    function createNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `custom-notification notification-${type}`;
+      
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+      
+      const colors = {
+        success: '#10b981',
+        error: '#ef4444',
+        info: 'var(--primary)',
+        warning: '#f59e0b'
+      };
+      
+      notification.innerHTML = `
+        <div class="notification-icon" style="color: ${colors[type]}">
+          <i class="fas ${icons[type]}"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-message">${message}</div>
+        </div>
+        <button class="notification-close" onclick="this.parentElement.remove()">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+      
+      // Auto-remove after 5 seconds
+      setTimeout(() => {
+        if (notification.parentElement) {
+          notification.style.transform = 'translateX(120%)';
+          setTimeout(() => notification.remove(), 300);
+        }
+      }, 5000);
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      document.documentElement.style.setProperty('--background', `linear-gradient(135deg, ${backgroundColor} 0%, ${secondaryColor} 100%)`);
+
+      const cardBg = config.card_background || defaultConfig.card_background;
+      document.documentElement.style.setProperty('--card-bg', cardBg);
+
+      const primaryBlue = config.primary_blue || defaultConfig.primary_blue;
+      document.documentElement.style.setProperty('--primary', primaryBlue);
+      
+      document.getElementById('dashboardTitle').textContent = config.dashboard_title || defaultConfig.dashboard_title;
+
+      // Update font sizes
+      const style = document.createElement('style');
+      style.textContent = `
+        .header-text h1 { font-size: ${baseSize * 2.25}px; }
+        .header-text p { font-size: ${baseSize * 1}px; }
+        .section-title { font-size: ${baseSize * 1.5}px; }
+        .stat-number { font-size: ${baseSize * 2}px; }
+        .form-label { font-size: ${baseSize * 0.875}px; }
+        .form-input, .form-textarea, .form-select { font-size: ${baseSize * 0.9375}px; }
+      `;
+      
+      const existingStyle = document.getElementById('dynamic-font-size');
+      if (existingStyle) existingStyle.remove();
+      style.id = 'dynamic-font-size';
+      document.head.appendChild(style);
+    }
+
+    async function initializeApp() {
+      try {
+        // Initialize data SDK
+        if (window.dataSdk) {
+          const initResult = await window.dataSdk.init(dataHandler);
+          if (!initResult.isOk) {
+            console.error("Failed to initialize data SDK");
+            createNotification('Erreur de connexion à la base de données', 'error');
+          }
+        }
+
+        // Initialize element SDK
+        if (window.elementSdk) {
+          window.elementSdk.init({
+            defaultConfig,
+            onConfigChange,
+            mapToCapabilities: (config) => ({
+              recolorables: [
+                {
+                  get: () => config.background_color || defaultConfig.background_color,
+                  set: (value) => {
+                    config.background_color = value;
+                    window.elementSdk.setConfig({ background_color: value });
+                  }
+                },
+                {
+                  get: () => config.secondary_color || defaultConfig.secondary_color,
+                  set: (value) => {
+                    config.secondary_color = value;
+                    window.elementSdk.setConfig({ secondary_color: value });
+                  }
+                },
+                {
+                  get: () => config.card_background || defaultConfig.card_background,
+                  set: (value) => {
+                    config.card_background = value;
+                    window.elementSdk.setConfig({ card_background: value });
+                  }
+                },
+                {
+                  get: () => config.primary_blue || defaultConfig.primary_blue,
+                  set: (value) => {
+                    config.primary_blue = value;
+                    window.elementSdk.setConfig({ primary_blue: value });
+                  }
+                },
+                {
+                  get: () => config.text_primary || defaultConfig.text_primary,
+                  set: (value) => {
+                    config.text_primary = value;
+                    window.elementSdk.setConfig({ text_primary: value });
+                  }
+                }
+              ],
+              borderables: [],
+              fontEditable: {
+                get: () => config.font_family || defaultConfig.font_family,
+                set: (value) => {
+                  config.font_family = value;
+                  window.elementSdk.setConfig({ font_family: value });
+                }
+              },
+              fontSizeable: {
+                get: () => config.font_size || defaultConfig.font_size,
+                set: (value) => {
+                  config.font_size = value;
+                  window.elementSdk.setConfig({ font_size: value });
+                }
+              }
+            }),
+            mapToEditPanelValues: (config) => new Map([
+              ["dashboard_title", config.dashboard_title || defaultConfig.dashboard_title],
+              ["pharmacy_name", config.pharmacy_name || defaultConfig.pharmacy_name]
+            ])
+          });
+
+          await onConfigChange(window.elementSdk.config);
+        }
+
+        // Initialize demo data
+        initDemoData();
+        
+        // Initialize form handler
+        setupFormHandler();
+        
+        // Initialize date/time
+        updateDateTime();
+        setInterval(updateDateTime, 1000);
+        
+        // Set minimum expiry date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('expiryDate').min = tomorrow.toISOString().split('T')[0];
+
+        createNotification('Tableau de bord médical initialisé avec succès', 'success');
+
+      } catch (error) {
+        console.error('Initialization error:', error);
+        createNotification('Erreur lors du chargement du tableau de bord', 'error');
+      }
+    }
+
+    function initDemoData() {
+      // Demo patients
+      patients = [
+        {
+          id: 1,
+          name: 'Dupont Jean',
+          birthDate: '1975-03-15',
+          lastVisit: '2024-01-15',
+          treatment: 'Anticoagulant',
+          allergies: 'Pénicilline',
+          status: 'active',
+          phone: '01 23 45 67 89'
+        },
+        {
+          id: 2,
+          name: 'Martin Marie',
+          birthDate: '1982-07-22',
+          lastVisit: '2024-01-10',
+          treatment: 'Antidiabétique',
+          allergies: 'Aucune',
+          status: 'active',
+          phone: '01 98 76 54 32'
+        }
+      ];
+
+      // Demo appointments
+      appointments = [
+        {
+          id: 1,
+          patientId: 1,
+          patientName: 'Dupont Jean',
+          date: new Date().toISOString().split('T')[0],
+          time: '09:30',
+          reason: 'Contrôle traitement',
+          status: 'confirmé'
+        }
+      ];
+
+      // Demo prescriptions
+      prescriptions = [
+        { id: 1, patientId: 1, date: '2024-01-10', status: 'validée' },
+        { id: 2, patientId: 2, date: '2024-01-12', status: 'en attente' }
+      ];
+
+      // Load data
+      loadPatients();
+      loadAppointments();
+      updatePrescriptionStats();
+      initCalendar();
+      updateLastUpdate();
+      
+      // Set app version
+      document.getElementById('appVersion').textContent = '1.0.0';
+    }
+
+    function updateStats() {
+      const totalMeds = medications.length;
+      const totalStock = medications.reduce((sum, med) => sum + (med.stock_quantity || 0), 0);
+      const lowStockCount = medications.filter(med => (med.stock_quantity || 0) <= (med.reorder_level || 0)).length;
+      const stockValue = medications.reduce((sum, med) => sum + ((med.stock_quantity || 0) * (med.price || 0)), 0);
+      const expiringSoonCount = medications.filter(med => {
+        const expiryDate = new Date(med.expiry_date);
+        const today = new Date();
+        const daysDiff = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+        return daysDiff > 0 && daysDiff < 90;
+      }).length;
+
+      document.getElementById('totalMeds').textContent = totalMeds.toLocaleString('fr-FR');
+      document.getElementById('totalStock').textContent = totalStock.toLocaleString('fr-FR');
+      document.getElementById('lowStock').textContent = lowStockCount.toLocaleString('fr-FR');
+      document.getElementById('stockValue').textContent = stockValue.toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €';
+      document.getElementById('expiringSoon').textContent = expiringSoonCount.toLocaleString('fr-FR');
+    }
+
+    function renderInventory() {
+      const tbody = document.getElementById('inventoryTable');
+      
+      if (!medications.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 40px; color: var(--text-tertiary);">
+              <i class="fas fa-box-open" style="font-size: 48px; margin-bottom: 20px; display: block;"></i>
+              <p style="font-size: 18px; font-weight: 600; margin-bottom: 10px;">Inventaire vide</p>
+              <p>Commencez par ajouter votre premier médicament</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = medications.map(med => {
+        const stock = med.stock_quantity || 0;
+        const reorderLevel = med.reorder_level || 0;
+        const isLowStock = stock <= reorderLevel;
+        const expiryDate = new Date(med.expiry_date);
+        const today = new Date();
+        const daysDiff = Math.ceil((expiryDate - today) / (1000 * 60 * 60 * 24));
+        const isExpiringSoon = daysDiff > 0 && daysDiff < 90;
+
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 40px; height: 40px; background: rgba(2, 132, 199, 0.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                  <i class="fas fa-pills"></i>
+                </div>
+                <div>
+                  <strong>${med.medication_name || 'Sans nom'}</strong>
+                  <div style="font-size: 12px; color: var(--text-tertiary);">
+                    ID: ${(med.id || '').slice(-8)}
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span class="medical-badge badge-info">
+                ${med.category || 'Autres'}
+              </span>
+            </td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                ${isLowStock ? '<i class="fas fa-exclamation-circle" style="color: var(--error);"></i>' : ''}
+                <span style="font-weight: 600; ${isLowStock ? 'color: var(--error);' : ''}">
+                  ${stock.toLocaleString('fr-FR')}
+                </span>
+              </div>
+            </td>
+            <td>${reorderLevel.toLocaleString('fr-FR')}</td>
+            <td>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                ${isExpiringSoon ? '<i class="fas fa-clock" style="color: var(--warning);"></i>' : ''}
+                <span style="${isExpiringSoon ? 'color: var(--warning); font-weight: 600;' : ''}">
+                  ${expiryDate.toLocaleDateString('fr-FR')}
+                </span>
+              </div>
+            </td>
+            <td style="font-weight: 600;">${(med.price || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2 })} €</td>
+            <td>
+              <div style="display: flex; gap: 8px;">
+                <button onclick="updateStock('${med.__backendId}', 1)" class="btn-success medical-btn" style="padding: 6px 12px;">
+                  <i class="fas fa-plus"></i>
+                </button>
+                <button onclick="updateStock('${med.__backendId}', -1)" class="btn-outline medical-btn" style="padding: 6px 12px;">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <button onclick="deleteMedication('${med.__backendId}')" class="btn-danger medical-btn" style="padding: 6px 12px;">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateStock(backendId, change) {
+      const medication = medications.find(m => m.__backendId === backendId);
+      if (!medication) return;
+
+      const newQuantity = Math.max(0, (medication.stock_quantity || 0) + change);
+      if (newQuantity === medication.stock_quantity) return;
+
+      const updatedMed = { ...medication, stock_quantity: newQuantity };
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.update(updatedMed);
+        if (result.isOk) {
+          createNotification(`Stock ${change > 0 ? 'augmenté' : 'diminué'} avec succès`, 'success');
+        } else {
+          createNotification('Erreur lors de la mise à jour du stock', 'error');
+        }
+      }
+    }
+
+    async function deleteMedication(backendId) {
+      const medication = medications.find(m => m.__backendId === backendId);
+      if (!medication) return;
+
+      if (!confirm(`Supprimer "${medication.medication_name}" ?`)) return;
+
+      if (window.dataSdk) {
+        const result = await window.dataSdk.delete(medication);
+        if (result.isOk) {
+          createNotification('Médicament supprimé avec succès', 'success');
+        } else {
+          createNotification('Erreur lors de la suppression', 'error');
+        }
+      }
+    }
+
+    function loadPatients() {
+      const tbody = document.getElementById('patientsTable');
+      
+      tbody.innerHTML = patients.map(patient => {
+        const age = patient.birthDate ? 
+          new Date().getFullYear() - new Date(patient.birthDate).getFullYear() : 'N/A';
+        
+        return `
+          <tr>
+            <td>
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <div style="width: 40px; height: 40px; background: rgba(2, 132, 199, 0.1); border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div>
+                  <strong>${patient.name}</strong>
+                  <div style="font-size: 12px; color: var(--text-tertiary);">
+                    ${age} ans
+                  </div>
+                </div>
+              </div>
+            </td>
+            <td>${new Date(patient.lastVisit).toLocaleDateString('fr-FR')}</td>
+            <td>
+              <span class="medical-badge badge-info">
+                ${patient.treatment}
+              </span>
+            </td>
+            <td>
+              ${patient.allergies === 'Aucune' ? 
+                '<span style="color: var(--success);"><i class="fas fa-check"></i> Aucune</span>' : 
+                `<span style="color: var(--error);"><i class="fas fa-exclamation-triangle"></i> ${patient.allergies}</span>`}
+            </td>
+            <td>
+              <span class="patient-status ${patient.status === 'active' ? 'status-active' : 'status-inactive'}">
+                ${patient.status === 'active' ? 'Actif' : 'Inactif'}
+              </span>
+            </td>
+            <td>
+              <div style="display: flex; gap: 8px;">
+                <button onclick="viewPatient(${patient.id})" class="btn-outline medical-btn" style="padding: 6px 12px;">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button onclick="editPatient(${patient.id})" class="btn-outline medical-btn" style="padding: 6px 12px;">
+                  <i class="fas fa-edit"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function viewPatient(id) {
+      const patient = patients.find(p => p.id === id);
+      if (!patient) return;
+      
+      const modal = document.getElementById('patientModal');
+      const content = modal.querySelector('.modal-content');
+      
+      content.innerHTML = `
+        <h2 class="section-title" style="margin-bottom: 20px;">
+          <i class="fas fa-user-injured"></i>
+          Dossier Patient
+        </h2>
+        <div style="margin-bottom: 30px;">
+          <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 20px;">
+            <div style="width: 80px; height: 80px; background: var(--primary-gradient); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 32px;">
+              <i class="fas fa-user"></i>
+            </div>
+            <div>
+              <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 5px;">${patient.name}</h3>
+              <p style="color: var(--text-secondary);">${patient.phone}</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Dernière visite</label>
+              <div class="form-input" style="background: white;">${new Date(patient.lastVisit).toLocaleDateString('fr-FR')}</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Traitement</label>
+              <div class="form-input" style="background: white;">${patient.treatment}</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Allergies</label>
+              <div class="form-input" style="background: white; ${patient.allergies !== 'Aucune' ? 'color: var(--error);' : ''}">
+                ${patient.allergies}
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Statut</label>
+              <div style="margin-top: 10px;">
+                <span class="patient-status ${patient.status === 'active' ? 'status-active' : 'status-inactive'}">
+                  ${patient.status === 'active' ? 'Actif' : 'Inactif'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button onclick="closeModal('patientModal')" class="btn-primary medical-btn" style="width: 100%;">
+          <i class="fas fa-times"></i>
+          Fermer
+        </button>
+      `;
+      
+      modal.classList.add('show');
+    }
+
+    function editPatient(id) {
+      createNotification('Fonctionnalité d\'édition bientôt disponible', 'info');
+    }
+
+    function openPatientModal() {
+      const modal = document.getElementById('patientModal');
+      const content = modal.querySelector('.modal-content');
+      
+      content.innerHTML = `
+        <h2 class="section-title" style="margin-bottom: 20px;">
+          <i class="fas fa-user-plus"></i>
+          Nouveau Patient
+        </h2>
+        <form id="newPatientForm" class="form-grid">
+          <div class="form-group full-width">
+            <label class="form-label required">
+              <i class="fas fa-user"></i>
+              Nom complet
+            </label>
+            <input type="text" class="form-input" placeholder="Nom Prénom" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label required">
+              <i class="fas fa-calendar"></i>
+              Date de naissance
+            </label>
+            <input type="date" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">
+              <i class="fas fa-phone"></i>
+              Téléphone
+            </label>
+            <input type="tel" class="form-input" placeholder="01 23 45 67 89">
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">
+              <i class="fas fa-allergies"></i>
+              Allergies connues
+            </label>
+            <textarea class="form-textarea" placeholder="Listez les allergies..."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="btn-primary medical-btn" style="width: 100%;">
+              <i class="fas fa-save"></i>
+              Enregistrer
+            </button>
+          </div>
+        </form>
+      `;
+      
+      modal.classList.add('show');
+      
+      content.querySelector('#newPatientForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        createNotification('Patient ajouté avec succès', 'success');
+        closeModal('patientModal');
+        // Reload patients
+        setTimeout(() => {
+          patients.push({
+            id: patients.length + 1,
+            name: content.querySelector('input[type="text"]').value,
+            lastVisit: new Date().toISOString().split('T')[0],
+            treatment: 'À définir',
+            allergies: content.querySelector('textarea').value || 'Aucune',
+            status: 'active'
+          });
+          loadPatients();
+        }, 1000);
+      });
+    }
+
+    function loadAppointments() {
+      const container = document.getElementById('todayAppointments');
+      const today = new Date().toISOString().split('T')[0];
+      const todayAppointments = appointments.filter(apt => apt.date === today);
+      
+      if (!todayAppointments.length) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 20px; color: var(--text-tertiary);">
+            <i class="fas fa-calendar-times" style="font-size: 48px; margin-bottom: 20px; display: block;"></i>
+            <p style="font-size: 16px; font-weight: 600; margin-bottom: 10px;">Aucun rendez-vous aujourd'hui</p>
+            <p>Profitez-en pour organiser votre journée</p>
+          </div>
+        `;
+        return;
+      }
+      
+      container.innerHTML = todayAppointments.map(apt => `
+        <div style="background: white; border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; border: 1px solid #e2e8f0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div>
+              <strong>${apt.patientName}</strong>
+              <div style="font-size: 14px; color: var(--text-secondary);">${apt.reason}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-size: 24px; font-weight: 700; color: var(--primary);">${apt.time}</div>
+              <span class="medical-badge ${apt.status === 'confirmé' ? 'badge-success' : 'badge-warning'}" style="margin-top: 5px;">
+                ${apt.status}
+              </span>
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn-success medical-btn" style="flex: 1;">
+              <i class="fas fa-check"></i>
+              Confirmer
+            </button>
+            <button class="btn-outline medical-btn">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function initCalendar() {
+      const now = new Date();
+      const monthNames = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+      
+      document.getElementById('currentMonth').textContent = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+      
+      const daysContainer = document.getElementById('calendarDays');
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+      
+      let daysHTML = '';
+      
+      // Empty days at start
+      for (let i = 0; i < (firstDay === 0 ? 6 : firstDay - 1); i++) {
+        daysHTML += '<div class="calendar-day"></div>';
+      }
+      
+      // Month days
+      for (let day = 1; day <= daysInMonth; day++) {
+        const hasAppointment = appointments.some(apt => 
+          new Date(apt.date).getDate() === day && 
+          new Date(apt.date).getMonth() === now.getMonth()
+        );
+        
+        const isToday = day === now.getDate();
+        
+        daysHTML += `
+          <div class="calendar-day ${isToday ? 'today' : ''} ${hasAppointment ? 'has-appointment' : ''}">
+            ${day}
+          </div>
+        `;
+      }
+      
+      daysContainer.innerHTML = daysHTML;
+    }
+
+    function updatePrescriptionStats() {
+      const total = prescriptions.length;
+      const validated = prescriptions.filter(p => p.status === 'validée').length;
+      const pending = prescriptions.filter(p => p.status === 'en attente').length;
+      
+      document.getElementById('totalPrescriptions').textContent = total;
+      document.getElementById('validatedPrescriptions').textContent = validated;
+      document.getElementById('pendingPrescriptions').textContent = pending;
+    }
+
+    function openPrescriptionModal() {
+      const modal = document.getElementById('prescriptionModal');
+      const content = modal.querySelector('.modal-content');
+      
+      content.innerHTML = `
+        <h2 class="section-title" style="margin-bottom: 20px;">
+          <i class="fas fa-file-medical"></i>
+          Nouvelle Prescription
+        </h2>
+        <form id="newPrescriptionForm" class="form-grid">
+          <div class="form-group">
+            <label class="form-label required">
+              <i class="fas fa-user"></i>
+              Patient
+            </label>
+            <select class="form-select" required>
+              <option value="">Sélectionner...</option>
+              ${patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">
+              <i class="fas fa-prescription"></i>
+              Médicaments prescrits
+            </label>
+            <textarea class="form-textarea" placeholder="Listez les médicaments et posologies..."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <label class="form-label">
+              <i class="fas fa-comment-medical"></i>
+              Instructions
+            </label>
+            <textarea class="form-textarea" placeholder="Instructions pour le patient..."></textarea>
+          </div>
+          <div class="form-group full-width">
+            <button type="submit" class="btn-primary medical-btn" style="width: 100%;">
+              <i class="fas fa-prescription"></i>
+              Valider la prescription
+            </button>
+          </div>
+        </form>
+      `;
+      
+      modal.classList.add('show');
+      
+      content.querySelector('#newPrescriptionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        createNotification('Prescription créée avec succès', 'success');
+        closeModal('prescriptionModal');
+        prescriptions.push({
+          id: prescriptions.length + 1,
+          patientId: 1,
+          date: new Date().toISOString().split('T')[0],
+          status: 'en attente'
+        });
+        updatePrescriptionStats();
+      });
+    }
+
+    function calculateDose() {
+      const weight = parseFloat(document.getElementById('patientWeight').value);
+      const dosePerKg = parseFloat(document.getElementById('dosePerKg').value);
+      
+      if (!weight || !dosePerKg) {
+        createNotification('Veuillez remplir tous les champs', 'warning');
+        return;
+      }
+      
+      const totalDose = weight * dosePerKg;
+      const resultDiv = document.getElementById('doseResult');
+      
+      resultDiv.innerHTML = `
+        <div style="background: rgba(2, 132, 199, 0.05); border-radius: var(--radius-md); padding: 16px; border: 1px solid rgba(2, 132, 199, 0.1);">
+          <div style="font-weight: 600; color: var(--primary); margin-bottom: 10px;">
+            Dose recommandée :
+          </div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--primary);">
+            ${totalDose.toFixed(0)} mg
+          </div>
+          ${totalDose > 1000 ? `
+            <div style="font-size: 14px; color: var(--text-secondary); margin-top: 10px;">
+              Suggestion : ${Math.round(totalDose * 0.4)} mg matin, ${Math.round(totalDose * 0.6)} mg soir
+            </div>
+          ` : ''}
+        </div>
+      `;
+      resultDiv.classList.remove('hidden');
+    }
+
+    function updateInteractionSelects() {
+      const medSelect1 = document.getElementById('med1');
+      const medSelect2 = document.getElementById('med2');
+      
+      if (medSelect1 && medSelect2) {
+        const options = medications.map(m => 
+          `<option value="${m.id}">${m.medication_name}</option>`
+        ).join('');
+        
+        medSelect1.innerHTML = '<option value="">Sélectionner...</option>' + options;
+        medSelect2.innerHTML = '<option value="">Sélectionner...</option>' + options;
+      }
+    }
+
+    function checkInteractions() {
+      const med1 = document.getElementById('med1').value;
+      const med2 = document.getElementById('med2').value;
+      
+      if (!med1 || !med2) {
+        createNotification('Veuillez sélectionner deux médicaments', 'warning');
+        return;
+      }
+      
+      if (med1 === med2) {
+        createNotification('Veuillez sélectionner deux médicaments différents', 'warning');
+        return;
+      }
+      
+      // Simulate interaction check
+      const interactions = [
+        { level: 'danger', message: 'Risque d\'interaction sévère', details: 'Contre-indiqué - Risque de saignement accru' },
+        { level: 'warning', message: 'Interaction modérée', details: 'Surveillance requise' },
+        { level: 'info', message: 'Interaction minime', details: 'Précautions standard' },
+        { level: 'success', message: 'Aucune interaction connue', details: 'Association possible' }
+      ];
+      
+      const randomIndex = Math.floor(Math.random() * interactions.length);
+      const interaction = interactions[randomIndex];
+      
+      const resultDiv = document.getElementById('interactionResult');
+      resultDiv.innerHTML = `
+        <div class="medical-alert alert-${interaction.level}" style="margin: 0;">
+          <div>
+            <div style="font-weight: 600; margin-bottom: 5px;">${interaction.message}</div>
+            <div style="font-size: 14px;">${interaction.details}</div>
+          </div>
+        </div>
+      `;
+      resultDiv.classList.remove('hidden');
+    }
+
+    function showEmergencyModal() {
+      document.getElementById('emergencyModal').classList.add('show');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('show');
+    }
+
+    function callEmergency(number) {
+      closeModal('emergencyModal');
+      createNotification(`Composition du ${number} en cours...`, 'warning');
+      // In a real app, this would trigger a phone call
+      setTimeout(() => {
+        createNotification(`Appel au ${number} initié. Restez en ligne.`, 'info');
+      }, 1000);
+    }
+
+    function dismissAlert() {
+      document.querySelector('.medical-alert').style.display = 'none';
+      createNotification('Alerte archivée', 'info');
+    }
+
+    function showGuide() {
+      createNotification('Guide d\'utilisation ouvert', 'info');
+    }
+
+    function showPrivacyPolicy() {
+      createNotification('Politique de confidentialité ouverte', 'info');
+    }
+
+    function showLegal() {
+      createNotification('Mentions légales ouvertes', 'info');
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      // Update any datetime displays if needed
+    }
+
+    function updateLastUpdate() {
+      document.getElementById('lastUpdate').textContent = 
+        new Date().toLocaleString('fr-FR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+    }
+
+    function setupFormHandler() {
+      const form = document.getElementById('medicationForm');
+      
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        if (recordCount >= 999) {
+          createNotification('Limite de 999 médicaments atteinte', 'error');
+          return;
+        }
+        
+        const medication = {
+          medication_name: document.getElementById('medName').value,
+          stock_quantity: parseInt(document.getElementById('stockQty').value),
+          reorder_level: parseInt(document.getElementById('reorderLevel').value),
+          expiry_date: document.getElementById('expiryDate').value,
+          category: document.getElementById('category').value,
+          price: parseFloat(document.getElementById('price').value),
+          submitted_at: new Date().toISOString()
+        };
+
+        // Simulate API delay
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<div class="spinner"></div>';
+        submitBtn.disabled = true;
+        
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(medication);
+          
+          if (result.isOk) {
+            createNotification('Médicament ajouté avec succès', 'success');
+            form.reset();
+          } else {
+            createNotification('Erreur lors de l\'ajout', 'error');
+          }
+        } else {
+          // Demo fallback
+          medications.push({
+            ...medication,
+            id: `med_${Date.now()}`,
+            __backendId: `demo_${medications.length}`
+          });
+          updateStats();
+          renderInventory();
+          createNotification('Médicament ajouté (mode démo)', 'success');
+          form.reset();
+        }
+        
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+      });
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', initializeApp);
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Ctrl/Cmd + Enter to submit
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const form = document.querySelector('form');
+        if (form) {
+          const submitBtn = form.querySelector('button[type="submit"]');
+          if (submitBtn && !submitBtn.disabled) {
+            submitBtn.click();
+          }
+        }
+      }
+      
+      // Escape to close modals
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.medical-modal.show').forEach(modal => {
+          modal.classList.remove('show');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

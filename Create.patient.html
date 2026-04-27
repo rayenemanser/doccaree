@@ -1,0 +1,1581 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Profile Form</title>
+   <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <style>
+    /* CSS Variables from Login Page */
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #38bdf8;
+      --primary-gradient: linear-gradient(135deg, #0284c7 0%, #0369a1 50%, #38bdf8 100%);
+      --secondary: #0f172a;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --error: #ef4444;
+      --warning: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --card-border: rgba(255, 255, 255, 0.2);
+      --text-primary: #1e293b;
+      --text-secondary: #64748b;
+      --text-tertiary: #94a3b8;
+      --background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+      --shadow-xl: 0 20px 50px -12px rgba(0, 132, 199, 0.25);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 30px;
+      --transition-fast: 0.15s ease;
+      --transition-base: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Animated Background from Login Page */
+    .background-pattern {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.3;
+    }
+
+    .pattern-1, .pattern-2, .pattern-3 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .pattern-1 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary-light);
+      top: -150px;
+      right: -100px;
+      animation: float 25s ease-in-out infinite;
+    }
+
+    .pattern-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--primary);
+      bottom: -100px;
+      left: -50px;
+      animation: float 20s ease-in-out infinite reverse;
+    }
+
+    .pattern-3 {
+      width: 200px;
+      height: 200px;
+      background: var(--primary-dark);
+      top: 50%;
+      right: 20%;
+      animation: float 15s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-20px, 20px) scale(1.05);
+      }
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: 1200px;
+      animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header Section */
+    .header-container {
+      background: var(--primary-gradient);
+      padding: 50px 40px 40px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .patient-icon-container {
+      width: 90px;
+      height: 90px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .patient-icon-container::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .patient-icon {
+      font-size: 40px;
+      color: white;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header-text h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, white, #e0f2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-text p {
+      font-size: 16px;
+      opacity: 0.9;
+      font-weight: 300;
+    }
+
+    /* Form Container */
+    .form-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--card-border);
+      padding: 50px 40px 40px;
+    }
+
+    /* Success Notification */
+    .success-notification {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--success);
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 32px;
+      display: none;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+      animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .success-notification.show {
+      display: flex;
+    }
+
+    .success-notification i {
+      font-size: 22px;
+    }
+
+    /* Form Sections */
+    .form-section {
+      margin-bottom: 40px;
+      animation: fadeInUp 0.6s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .form-section:nth-child(1) { animation-delay: 0.1s; }
+    .form-section:nth-child(2) { animation-delay: 0.2s; }
+    .form-section:nth-child(3) { animation-delay: 0.3s; }
+    .form-section:nth-child(4) { animation-delay: 0.4s; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--primary-gradient);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-icon::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      animation: rotate 3s linear infinite;
+    }
+
+    .section-icon i {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Form Grid */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+      font-size: 14px;
+      letter-spacing: -0.2px;
+    }
+
+    .form-label i {
+      color: var(--primary);
+      margin-right: 8px;
+      font-size: 14px;
+    }
+
+    .required::after {
+      content: ' *';
+      color: var(--error);
+    }
+
+    .input-container {
+      position: relative;
+      transition: all var(--transition-base);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      font-size: 18px;
+      transition: all var(--transition-base);
+      z-index: 2;
+    }
+
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 16px 20px 16px 56px;
+      border: 2px solid #e2e8f0;
+      border-radius: var(--radius-md);
+      font-size: 15px;
+      transition: all var(--transition-base);
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      font-family: inherit;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.5;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%2394a3b8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 18px center;
+      background-size: 20px;
+      padding-right: 56px;
+    }
+
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.1);
+      transform: translateY(-1px);
+    }
+
+    .form-input:focus + .input-icon, .form-textarea:focus + .input-icon, .form-select:focus + .input-icon {
+      color: var(--primary);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .form-input.error, .form-textarea.error, .form-select.error {
+      border-color: var(--error);
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .error-message {
+      color: var(--error);
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+      background: rgba(239, 68, 68, 0.05);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--error);
+      animation: slideIn 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .error-message.show {
+      display: flex;
+    }
+
+    .error-message i {
+      font-size: 14px;
+    }
+
+    /* Date Input Styling */
+    input[type="date"] {
+      position: relative;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      opacity: 0.5;
+      transition: opacity var(--transition-fast);
+    }
+
+    input[type="date"]:hover::-webkit-calendar-picker-indicator {
+      opacity: 1;
+    }
+
+    /* Section Divider */
+    .section-divider {
+      border-top: 2px solid #f1f5f9;
+      margin: 40px 0;
+      position: relative;
+    }
+
+    .section-divider::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 0;
+      width: 100px;
+      height: 2px;
+      background: var(--primary-gradient);
+      border-radius: 1px;
+    }
+
+    /* Submit Button */
+    .submit-button {
+      width: 100%;
+      padding: 20px;
+      background: var(--primary-gradient);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-base);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: -0.2px;
+      box-shadow: 0 4px 15px rgba(2, 132, 199, 0.3);
+      margin-top: 20px;
+    }
+
+    .submit-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left var(--transition-slow);
+    }
+
+    .submit-button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(2, 132, 199, 0.4);
+    }
+
+    .submit-button:hover:not(:disabled)::before {
+      left: 100%;
+    }
+
+    .submit-button:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .submit-button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-button .spinner {
+      display: none;
+      width: 22px;
+      height: 22px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .submit-button.loading .button-text {
+      opacity: 0;
+    }
+
+    .submit-button.loading .spinner {
+      display: block;
+    }
+
+    .submit-button.success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+
+    /* Security Indicator */
+    .security-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 40px;
+      padding: 20px;
+      background: rgba(2, 132, 199, 0.05);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(2, 132, 199, 0.1);
+      text-align: center;
+    }
+
+    .security-indicator i {
+      color: var(--primary);
+      font-size: 22px;
+    }
+
+    .security-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .form-container {
+        padding: 40px 30px 30px;
+      }
+      
+      .header-container {
+        padding: 40px 30px 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+      }
+      
+      .header-text h1 {
+        font-size: 32px;
+      }
+      
+      .patient-icon-container {
+        width: 80px;
+        height: 80px;
+      }
+      
+      .patient-icon {
+        font-size: 36px;
+      }
+      
+      .section-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+      }
+      
+      .section-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+      
+      .form-input, .form-textarea, .form-select {
+        padding: 14px 18px 14px 52px;
+      }
+      
+      .form-select {
+        background-position: right 16px center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .form-container {
+        padding: 30px 20px 20px;
+      }
+      
+      .header-container {
+        padding: 30px 20px 20px;
+      }
+      
+      .header-text h1 {
+        font-size: 28px;
+      }
+      
+      .header-text p {
+        font-size: 14px;
+      }
+      
+      .section-title {
+        font-size: 20px;
+      }
+      
+      .submit-button {
+        padding: 18px;
+        font-size: 15px;
+      }
+    }
+
+    /* Accessibility */
+    *:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Notification system from login page */
+    .custom-notification {
+      position: fixed;
+      top: 24px;
+      right: 24px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-xl);
+      z-index: 9999;
+      transform: translateX(120%);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      min-width: 300px;
+      max-width: 400px;
+      border-left: 4px solid var(--primary);
+      animation: slideIn 0.3s ease-out;
+    }
+
+    .notification-success { border-left-color: #10b981; }
+    .notification-error { border-left-color: #ef4444; }
+    .notification-info { border-left-color: var(--primary); }
+    .notification-warning { border-left-color: #f59e0b; }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>@view-transition { navigation: auto; }</style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="background-pattern">
+    <div class="pattern-1"></div>
+    <div class="pattern-2"></div>
+    <div class="pattern-3"></div>
+  </div>
+
+  <div class="main-container">
+    <!-- Header Section -->
+    <div class="header-container">
+      <div class="header-content">
+        <div class="patient-icon-container">
+          <i class="fas fa-user-injured patient-icon"></i>
+        </div>
+        <div class="header-text">
+          <h1 id="form-title">Patient Profile Registration</h1>
+          <p>Complete your medical profile information</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Form Container -->
+    <div class="form-container">
+      <!-- Success Notification -->
+      <div class="success-notification" id="success-notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="success-text">Patient profile created successfully!</span>
+      </div>
+
+      <form id="patient-form" class="space-y-8">
+        <!-- Section 1: Personal Information -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-user"></i>
+            </div>
+            <h2 class="section-title">Personal Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label required" for="full-name">
+                <i class="fas fa-user"></i>
+                Full Name
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-user-circle"></i>
+                </div>
+                <input type="text" id="full-name" required class="form-input" placeholder="John Smith">
+              </div>
+              <div class="error-message" id="full-name-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter your full name
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="date-of-birth">
+                <i class="fas fa-birthday-cake"></i>
+                Date of Birth
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-calendar-alt"></i>
+                </div>
+                <input type="date" id="date-of-birth" required class="form-input">
+              </div>
+              <div class="error-message" id="dob-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter your date of birth
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="gender">
+                <i class="fas fa-venus-mars"></i>
+                Gender
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-user-friends"></i>
+                </div>
+                <select id="gender" required class="form-select">
+                  <option value="">Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                  <option value="Prefer not to say">Prefer not to say</option>
+                </select>
+              </div>
+              <div class="error-message" id="gender-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please select your gender
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="email">
+                <i class="fas fa-envelope"></i>
+                Email Address
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-at"></i>
+                </div>
+                <input type="email" id="email" required class="form-input" placeholder="patient@email.com">
+              </div>
+              <div class="error-message" id="email-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter a valid email address
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="phone">
+                <i class="fas fa-phone"></i>
+                Phone Number
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-phone-alt"></i>
+                </div>
+                <input type="tel" id="phone" required class="form-input" placeholder="+1 (555) 123-4567">
+              </div>
+              <div class="error-message" id="phone-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter a valid phone number
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label required" for="address">
+                <i class="fas fa-map-marker-alt"></i>
+                Home Address
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-home"></i>
+                </div>
+                <input type="text" id="address" required class="form-input" placeholder="123 Main Street, City, State, ZIP">
+              </div>
+              <div class="error-message" id="address-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter your home address
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 2: Medical Information -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-file-medical"></i>
+            </div>
+            <h2 class="section-title">Medical Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="blood-group">
+                <i class="fas fa-tint"></i>
+                Blood Group
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-heartbeat"></i>
+                </div>
+                <select id="blood-group" class="form-select">
+                  <option value="">Select Blood Group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                  <option value="Unknown">Unknown</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <!-- Empty column for spacing -->
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label" for="allergies">
+                <i class="fas fa-allergies"></i>
+                Known Allergies
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <textarea id="allergies" class="form-textarea" placeholder="List any allergies to medications, foods, or other substances (e.g., Penicillin, Peanuts)"></textarea>
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label" for="chronic-conditions">
+                <i class="fas fa-heartbeat"></i>
+                Chronic Conditions
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-stethoscope"></i>
+                </div>
+                <textarea id="chronic-conditions" class="form-textarea" placeholder="List any chronic conditions or ongoing medical issues (e.g., Diabetes, Hypertension, Asthma)"></textarea>
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label" for="current-medications">
+                <i class="fas fa-pills"></i>
+                Current Medications
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-prescription-bottle-alt"></i>
+                </div>
+                <textarea id="current-medications" class="form-textarea" placeholder="List all medications you are currently taking, including dosage"></textarea>
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label" for="previous-surgeries">
+                <i class="fas fa-syringe"></i>
+                Previous Surgeries
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-cut"></i>
+                </div>
+                <textarea id="previous-surgeries" class="form-textarea" placeholder="List any previous surgeries and approximate dates"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 3: Medical Contact Information -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-address-book"></i>
+            </div>
+            <h2 class="section-title">Medical Contact Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label" for="primary-doctor">
+                <i class="fas fa-user-md"></i>
+                Primary Care Physician
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-hospital-user"></i>
+                </div>
+                <input type="text" id="primary-doctor" class="form-input" placeholder="Dr. Jane Doe, City Medical Center">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="emergency-contact-name">
+                <i class="fas fa-user-shield"></i>
+                Emergency Contact Name
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-user-friends"></i>
+                </div>
+                <input type="text" id="emergency-contact-name" required class="form-input" placeholder="Jane Smith (Spouse)">
+              </div>
+              <div class="error-message" id="emergency-name-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter emergency contact name
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label required" for="emergency-contact-phone">
+                <i class="fas fa-phone-square"></i>
+                Emergency Contact Phone
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-phone-volume"></i>
+                </div>
+                <input type="tel" id="emergency-contact-phone" required class="form-input" placeholder="+1 (555) 987-6543">
+              </div>
+              <div class="error-message" id="emergency-phone-error">
+                <i class="fas fa-exclamation-circle"></i>
+                Please enter emergency contact phone
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="insurance-provider">
+                <i class="fas fa-shield-alt"></i>
+                Insurance Provider
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-file-contract"></i>
+                </div>
+                <input type="text" id="insurance-provider" class="form-input" placeholder="Blue Cross Blue Shield">
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="insurance-number">
+                <i class="fas fa-id-card"></i>
+                Insurance Number
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-credit-card"></i>
+                </div>
+                <input type="text" id="insurance-number" class="form-input" placeholder="INS-123456789">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider"></div>
+
+        <!-- Section 4: Additional Information -->
+        <div class="form-section">
+          <div class="section-header">
+            <div class="section-icon">
+              <i class="fas fa-info-circle"></i>
+            </div>
+            <h2 class="section-title">Additional Information</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label class="form-label" for="family-history">
+                <i class="fas fa-users"></i>
+                Family Medical History
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-history"></i>
+                </div>
+                <textarea id="family-history" class="form-textarea" placeholder="List any significant medical conditions in your immediate family (parents, siblings)"></textarea>
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label" for="lifestyle-notes">
+                <i class="fas fa-running"></i>
+                Lifestyle Information
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-heart"></i>
+                </div>
+                <textarea id="lifestyle-notes" class="form-textarea" placeholder="Include information about exercise habits, diet, smoking, alcohol consumption, etc."></textarea>
+              </div>
+            </div>
+            
+            <div class="form-group full-width">
+              <label class="form-label" for="additional-notes">
+                <i class="fas fa-sticky-note"></i>
+                Additional Notes
+              </label>
+              <div class="input-container">
+                <div class="input-icon">
+                  <i class="fas fa-clipboard"></i>
+                </div>
+                <textarea id="additional-notes" class="form-textarea" placeholder="Any other information you think is important for your healthcare provider to know"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Security Indicator -->
+        <div class="security-indicator">
+          <i class="fas fa-shield-check"></i>
+          <div class="security-text">
+            🔒 Your medical information is protected by HIPAA compliance and encrypted storage
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-button" id="submit-button">
+          <span class="button-text">
+            <i class="fas fa-user-plus"></i>
+            Create Patient Profile
+          </span>
+          <div class="spinner"></div>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      form_title: "Patient Profile Registration",
+      submit_button_text: "Create Patient Profile",
+      success_message: "Patient profile created successfully!",
+      background_color: "#f8fafc",
+      secondary_color: "#e2e8f0",
+      card_background: "rgba(255, 255, 255, 0.95)",
+      primary_blue: "#0284c7",
+      text_primary: "#1e293b",
+      font_family: "Inter, sans-serif",
+      font_size: 16
+    };
+
+    let recordCount = 0;
+
+    const dataHandler = {
+      onDataChanged(data) {
+        recordCount = data.length;
+      }
+    };
+
+    // Enhanced notification system from login page
+    function createNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.className = `custom-notification notification-${type}`;
+      
+      const icons = {
+        success: 'fa-check-circle',
+        error: 'fa-exclamation-circle',
+        info: 'fa-info-circle',
+        warning: 'fa-exclamation-triangle'
+      };
+      
+      const colors = {
+        success: '#10b981',
+        error: '#ef4444',
+        info: 'var(--primary)',
+        warning: '#f59e0b'
+      };
+      
+      notification.innerHTML = `
+        <div class="notification-icon" style="color: ${colors[type]}">
+          <i class="fas ${icons[type]}"></i>
+        </div>
+        <div class="notification-content">
+          <div class="notification-message">${message}</div>
+        </div>
+        <button class="notification-close">
+          <i class="fas fa-times"></i>
+        </button>
+      `;
+      
+      document.body.appendChild(notification);
+      
+      // Animate in
+      setTimeout(() => notification.style.transform = 'translateX(0)', 10);
+      
+      // Close button functionality
+      notification.querySelector('.notification-close').addEventListener('click', () => {
+        notification.style.transform = 'translateX(120%)';
+        setTimeout(() => notification.remove(), 300);
+      });
+      
+      // Auto-remove after 5 seconds
+      const timeout = setTimeout(() => {
+        notification.style.transform = 'translateX(120%)';
+        setTimeout(() => notification.remove(), 300);
+      }, 5000);
+      
+      // Pause timeout on hover
+      notification.addEventListener('mouseenter', () => clearTimeout(timeout));
+      notification.addEventListener('mouseleave', () => {
+        const newTimeout = setTimeout(() => {
+          notification.style.transform = 'translateX(120%)';
+          setTimeout(() => notification.remove(), 300);
+        }, 3000);
+        notification.dataset.timeout = newTimeout;
+      });
+    }
+
+    // Validation functions from login page
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function validatePhone(phone) {
+      const re = /^[\+]?[1-9][\d]{0,15}$/;
+      return re.test(phone.replace(/[^\d+]/g, ''));
+    }
+
+    function validateDate(date) {
+      if (!date) return false;
+      const selectedDate = new Date(date);
+      const today = new Date();
+      return selectedDate <= today;
+    }
+
+    function showError(errorElement, inputElement) {
+      errorElement.classList.add('show');
+      inputElement.classList.add('error');
+      inputElement.focus();
+    }
+
+    function hideError(errorElement, inputElement) {
+      errorElement.classList.remove('show');
+      inputElement.classList.remove('error');
+    }
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = 'Inter, -apple-system, BlinkMacSystemFont, sans-serif';
+      const baseSize = config.font_size || defaultConfig.font_size;
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const secondaryColor = config.secondary_color || defaultConfig.secondary_color;
+      document.documentElement.style.setProperty('--background', `linear-gradient(135deg, ${backgroundColor} 0%, ${secondaryColor} 100%)`);
+
+      const cardBg = config.card_background || defaultConfig.card_background;
+      document.documentElement.style.setProperty('--card-bg', cardBg);
+
+      const primaryBlue = config.primary_blue || defaultConfig.primary_blue;
+      document.documentElement.style.setProperty('--primary', primaryBlue);
+      
+      document.getElementById('form-title').textContent = config.form_title || defaultConfig.form_title;
+      
+      const submitButton = document.getElementById('submit-button');
+      const buttonText = submitButton.querySelector('.button-text');
+      if (buttonText) {
+        buttonText.innerHTML = `<i class="fas fa-user-plus"></i> ${config.submit_button_text || defaultConfig.submit_button_text}`;
+      }
+
+      document.getElementById('success-text').textContent = config.success_message || defaultConfig.success_message;
+
+      // Update font sizes
+      const style = document.createElement('style');
+      style.textContent = `
+        .header-text h1 { font-size: ${baseSize * 2.25}px; }
+        .header-text p { font-size: ${baseSize * 1}px; }
+        .section-title { font-size: ${baseSize * 1.5}px; }
+        .form-label { font-size: ${baseSize * 0.875}px; }
+        .form-input, .form-textarea, .form-select { font-size: ${baseSize * 0.9375}px; }
+        .submit-button { font-size: ${baseSize}px; }
+      `;
+      
+      // Remove existing style if present
+      const existingStyle = document.getElementById('dynamic-font-size');
+      if (existingStyle) existingStyle.remove();
+      style.id = 'dynamic-font-size';
+      document.head.appendChild(style);
+    }
+
+    async function initializeApp() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize data SDK");
+        }
+      }
+
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange,
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_color || defaultConfig.background_color,
+                set: (value) => {
+                  config.background_color = value;
+                  window.elementSdk.setConfig({ background_color: value });
+                }
+              },
+              {
+                get: () => config.secondary_color || defaultConfig.secondary_color,
+                set: (value) => {
+                  config.secondary_color = value;
+                  window.elementSdk.setConfig({ secondary_color: value });
+                }
+              },
+              {
+                get: () => config.card_background || defaultConfig.card_background,
+                set: (value) => {
+                  config.card_background = value;
+                  window.elementSdk.setConfig({ card_background: value });
+                }
+              },
+              {
+                get: () => config.primary_blue || defaultConfig.primary_blue,
+                set: (value) => {
+                  config.primary_blue = value;
+                  window.elementSdk.setConfig({ primary_blue: value });
+                }
+              },
+              {
+                get: () => config.text_primary || defaultConfig.text_primary,
+                set: (value) => {
+                  config.text_primary = value;
+                  window.elementSdk.setConfig({ text_primary: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: {
+              get: () => config.font_size || defaultConfig.font_size,
+              set: (value) => {
+                config.font_size = value;
+                window.elementSdk.setConfig({ font_size: value });
+              }
+            }
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["form_title", config.form_title || defaultConfig.form_title],
+            ["submit_button_text", config.submit_button_text || defaultConfig.submit_button_text],
+            ["success_message", config.success_message || defaultConfig.success_message]
+          ])
+        });
+
+        await onConfigChange(window.elementSdk.config);
+      }
+
+      setupFormHandler();
+    }
+
+    function setupFormHandler() {
+      const form = document.getElementById('patient-form');
+      const submitButton = document.getElementById('submit-button');
+      const successNotification = document.getElementById('success-notification');
+
+      // Real-time validation
+      const emailInput = document.getElementById('email');
+      const phoneInput = document.getElementById('phone');
+      const emergencyPhoneInput = document.getElementById('emergency-contact-phone');
+      const dobInput = document.getElementById('date-of-birth');
+      const requiredInputs = document.querySelectorAll('[required]');
+
+      emailInput.addEventListener('input', function() {
+        const email = this.value.trim();
+        const errorElement = document.getElementById('email-error');
+        if (email && !validateEmail(email)) {
+          showError(errorElement, this);
+        } else {
+          hideError(errorElement, this);
+        }
+      });
+
+      phoneInput.addEventListener('input', function() {
+        const phone = this.value;
+        const errorElement = document.getElementById('phone-error');
+        if (phone && !validatePhone(phone)) {
+          showError(errorElement, this);
+        } else {
+          hideError(errorElement, this);
+        }
+      });
+
+      emergencyPhoneInput.addEventListener('input', function() {
+        const phone = this.value;
+        const errorElement = document.getElementById('emergency-phone-error');
+        if (phone && !validatePhone(phone)) {
+          showError(errorElement, this);
+        } else {
+          hideError(errorElement, this);
+        }
+      });
+
+      dobInput.addEventListener('change', function() {
+        const errorElement = document.getElementById('dob-error');
+        if (this.value && !validateDate(this.value)) {
+          showError(errorElement, this);
+        } else {
+          hideError(errorElement, this);
+        }
+      });
+
+      requiredInputs.forEach(input => {
+        input.addEventListener('input', function() {
+          const errorId = this.id + '-error';
+          const errorElement = document.getElementById(errorId);
+          if (errorElement && this.value.trim()) {
+            hideError(errorElement, this);
+          }
+        });
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Validate all required fields
+        let isValid = true;
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        requiredFields.forEach(field => {
+          const errorId = field.id + '-error';
+          const errorElement = document.getElementById(errorId);
+          
+          if (!field.value.trim()) {
+            if (errorElement) {
+              showError(errorElement, field);
+            }
+            isValid = false;
+          } else {
+            // Special validation for specific fields
+            if (field.id === 'email' && !validateEmail(field.value)) {
+              showError(errorElement, field);
+              isValid = false;
+            } else if ((field.id === 'phone' || field.id === 'emergency-contact-phone') && !validatePhone(field.value)) {
+              showError(errorElement, field);
+              isValid = false;
+            } else if (field.id === 'date-of-birth' && !validateDate(field.value)) {
+              showError(errorElement, field);
+              isValid = false;
+            }
+          }
+        });
+
+        if (!isValid) {
+          createNotification('Please fill in all required fields correctly', 'error');
+          return;
+        }
+
+        if (recordCount >= 999) {
+          createNotification('Maximum limit of 999 profiles reached. Please contact support.', 'error');
+          return;
+        }
+
+        // Add loading state
+        submitButton.classList.add('loading');
+        submitButton.disabled = true;
+
+        const formData = {
+          full_name: document.getElementById('full-name').value,
+          date_of_birth: document.getElementById('date-of-birth').value,
+          gender: document.getElementById('gender').value,
+          email: document.getElementById('email').value,
+          phone: document.getElementById('phone').value,
+          address: document.getElementById('address').value,
+          blood_group: document.getElementById('blood-group').value,
+          allergies: document.getElementById('allergies').value,
+          chronic_conditions: document.getElementById('chronic-conditions').value,
+          current_medications: document.getElementById('current-medications').value,
+          previous_surgeries: document.getElementById('previous-surgeries').value,
+          primary_doctor: document.getElementById('primary-doctor').value,
+          emergency_contact_name: document.getElementById('emergency-contact-name').value,
+          emergency_contact_phone: document.getElementById('emergency-contact-phone').value,
+          insurance_provider: document.getElementById('insurance-provider').value,
+          insurance_number: document.getElementById('insurance-number').value,
+          family_history: document.getElementById('family-history').value,
+          lifestyle_notes: document.getElementById('lifestyle-notes').value,
+          additional_notes: document.getElementById('additional-notes').value,
+          submitted_at: new Date().toISOString()
+        };
+
+        // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 1500));
+
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(formData);
+          
+          if (result.isOk) {
+            // Show success notification
+            successNotification.classList.add('show');
+            createNotification(window.elementSdk?.config?.success_message || defaultConfig.success_message, 'success');
+            
+            // Reset form after delay
+            setTimeout(() => {
+              form.reset();
+              successNotification.classList.remove('show');
+              
+              // Show success state on button
+              submitButton.classList.remove('loading');
+              submitButton.classList.add('success');
+              const buttonText = submitButton.querySelector('.button-text');
+              if (buttonText) {
+                buttonText.innerHTML = '<i class="fas fa-check"></i> Profile Created!';
+              }
+  
+              // Reset button after 2 seconds
+              setTimeout(() => {
+                submitButton.classList.remove('success');
+                submitButton.disabled = false;
+                if (buttonText) {
+                  buttonText.innerHTML = `<i class="fas fa-user-plus"></i> ${window.elementSdk?.config?.submit_button_text || defaultConfig.submit_button_text}`;
+                }
+              }, 2000);
+            }, 3000);
+          } else {
+            createNotification('Failed to create profile. Please try again.', 'error');
+            submitButton.classList.remove('loading');
+            submitButton.disabled = false;
+          }
+        } else {
+          // Fallback for demo
+          successNotification.classList.add('show');
+          createNotification('Patient profile created successfully!', 'success');
+          
+          setTimeout(() => {
+            form.reset();
+            successNotification.classList.remove('show');
+            submitButton.classList.remove('loading');
+            submitButton.disabled = false;
+          }, 3000);
+        }
+      });
+    }
+
+    // Set minimum date for date of birth (100 years ago)
+    document.addEventListener('DOMContentLoaded', function() {
+      const dobInput = document.getElementById('date-of-birth');
+      if (dobInput) {
+        const today = new Date();
+        const minDate = new Date(today.getFullYear() - 100, today.getMonth(), today.getDate());
+        const maxDate = new Date();
+        
+        dobInput.min = minDate.toISOString().split('T')[0];
+        dobInput.max = maxDate.toISOString().split('T')[0];
+        
+        // Set placeholder text
+        dobInput.addEventListener('focus', function() {
+          if (!this.value) {
+            this.type = 'date';
+          }
+        });
+      }
+      
+      // Auto-focus first input for accessibility
+      setTimeout(() => {
+        const firstInput = document.querySelector('.form-input');
+        if (firstInput) firstInput.focus();
+      }, 500);
+      
+      initializeApp();
+    });
+
+    // Keyboard shortcuts from login page
+    document.addEventListener('keydown', function(e) {
+      // Ctrl/Cmd + Enter to submit
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        const submitButton = document.getElementById('submit-button');
+        if (submitButton && !submitButton.disabled) {
+          submitButton.click();
+        }
+      }
+      
+      // Escape to close notifications
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.custom-notification').forEach(n => {
+          n.style.transform = 'translateX(120%)';
+          setTimeout(() => n.remove(), 300);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
